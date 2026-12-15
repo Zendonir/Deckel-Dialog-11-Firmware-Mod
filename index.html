@@ -9,13 +9,13 @@
 <body>
 <header>
   <h1>Deckel Dialog 11 – Firmware-Modder</h1>
-  <p class="sub">Alles läuft lokal in deinem Browser. Es wird nichts hochgeladen, und auf dieser Seite liegt keine Firmware.</p>
+  <p class="sub">Für Firmware-Stand 7.07 und 4.274B. Alles läuft lokal in deinem Browser: Es wird nichts hochgeladen, und auf dieser Seite liegt keine Firmware.</p>
 </header>
 
 <main>
   <section class="warn">
-    <strong>Experimentell.</strong> Die Mods sind nur im Emulator geprüft. Bewahre die Original-EPROMs auf und sichere die
-    Maschinenparameter, bevor du etwas tauschst. Probieren nur mit fachkundiger Person und mit gesicherter Maschine
+    <strong>Experimentell.</strong> Die Mods sind nur im Emulator bzw. statisch geprüft. Bewahre die Original-EPROMs auf und
+    sichere die Maschinenparameter, bevor du etwas tauschst. Probieren nur mit fachkundiger Person und mit gesicherter Maschine
     (keine Bewegung, keine Spindel).
   </section>
 
@@ -25,12 +25,11 @@
   </section>
 
   <section>
-    <h2><span class="step">2</span> Benötigte Dateien</h2>
-    <p class="hint">Die Seite erkennt deine EPROM-Abbilder an der Prüfsumme, der Dateiname ist egal. Einzelne <code>.BIN</code>-Dateien oder ein ZIP gehen beide.</p>
+    <h2><span class="step">2</span> Original-Firmware hochladen</h2>
+    <p class="hint">Jede Datei wird am Inhalt (Prüfsumme) erkannt, der Dateiname ist egal. Einzelne EPROM-Abbilder oder ein ZIP gehen beide.</p>
     <ul id="needs" class="needs"><li class="muted">Erst einen Mod auswählen.</li></ul>
     <div id="drop" class="drop" tabindex="0">
-      <p><strong>Dateien hierher ziehen</strong> oder klicken zum Auswählen</p>
-      <p class="muted">EPROM-Abbilder (.BIN / .ZIP) und, falls verlangt, die Parameter-Datei (.TAP)</p>
+      <p><strong>EPROM-Abbilder hierher ziehen</strong> oder klicken zum Auswählen</p>
       <input id="file" type="file" multiple hidden>
     </div>
     <ul id="loaded" class="loaded"></ul>
@@ -45,7 +44,7 @@
 </main>
 
 <footer>
-  Quelle und Analyse: <a href="https://github.com/Zendonir/Deckel-Dialog-11-Firmware-Mod">Deckel-Dialog-11-Firmware-Mod</a>.
+  Quelle: <a href="https://github.com/Zendonir/Deckel-Dialog-11-Firmware-Mod">Deckel-Dialog-11-Firmware-Mod</a>.
   Keine Gewähr. Nicht für den Produktionsbetrieb.
 </footer>
 

@@ -10,16 +10,21 @@
   // ---------------------------------------------------------------- known chips
   const KNOWN = {
     // NPP-04 bank 0x100000..0x17FFFF, lane = byte position in each 32-bit word
-    'ccc8f232acab140380e57d2c32a04a635c2400dd76e26b121b5aefaa10dc0d3c': { id: 'NPP_I', board: 'NPP-04', chip: 'I', ic: 'IC78', name: 'IC78I-44209-451-07.BIN', lane: 3 },
-    '976a9405c6fcd75a7a9bc138e266bfb2df09abcb75beef7f5e5597a540163a46': { id: 'NPP_K', board: 'NPP-04', chip: 'K', ic: 'IC79', name: 'IC79K-44209-451-07.BIN', lane: 2 },
-    '7b4d41edb306039ec2a7ffe36554f04356fa95ea718cbde8e867edac272ad507': { id: 'NPP_L', board: 'NPP-04', chip: 'L', ic: 'IC77', name: 'IC77L-44209-451-07.BIN', lane: 1 },
-    'f2abbfd4e34385ec5c86534c313032ba0e7a67f17f5f2f2176b1f28cdba2768b': { id: 'NPP_M', board: 'NPP-04', chip: 'M', ic: 'IC80', name: 'IC80M-44209-451-07.BIN', lane: 0 },
+    'ccc8f232acab140380e57d2c32a04a635c2400dd76e26b121b5aefaa10dc0d3c': { id: 'NPP_I', board: 'NPP-04 7.07', chip: 'I', ic: 'IC78', name: 'IC78I-44209-451-07.BIN', lane: 3 },
+    '976a9405c6fcd75a7a9bc138e266bfb2df09abcb75beef7f5e5597a540163a46': { id: 'NPP_K', board: 'NPP-04 7.07', chip: 'K', ic: 'IC79', name: 'IC79K-44209-451-07.BIN', lane: 2 },
+    '7b4d41edb306039ec2a7ffe36554f04356fa95ea718cbde8e867edac272ad507': { id: 'NPP_L', board: 'NPP-04 7.07', chip: 'L', ic: 'IC77', name: 'IC77L-44209-451-07.BIN', lane: 1 },
+    'f2abbfd4e34385ec5c86534c313032ba0e7a67f17f5f2f2176b1f28cdba2768b': { id: 'NPP_M', board: 'NPP-04 7.07', chip: 'M', ic: 'IC80', name: 'IC80M-44209-451-07.BIN', lane: 0 },
+    // V4.274B NPP bank 0x000000..0x07FFFF (16-chip set A..Q, socket names as in the dump set)
+    'de4ae48d7c697409a001fed46867aca7762c1711620392758d95f95a54097892': { id: 'NPP4_A', board: 'NPP 4.274B', chip: 'A', ic: 'A', name: 'A.BIN', lane: 3 },
+    '1ceeebdb479efd62f410f0bfd24dcb84f100c6872c87066add48aa39460ea823': { id: 'NPP4_B', board: 'NPP 4.274B', chip: 'B', ic: 'B', name: 'B.BIN', lane: 2 },
+    '9e0145164dab684568122dbf7af2c2c7c943543d08079dca4dd7a2c19820004b': { id: 'NPP4_C', board: 'NPP 4.274B', chip: 'C', ic: 'C', name: 'C.BIN', lane: 1 },
+    '8127cdaad552c08028aa272c7ce578c874ca84cd9bf77cd65b93ff25a3dc1d2c': { id: 'NPP4_D', board: 'NPP 4.274B', chip: 'D', ic: 'D', name: 'D.BIN', lane: 0 },
     // NSI-02 bank 0x80000..0x9FFFF: IC52B = even bytes, IC51A = odd bytes
-    'b3b160705b177ce54c56babf6a6e6cf339216e63b302de9b1ca8c9d8403e82d8': { id: 'NSI_A', board: 'NSI-02', chip: 'A', ic: 'IC51', name: 'IC51A_44209-424-08.BIN' },
-    '758a2fdf813853fe709007b8e6fcdbb0bb8043e7d530d09d6798a022369e3c47': { id: 'NSI_B', board: 'NSI-02', chip: 'B', ic: 'IC52', name: 'IC52B_44209-424-08.BIN' },
+    'b3b160705b177ce54c56babf6a6e6cf339216e63b302de9b1ca8c9d8403e82d8': { id: 'NSI_A', board: 'NSI-02 7.07', chip: 'A', ic: 'IC51', name: 'IC51A_44209-424-08.BIN' },
+    '758a2fdf813853fe709007b8e6fcdbb0bb8043e7d530d09d6798a022369e3c47': { id: 'NSI_B', board: 'NSI-02 7.07', chip: 'B', ic: 'IC52', name: 'IC52B_44209-424-08.BIN' },
   };
   // other original 7.07 chips: recognised, not needed by any mod
-  const OTHER = { "0d776b0dd6cf1828a27d93823a35c46ff56bab6e8d94d1a7df936c0748cdd0a5": "NBP-02 IC10", "6ad85db7c782fbf44e84ebf4ed94b0a18c63598f3d4218993dee26ff3b92059f": "NGE-01 IC09P", "da994f3b58a6ae73dc7724da00812122c7ba0dee8afaa9ac4f1f3dbe6b385326": "NGE-01 IC10Q", "c3ffe70cecd9aa593b015b531b38917ece065f596da50eefc9a37358000c9cd6": "NGE-01 IC11N", "72a2fb7c34cd089641b16e48d5da55c062c12dae623169d183144d3696bed4ec": "NGE-01 IC12O", "d7ee04e2c3b8beea023c83009782d71ab2ba886c3213366d1554ee9d1567153d": "NGE-01 IC15I", "e8503bb5c6d978d6e8eae9fddc1d99660f78c8f2617cb0f890c2a820c996c330": "NGE-01 IC16K", "ebfddb58e2d759d14051ea261b31d044b6a96faffc4c66e930fee0e4d74ff891": "NGE-01 IC17G", "9f12d0eeb24368e6a0ab9b11b5561b3735c450d9d2088be23b49c535fba50b18": "NGE-01 IC18H", "b38047130b88da1a70f47ae6462c1a960b66d4866a28ad00d180e49ea6bb58c3": "NGE-01 IC21C", "3a3923871761f893c6ca0c89c2fea281d49b43c9d69cad76b5d06dc5c25c6018": "NGE-01 IC22D", "40d1942f13e96bd2cb90962149fba2359f1c736d47acfb06a83afcceb0c8b382": "NGE-01 IC23A", "0156430a5e3bd5616831edd376297b360fd715d098640a142356a483c3b8f38d": "NGE-01 IC24B", "1b9027f2b49e437e2227ba7e11dfd65dbca38073c6d44ed82eda15812192e7ad": "NPC-01 ATAAW", "32bd01139cf9f83f7e04e1fd26eb0af1476c35bdb3f44fe56e96f0562d054fd3": "NPC-01 ATAAW", "7a7d5745211a96ab2a6ba50ee31c879d64ebacdb36b31e2822438b1aec1121f6": "NPC-01 IC12D12", "83fbe81f783ca67aa2fb386534c7112bce9e373c507e72044fb6bb7b0e18839d": "NPC-01 IC13D13", "26cad712711a9242ed83a54af87f4bb4a6430f2e0b02ab955874405eed4bbbe3": "NPP-04 IC65G", "8cad5c894e449910aba07db07c422464e4a9223ddbec0f53fd79414fdd3ac73f": "NPP-04 IC66H", "769c68b700c392c81f78c1d2656a93a2bd09c794eeb5fc0f91ce296b04ba6d6a": "NPP-04 IC67F", "5728c73fde6671c3f1197a0ff49eeb409606ccb05e953a65cd4ffa90008f0ae0": "NPP-04 IC68E", "77a96f4872b11465509fbc3f6f0dc7ec154e4713abe25a1a890eadb0a67dda53": "NPP-04 IC69C", "d2b7def959e3cbbb122de7c30d4b302f41f45f6460508494772adf3f354aeb10": "NPP-04 IC70A", "f58a359d4f2f42347348c83128e614a8fd1b2c34a06c257e572ac243e7d486c0": "NPP-04 IC71B", "3c3d81fb8932d20acdea66a347a5d9d278b251df8c11087f138fbb356d2cfc6c": "NPP-04 IC72D", "09f0b3a233435c6325c8e5f2d53d02fa99f2cf830fb33961bef4586456167221": "NRP-02 IC102A", "74751a69e7687b5dbec5ac9d892b72de8bbabd88a9014c4a4644597b666781ea": "NRP-02 IC103B", "514bc193e99e61f4341f5facdafd99bf23a34146deb3bb60174984a9fd6e0dd1": "NSI-02 IC53C", "a0c0ee79ec131cb5f6bc67959568a6149d93d112a1d6f47888fd700979e812fa": "NSI-02 IC54D" };
+  const OTHER = { "0d776b0dd6cf1828a27d93823a35c46ff56bab6e8d94d1a7df936c0748cdd0a5": "NBP-02 IC10", "6ad85db7c782fbf44e84ebf4ed94b0a18c63598f3d4218993dee26ff3b92059f": "NGE-01 IC09P", "da994f3b58a6ae73dc7724da00812122c7ba0dee8afaa9ac4f1f3dbe6b385326": "NGE-01 IC10Q", "c3ffe70cecd9aa593b015b531b38917ece065f596da50eefc9a37358000c9cd6": "NGE-01 IC11N", "72a2fb7c34cd089641b16e48d5da55c062c12dae623169d183144d3696bed4ec": "NGE-01 IC12O", "d7ee04e2c3b8beea023c83009782d71ab2ba886c3213366d1554ee9d1567153d": "NGE-01 IC15I", "e8503bb5c6d978d6e8eae9fddc1d99660f78c8f2617cb0f890c2a820c996c330": "NGE-01 IC16K", "ebfddb58e2d759d14051ea261b31d044b6a96faffc4c66e930fee0e4d74ff891": "NGE-01 IC17G", "9f12d0eeb24368e6a0ab9b11b5561b3735c450d9d2088be23b49c535fba50b18": "NGE-01 IC18H", "b38047130b88da1a70f47ae6462c1a960b66d4866a28ad00d180e49ea6bb58c3": "NGE-01 IC21C", "3a3923871761f893c6ca0c89c2fea281d49b43c9d69cad76b5d06dc5c25c6018": "NGE-01 IC22D", "40d1942f13e96bd2cb90962149fba2359f1c736d47acfb06a83afcceb0c8b382": "NGE-01 IC23A", "0156430a5e3bd5616831edd376297b360fd715d098640a142356a483c3b8f38d": "NGE-01 IC24B", "1b9027f2b49e437e2227ba7e11dfd65dbca38073c6d44ed82eda15812192e7ad": "NPC-01 ATAAW", "32bd01139cf9f83f7e04e1fd26eb0af1476c35bdb3f44fe56e96f0562d054fd3": "NPC-01 ATAAW", "7a7d5745211a96ab2a6ba50ee31c879d64ebacdb36b31e2822438b1aec1121f6": "NPC-01 IC12D12", "83fbe81f783ca67aa2fb386534c7112bce9e373c507e72044fb6bb7b0e18839d": "NPC-01 IC13D13", "26cad712711a9242ed83a54af87f4bb4a6430f2e0b02ab955874405eed4bbbe3": "NPP-04 IC65G", "8cad5c894e449910aba07db07c422464e4a9223ddbec0f53fd79414fdd3ac73f": "NPP-04 IC66H", "769c68b700c392c81f78c1d2656a93a2bd09c794eeb5fc0f91ce296b04ba6d6a": "NPP-04 IC67F", "5728c73fde6671c3f1197a0ff49eeb409606ccb05e953a65cd4ffa90008f0ae0": "NPP-04 IC68E", "77a96f4872b11465509fbc3f6f0dc7ec154e4713abe25a1a890eadb0a67dda53": "NPP-04 IC69C", "d2b7def959e3cbbb122de7c30d4b302f41f45f6460508494772adf3f354aeb10": "NPP-04 IC70A", "f58a359d4f2f42347348c83128e614a8fd1b2c34a06c257e572ac243e7d486c0": "NPP-04 IC71B", "3c3d81fb8932d20acdea66a347a5d9d278b251df8c11087f138fbb356d2cfc6c": "NPP-04 IC72D", "09f0b3a233435c6325c8e5f2d53d02fa99f2cf830fb33961bef4586456167221": "NRP-02 IC102A", "74751a69e7687b5dbec5ac9d892b72de8bbabd88a9014c4a4644597b666781ea": "NRP-02 IC103B", "514bc193e99e61f4341f5facdafd99bf23a34146deb3bb60174984a9fd6e0dd1": "NSI-02 IC53C", "a0c0ee79ec131cb5f6bc67959568a6149d93d112a1d6f47888fd700979e812fa": "NSI-02 IC54D", "c28f37db9407021237bced9048ec9c8218d380bbd13a3abc640129116b5a132c": "NGE 4.274B Chip A", "a7fd070c10c20b15f0e0d0850c79fb0b005b19d5f12db971628d7162ae430958": "NGE 4.274B Chip B", "53e67e2e7571cc0c673127d7c6c49eb414dde280cabd6bf0113aa54981feb4b8": "NGE 4.274B Chip C", "1abd99182ca37eb9fb21c40f31390a89603e71001ab611de85a5da086b06f789": "NGE 4.274B Chip D", "6aa9ab8e826c40b947cf19aec9284c93493181d1d041c2712bff828dbce58270": "NGE 4.274B Chip G", "77044e374745234863a603a711d4083a6483fce410411b9f9bb0c98c82371cbe": "NGE 4.274B Chip H", "2537c4594f49cf54bb12d4081ec324495579f94154522366cc48476fbd94ddfa": "NGE 4.274B Chip I", "98d72e5212ee0039a8a17891163233debf7a1143aa1d67b97a081f90c05698b4": "NGE 4.274B Chip K", "14e119fb045406415308b703d68cc7b978f68323386ed0fe51c91a725d31d62c": "NGE 4.274B Chip N", "f38eb113eacb725443d50adce2cfdb63a63fda40f287daf19be3f0ec7e3483b3": "NGE 4.274B Chip O", "5c6b2cfc41b14dc8d6a812d9ecba9aed24d2617f0b1dc263d9fe052ce25fb3b3": "NGE 4.274B Chip P", "f944ba4b57b56d59248b84916929cd3aacc38a218327c5a3fe6608dea3e116a3": "NGE 4.274B Chip Q", "d6de8978f0df8e7b60e88a996822635c24e0b323048eee06df8c077a22ea799c": "NPP 4.274B Chip E", "b639377a8b2899e12b37b945a627b17f84bb2bc544a8787ba55ff5586a1b1025": "NPP 4.274B Chip F", "aca4b1fd4b4fa41373fbf99c30164a6dcaee1772cb0af2e61163ac262594f099": "NPP 4.274B Chip G", "1e76c0a60dc0873d5edc6e4cd01fe7dcb62e172cd3b84537fe43a31a0385ed9e": "NPP 4.274B Chip H", "268f42c30169e0a3f5184327cb762428c2e12d2275057393a213e323a891160a": "NPP 4.274B Chip I", "772b469ec22941efdc3898945b57baa20fa804608384d3fc1ba021e4be9722dc": "NPP 4.274B Chip K", "4caa7fa6e488152e3cbe1e75c8064ddad572acdaa8333fd44d35a94f7ffcdc68": "NPP 4.274B Chip L", "287036643f379824f355be919e0b485428dfb9a76e44b43fe7f311cd728918b0": "NPP 4.274B Chip M", "b2cf9ae567020cbd1a44f3b8c5139a24801755231132f1bfb9923f198603f8ca": "NPP 4.274B Chip N", "a4de1f4560418504b7bd01f23bf7f1aa04b341ad56d2e02cbabf2a9401879cec": "NPP 4.274B Chip O", "eff6d66e52a20a9c07f4c52494a38bee43b3aad91f0ccaf87330f92c5962907e": "NPP 4.274B Chip P", "ebcae4ea1918f678e55e548d868fb874d38fd8b7c989c221705942fd3be2f197": "NPP 4.274B Chip Q", "0e7f8f4852469a561735c2a6184e567ffa189f6fb8acbcc9a43bd0924e99d783": "NRP 4.274B Chip A", "e1b5451009017d671245c59ccfc104a134b1e073e387a201a7f1e3587c2b6ecc": "NRP 4.274B Chip B", "2d98358675bec6949153664be93390db304a1565e370040c19051b5f26905c74": "NRP 4.274B Chip C", "9c26ebb2b59139e0ba3f93ab81170c0a2c0ba046020c8b9dc3ee77202d9a733a": "NRP 4.274B Chip D", "5d75f7b756e78e0959fdd471df20d6f0fb3007db3d551b51d7bd2167dd98c606": "NSI 4.274B Chip A", "e8bb86489b445dc38dde70175d93c0fbfbb9a4db2815634db300a4c2cd84ebd7": "NSI 4.274B Chip B", "bb3a2989bf116d91ce4350096a358c13ee317d1b9d42d1e52a5fd43dac89f990": "NSI 4.274B Chip C", "6863e60f416754041bf8e19f1360497d61af867e22fb2d5d85630e75af230987": "NSI 4.274B Chip D" };
   const BY_ID = {};
   for (const [h, k] of Object.entries(KNOWN)) BY_ID[k.id] = Object.assign({ sha256: h }, k);
 
@@ -72,37 +77,66 @@
   }
 
   // ---------------------------------------------------------------- mod: KDEPR
-  const NPP_BANK = 0x80000;                  // bank 0x100000..0x17FFFF
-  const KDEPR = [0x14100, 0x16600];          // record area, bank-relative
-  const FILLER = [0x7f000, 0x80000];         // tail of the 0xFF run, bank-relative
+  // One NPP bank of 4 interleaved 128 KiB chips holds the KDEPR set. The set is
+  // found by name and its block list, so the same code serves both versions.
+  const NPP_BANK = 0x80000;
+  const FILLER = [0x7f000, 0x80000];          // bank-relative tail of a 0xFF run
+  const KDEPR_BANKS = {
+    '7.07':   { base: 0x100000, chips: ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M'] },
+    '4.274B': { base: 0x000000, chips: ['NPP4_A', 'NPP4_B', 'NPP4_C', 'NPP4_D'] },
+  };
 
-  function nppBank(chips) {
+  function nppBank(chips, ids) {
     const bank = new Uint8Array(NPP_BANK);
-    for (const id of ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M']) {
+    for (const id of ids) {
       const c = chips[id], lane = BY_ID[id].lane;
       for (let i = 0; i < c.length; i++) bank[4 * i + lane] = c[i];
     }
     return bank;
   }
-  function splitNpp(bank) {
+  function splitNpp(bank, ids) {
     const out = {};
-    for (const id of ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M']) {
+    for (const id of ids) {
       const lane = BY_ID[id].lane, c = new Uint8Array(NPP_BANK / 4);
       for (let i = 0; i < c.length; i++) c[i] = bank[4 * i + lane];
       out[id] = c;
     }
     return out;
   }
-  function kdeprRecords(bank) {
+  const rd32 = (u8, o) => ((u8[o] << 24) | (u8[o + 1] << 16) | (u8[o + 2] << 8) | u8[o + 3]) >>> 0;
+  function kdeprRecords(bank, base) {
+    // header: ptr(after name) "KDEPR\0" ... first entry at +0x1C; entries 0x18 bytes, "NIL\xff" at +0x14
+    const name = [0x4b, 0x44, 0x45, 0x50, 0x52, 0];
+    let head = -1;
+    for (let s = 4; s < bank.length - 6 && head < 0; s++) {
+      let ok = true;
+      for (let i = 0; i < 6; i++) if (bank[s + i] !== name[i]) { ok = false; break; }
+      if (ok && rd32(bank, s - 4) === base + s + 6) head = s - 4;
+    }
+    if (head < 0) throw new Error('KDEPR-Satz nicht gefunden');
     const map = {};
-    for (let p = KDEPR[0]; p < KDEPR[1] - 1; p++) {
-      const n = bank[p];
-      if (n >= 5 && n <= 0x3c && bank[p + 1] === 2 && p + n <= KDEPR[1]) {
+    let blocks = 0;
+    for (let e = head + 0x1c; rd32(bank, e + 0x14) === 0x4e494cff; e += 0x18) {
+      const blk = rd32(bank, e + 4) - base, len = rd32(bank, blk + 4), end = blk + 8 + len;
+      if (blk < 0 || end > bank.length) throw new Error('KDEPR-Blockliste ungültig');
+      let p = blk + 8;
+      while (p < end && bank[p] === 0) p++;
+      while (p < end) {
+        const n = bank[p];
+        if (n < 5 || n > 0x3c || bank[p + 1] !== 2 || p + n > end) break;
         const mp = (bank[p + 2] << 8) | bank[p + 3];
         (map[mp] = map[mp] || []).push(p);
+        p += n;
+        while (p < end && bank[p] === 0) p++;
       }
+      blocks++;
     }
-    return map;
+    if (!blocks) throw new Error('KDEPR ohne Blöcke');
+    return { map, head, blocks };
+  }
+  function kdeprVersion(chips) {
+    for (const [v, c] of Object.entries(KDEPR_BANKS)) if (c.chips.every((id) => chips[id])) return v;
+    return null;
   }
   function encode(value, L, orig) {
     const v = value.trim();
@@ -129,12 +163,15 @@
     for (let i = L - 1; i >= 0; i--) { out[i] = Number(n & 0xffn); n >>= 8n; }
     return out;
   }
-  function modKdepr(chips, tapValues) {
-    const bank = nppBank(chips);
+  function modKdepr(chips, tapValues, version) {
+    version = version || kdeprVersion(chips);
+    const cfg = KDEPR_BANKS[version];
+    if (!cfg) throw new Error('NPP-EPROMs für den Parameter-Mod fehlen');
+    const bank = nppBank(chips, cfg.chips);
     const target = sum16(bank, 0, NPP_BANK);
     for (let p = FILLER[0]; p < FILLER[1]; p++) if (bank[p] !== 0xff) throw new Error('Füllbereich nicht leer: unbekannte Firmware');
-    const recs = kdeprRecords(bank);
-    const rep = { changed: 0, same: 0, notInTap: [], noRoom: [], errors: [], ambiguous: [] };
+    const found = kdeprRecords(bank, cfg.base), recs = found.map;
+    const rep = { version, blocks: found.blocks, changed: 0, same: 0, notInTap: [], noRoom: [], errors: [], ambiguous: [] };
     for (const mpS of Object.keys(recs).sort((a, b) => a - b)) {
       const mp = +mpS, ps = recs[mp];
       if (ps.length !== 1) { rep.ambiguous.push(mp); continue; }
@@ -142,7 +179,8 @@
       if (!(mp in tapValues)) { rep.notInTap.push(mp); continue; }
       const v = tapValues[mp];
       if (v === '') continue;
-      if (L === 0) { rep.noRoom.push(mp); continue; }
+      // identity texts (M65000..): only copied if they fit, otherwise left as in ROM
+      if (L === 0 || (mp >= 65000 && !/^[+-]?\d+(\.\d*)?$/.test(v) && v.length > L)) { rep.noRoom.push(mp); continue; }
       let val;
       try { val = encode(v, L, bank.subarray(p + 4, p + 4 + L)); }
       catch (e) { rep.errors.push(`M${String(mp).padStart(5, '0')}: ${e.message}`); continue; }
@@ -150,12 +188,12 @@
       for (let i = 0; i < L; i++) if (bank[p + 4 + i] !== val[i]) diff = true;
       if (diff) { bank.set(val, p + 4); rep.changed++; } else rep.same++;
     }
-    if (rep.errors.length) throw new Error('TAP-Werte passen nicht:\n' + rep.errors.join('\n'));
+    if (rep.errors.length) throw new Error('Parameterwerte passen nicht ins ROM:\n' + rep.errors.join('\n'));
     let need = (sum16(bank, 0, NPP_BANK) - target) & 0xffff, q = FILLER[0];
     while (need) { const k = Math.min(need, 0xff); bank[q++] = 0xff - k; need -= k; }
     if (sum16(bank, 0, NPP_BANK) !== target) throw new Error('Prüfsummenausgleich fehlgeschlagen');
     rep.fillerBytes = q - FILLER[0];
-    return { chips: splitNpp(bank), report: rep };
+    return { chips: splitNpp(bank, cfg.chips), report: rep };
   }
 
   // ---------------------------------------------------------------- mod: NSI link
@@ -182,29 +220,57 @@
   // ---------------------------------------------------------------- mod catalogue
   const MODS = [
     {
-      id: 'kdepr', group: 'npp',
-      title: 'Maschinenparameter fest ins NPP-ROM (KDEPR)',
-      text: 'Ist das CMOS leer (z. B. nach Batterieausfall), arbeitet die Steuerung mit deinen Parametern statt mit Nullen. ' +
-        'Sind Daten im CMOS, ändert sich nichts. Es ändern sich nur die NPP-EPROMs I, K, L, M. ' +
-        'Kenntexte (M65000, M65033–M65037) haben im ROM keinen Platz.',
-      chips: ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M'], needsTap: true,
-      status: 'Nur im Emulator geprüft',
+      id: 'params',
+      title: 'Parameter-Hardcoding',
+      text: 'Deine Maschinenparameter werden fest ins NPP-ROM geschrieben (Satz KDEPR). Ist das CMOS leer (z. B. nach ' +
+        'Batterieausfall), arbeitet die Steuerung mit diesen Werten statt mit Nullen. Sind Daten im CMOS, ändert sich nichts. ' +
+        'Es ändern sich nur 4 NPP-EPROMs (7.07: I, K, L, M – 4.274B: A, B, C, D).',
+      status: '7.07 im Emulator geprüft · 4.274B statisch geprüft (Aufbau, ROM-Summen)',
+      chips: { '7.07': ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M'], '4.274B': ['NPP4_A', 'NPP4_B', 'NPP4_C', 'NPP4_D'] },
+      needsParams: true,
     },
     {
-      id: 'nsi_v04', group: 'nsi', exclusive: 'nsi',
-      title: 'NSI-Link V0.4 (nur lesen)',
-      text: 'Telemetrie über die serielle Schnittstelle, SPS-Abbild-Fenster 50h–52h nur lesend. Ändert NSI-EPROMs A und B. PC-Client liegt bei.',
-      chips: ['NSI_A', 'NSI_B'], payload: 'nsi_v04', pc: true,
+      id: 'nsi',
+      title: 'Erweiterte Live-Kommunikation (NSI-Link)',
+      text: 'Live-Daten über die serielle Schnittstelle nach dem NSI-Link-Protokoll: Rohdaten, KRam, SPS-Abbild. ' +
+        'Ändert NSI-EPROMs A und B, PC-Client liegt bei. Nur für NSI 7.07.',
       status: 'ALPHA, nur im Emulator geprüft',
-    },
-    {
-      id: 'nsi_v05', group: 'nsi', exclusive: 'nsi',
-      title: 'NSI-Link V0.5 (feste SPS-Adresssätze)',
-      text: 'Wie V0.4, zusätzlich feste SPS-Sätze M/I/Q/K (Gruppen 60h–72h, Freigabe 7Fh). Ändert NSI-EPROMs A und B. PC-Client liegt bei.',
-      chips: ['NSI_A', 'NSI_B'], payload: 'nsi_v05', pc: true,
-      status: 'ALPHA, nur im Emulator geprüft',
+      chips: { '7.07': ['NSI_A', 'NSI_B'] },
+      levels: [
+        { id: 'nsi_v05', label: 'Protokoll V0.5 – lesen + feste SPS-Sätze M/I/Q/K (empfohlen)' },
+        { id: 'nsi_v04', label: 'Protokoll V0.4 – nur lesen' },
+      ],
     },
   ];
+
+  // ---------------------------------------------------------------- parameter files
+  // Any text format with M-numbers: %MPG tape/PAR export first, then a loose
+  // "M01201 = 100" style. Decided by content, never by file name.
+  function parseParams(bytes) {
+    if (bytes.length < 200 || bytes.length > 4 << 20) throw new Error('Größe passt nicht zu einer Parameterdatei');
+    let bin = 0;
+    for (let i = 0; i < Math.min(bytes.length, 8192); i++) { const c = bytes[i] & 0x7f; if (c < 9 || (c > 13 && c < 32 && c !== 4)) bin++; }
+    if (bin > 40) throw new Error('Binärdaten, keine Parameterdatei');
+    let res;
+    try { res = parseTap(bytes); res.format = '%MPG (TAP/PAR)'; }
+    catch (e) {
+      let s = ''; for (const b of bytes) s += String.fromCharCode(b & 0x7f);
+      const values = {};
+      for (const line of s.split(/\r\n|\r|\n/)) {
+        const m = /^\s*M?(\d{5})\s*[=:;,\t ]\s*(.*?)\s*$/.exec(line);
+        if (m && !(+m[1] in values)) values[+m[1]] = m[2].replace(/^"(.*)"$/, '$1');
+      }
+      res = { values, blocks: 0, warnings: ['kein %MPG-Format, Zeilen einzeln gelesen'], format: 'Textliste' };
+    }
+    const mps = Object.keys(res.values).map(Number);
+    const core = mps.filter((n) => n >= 1000 && n < 46000).length;
+    if (mps.length < 100 || core < 80) throw new Error(`zu wenige Maschinenparameter (${mps.length})`);
+    const npp = res.values[65012] || '';
+    res.version = /4\.274/.test(npp) ? '4.274B' : /7\.0\d/.test(npp) ? '7.07' : null;
+    res.ident = [res.values[65000], res.values[65033], res.values[65037]].filter(Boolean).join(' · ');
+    res.npp = npp;
+    return res;
+  }
 
   // ---------------------------------------------------------------- zip (read + write)
   const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -263,6 +329,6 @@
     return out;
   }
 
-  root.D11Mods = { KNOWN, OTHER, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modNsi, zipStore, unzip, encode, hex };
+  root.D11Mods = { parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modNsi, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

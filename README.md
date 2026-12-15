@@ -2,11 +2,13 @@
 
 Interaktive Seite: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
 
-1. Mods auswählen.
-2. Die angezeigten Original-EPROM-Abbilder (Version 7.07) und, falls verlangt, die
-   Parameter-Datei (TAP, KD7-Export) hochladen. Einzeldateien oder ein ZIP.
+1. Mods per Checkbox auswählen.
+2. Beim **Parameter-Hardcoding** die Parameterdatei im eigenen Feld daneben hochladen.
+   Das Format ist egal (TAP, PAR-Export, Textliste mit M-Nummern). Die Seite prüft
+   am Inhalt, ob es eine Parameterdatei ist und für welchen Firmware-Stand.
+3. Die angezeigten Original-EPROM-Abbilder hochladen, einzeln oder als ZIP.
    **Dateinamen sind egal**: Jede Datei wird am Inhalt (SHA-256) erkannt.
-3. *Start* – das fertige Paket (geänderte EPROMs, LIESMICH mit Sockel und
+4. *Start* – das fertige Paket (geänderte EPROMs, LIESMICH mit Chip/Sockel und
    Prüfsummen, ggf. PC-Client) wird heruntergeladen.
 
 Alles läuft lokal im Browser. Es wird nichts hochgeladen. Dieses Repository
@@ -14,22 +16,29 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 
 ## Mods
 
-| Mod | Ändert | Stand |
-|---|---|---|
-| Maschinenparameter fest ins NPP-ROM (KDEPR) | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
-| NSI-Link V0.4 (nur lesen) | NSI-02 Chips A, B (IC51, IC52) | ALPHA, Emulator |
-| NSI-Link V0.5 (feste SPS-Sätze) | NSI-02 Chips A, B (IC51, IC52) | ALPHA, Emulator |
+| Mod | Firmware-Stand | Ändert | Prüfstand |
+|---|---|---|---|
+| Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
+| Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
+| Erweiterte Live-Kommunikation (NSI-Link, Protokoll V0.5 oder V0.4) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | ALPHA, Emulator |
 
-### KDEPR
+Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark ab
+(nur rund 21 % gleiche Bytes) und braucht eine eigene Portierung.
+
+### Parameter-Hardcoding (KDEPR)
 - Die NPP liest beim Start mit **leerem CMOS** jeden fehlenden Maschinenparameter aus
-  dem ROM-Satz KDEPR. Im Original stehen dort Nullen. Der Mod trägt die Werte aus deiner
-  TAP ein.
+  dem ROM-Satz KDEPR. Im Original stehen dort Nullen. Der Mod trägt deine Werte ein.
 - Mit gültigem CMOS liest die NPP den ROM-Satz nicht. Das CMOS bleibt unverändert
-  (im Emulator byte-identisch zur Original-Firmware).
-- Die NPP-ROM-Prüfung (Bytesumme 0x420–0x17FFFF, Sollwert bei 0x414, sonst Fehler
-  1013) bleibt gültig: Der Unterschied wird in ungenutzten 0xFF-Bytes derselben Bank
-  ausgeglichen.
-- Nicht übernommen: Kenntexte M65000 und M65033–M65037 (im ROM ohne Platz).
+  (7.07 im Emulator: byte-identisch zur Original-Firmware).
+- Beide Stände haben denselben Aufbau: Satz 2 „KDEPR“ mit Blockliste und dem
+  Datensatzformat Länge, 02, MP, Wert, Flag. Die Seite findet KDEPR über den Namen,
+  nicht über feste Adressen.
+- Die NPP-ROM-Prüfung (Bytesumme je Modul) bleibt gültig: Der Unterschied wird in
+  ungenutzten 0xFF-Bytes derselben Bank ausgeglichen.
+  - 7.07: Modul 0x420–0x17FFFF, Sollwert 0x605F.
+  - 4.274B: Bank 0, Modul 0x420–0x7FFFF, Sollwert 0xB280.
+- Nicht übernommen, weil im ROM kein Platz ist: die Kenntexte M65000 und
+  M65008–M65037.
 - Werte-Kodierung: Ganzzahl mit Vorzeichen in 1, 2 oder 4 Byte. Dezimalwerte werden
   ×1000 als 32 Bit gespeichert, Achsbuchstaben als ein ASCII-Byte.
 

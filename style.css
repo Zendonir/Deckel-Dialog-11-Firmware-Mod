@@ -12,7 +12,7 @@ h2 { font-size: 1.15rem; margin: 0 0 12px; display: flex; align-items: center; g
 section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 16px 0; }
 section.warn { background: var(--warn); }
 .step { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .9rem; }
-.mod { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; cursor: pointer; }
+.mod { padding: 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; cursor: pointer; }
 .mod:hover { border-color: var(--accent); }
 .mod input { margin-top: 4px; }
 .mod .title { font-weight: 600; }
@@ -32,3 +32,15 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 footer { color: var(--muted); font-size: .85rem; padding-bottom: 30px; }
 a { color: var(--accent); }
 code { font-size: .9em; }
+.mod { display: block; cursor: default; }
+.mod.on { border-color: var(--accent); }
+.mod .head { display: flex; gap: 12px; cursor: pointer; }
+.mod .extra { margin-left: 28px; }
+.mod .extra:empty { display: none; }
+.level { display: block; margin-top: 8px; cursor: pointer; }
+.params { margin-top: 12px; }
+.drop.small { padding: 12px; text-align: left; display: flex; flex-direction: column; gap: 2px; }
+.pstatus { margin-top: 6px; font-size: .9rem; }
+.pstatus.ok { color: var(--ok); }
+.pstatus.bad, .needs li.bad { color: var(--bad); }
+.needs li.bad::before { content: "! "; }
