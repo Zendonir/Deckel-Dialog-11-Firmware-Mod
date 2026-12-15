@@ -1,0 +1,61 @@
+/* Regression test against the verified reference builds.
+ * Needs the owner's firmware archive (not in this repository):
+ *   D11_ZIP=EPROM_Original.zip D11_TAP=machine.TAP node tests/test_mods.js
+ * Without D11_ZIP only the firmware-free checks run.
+ */
+const fs = require('fs');
+const assert = require('assert');
+const M = require('../mods.js');
+const P = require('../payloads.js');
+
+const EXPECT = {
+  nsi_v04: { NSI_A: '6e7a3b92eb0e8bf1b0e6c1663a496d17ed7a276e0dcac67cfe6621f5349fa1e3', NSI_B: '5a9e1a99431553f9a2e9543c3eae67f0ecff5224cdae991643a87cdce34ddc7d' },
+  nsi_v05: { NSI_A: '66ed72afa2cb21834a16207689a4dd237bf47f51a01c0ad88416a18cc7db6502', NSI_B: '6832abfeba352eb2750a55ba0f1380fc2d6e9e2051e987c848300d99b975d8e5' },
+  // emulator-verified build from FP2A00B1_7.06_4B092.TAP
+  kdepr_4b092: {
+    NPP_L: '5935eeb181abe144828dc00e4323f9e69d98e781c8584331efee824114a9ab75',
+    NPP_I: 'fd542ac330bc933c08be01ba06e27981745f83eaa4d1b3720ad606f0289456e5',
+    NPP_K: '64b8878f2b5f55c5145633f4e341d172e8974c0f51fd4598a3d19fa8400f05f7',
+    NPP_M: 'b533f1a4c358715aa031274a454b91a55a2ed43cd39704772e128114be9a3b51',
+  },
+};
+
+(async () => {
+  // firmware-free checks
+  assert.deepStrictEqual(Array.from(M.encode('-385.000', 4, [0, 0, 0, 0])), [0xff, 0xfa, 0x20, 0x18]);
+  assert.deepStrictEqual(Array.from(M.encode('0.032', 4, [0, 0, 0, 0])), [0, 0, 0, 0x20]);
+  assert.deepStrictEqual(Array.from(M.encode('+4000', 4, [0, 0, 0, 0])), [0, 0, 0x0f, 0xa0]);
+  assert.deepStrictEqual(Array.from(M.encode('C', 1, [0x30])), [0x43]);
+  assert.deepStrictEqual(Array.from(M.encode('0', 1, [0x30])), [0x30]);
+  assert.deepStrictEqual(Array.from(M.encode('-1', 2, [0, 0])), [0xff, 0xff]);
+  assert.throws(() => M.encode('70000', 2, [0, 0]));
+  const z = M.zipStore([{ name: 'a.txt', data: new TextEncoder().encode('hallo') }]);
+  const back = await M.unzip(z);
+  assert.strictEqual(new TextDecoder().decode(back[0].data), 'hallo');
+  for (const k of ['nsi_v04', 'nsi_v05']) assert.strictEqual(await M.sha256(M.b64(P.bin[k])), P.sha256[k]);
+  console.log('firmware-free checks OK');
+
+  if (!process.env.D11_ZIP) { console.log('D11_ZIP not set: firmware checks skipped'); return; }
+  const chips = {};
+  for (const f of await M.unzip(new Uint8Array(fs.readFileSync(process.env.D11_ZIP)))) {
+    const k = M.KNOWN[await M.sha256(f.data)];
+    if (k && !chips[k.id]) chips[k.id] = f.data;
+  }
+  assert.strictEqual(Object.keys(chips).length, 6, 'not all six known chips found');
+  for (const k of ['nsi_v04', 'nsi_v05']) {
+    const r = M.modNsi(chips, M.b64(P.bin[k]));
+    for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(r.chips[id]), EXPECT[k][id], `${k} ${id}`);
+    console.log(k, 'matches the verified package', r.report);
+  }
+  if (process.env.D11_TAP) {
+    const tap = M.parseTap(new Uint8Array(fs.readFileSync(process.env.D11_TAP)));
+    const r = M.modKdepr(chips, tap.values);
+    const got = {};
+    for (const id of Object.keys(r.chips)) got[id] = await M.sha256(r.chips[id]);
+    console.log('kdepr', JSON.stringify(r.report));
+    if (/4B092/.test(process.env.D11_TAP)) {
+      assert.deepStrictEqual(got, EXPECT.kdepr_4b092);
+      console.log('kdepr matches the emulator-verified 4B092 build');
+    }
+  }
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deckel Dialog 11 – Firmware-Modder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Deckel Dialog 11 – Firmware-Modder</h1>
+  <p class="sub">Alles läuft lokal in deinem Browser. Es wird nichts hochgeladen, und auf dieser Seite liegt keine Firmware.</p>
+</header>
+
+<main>
+  <section class="warn">
+    <strong>Experimentell.</strong> Die Mods sind nur im Emulator geprüft. Bewahre die Original-EPROMs auf und sichere die
+    Maschinenparameter, bevor du etwas tauschst. Probieren nur mit fachkundiger Person und mit gesicherter Maschine
+    (keine Bewegung, keine Spindel).
+  </section>
+
+  <section>
+    <h2><span class="step">1</span> Mods auswählen</h2>
+    <div id="mods"></div>
+  </section>
+
+  <section>
+    <h2><span class="step">2</span> Benötigte Dateien</h2>
+    <p class="hint">Die Seite erkennt deine EPROM-Abbilder an der Prüfsumme, der Dateiname ist egal. Einzelne <code>.BIN</code>-Dateien oder ein ZIP gehen beide.</p>
+    <ul id="needs" class="needs"><li class="muted">Erst einen Mod auswählen.</li></ul>
+    <div id="drop" class="drop" tabindex="0">
+      <p><strong>Dateien hierher ziehen</strong> oder klicken zum Auswählen</p>
+      <p class="muted">EPROM-Abbilder (.BIN / .ZIP) und, falls verlangt, die Parameter-Datei (.TAP)</p>
+      <input id="file" type="file" multiple hidden>
+    </div>
+    <ul id="loaded" class="loaded"></ul>
+  </section>
+
+  <section>
+    <h2><span class="step">3</span> Paket bauen</h2>
+    <button id="start" disabled>Start</button>
+    <pre id="log" class="log" hidden></pre>
+    <a id="download" class="download" hidden>Paket herunterladen</a>
+  </section>
+</main>
+
+<footer>
+  Quelle und Analyse: <a href="https://github.com/Zendonir/Deckel-Dialog-11-Firmware-Mod">Deckel-Dialog-11-Firmware-Mod</a>.
+  Keine Gewähr. Nicht für den Produktionsbetrieb.
+</footer>
+
+<script src="mods.js"></script>
+<script src="payloads.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
