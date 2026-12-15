@@ -63,3 +63,9 @@ no spindle). No bypassing of safety devices.
   source commit `0a08355`) and PC client.
 - Test against the verified reference builds (needs firmware, not in the repository):
   `D11_ZIP=EPROM_Original.zip D11_TAP=machine.TAP node tests/test_mods.js`
+
+## License
+[MIT](LICENSE) © 2026 Zendonir – applies to the code in this repository. It does not
+cover the original control firmware, which is not part of this repository. EPROM
+images built with this tool contain that third-party code and are meant only for
+your own use with your own firmware.

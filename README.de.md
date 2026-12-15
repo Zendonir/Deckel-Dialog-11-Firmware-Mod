@@ -63,3 +63,9 @@ Parameter sichern. Probieren nur mit fachkundiger Person und mit gesicherter Mas
   Quelle Commit `0a08355`) und PC-Client.
 - Test gegen die geprüften Referenz-Builds (Firmware nötig, nicht im Repo):
   `D11_ZIP=EPROM_Original.zip D11_TAP=maschine.TAP node tests/test_mods.js`
+
+## Lizenz
+[MIT](LICENSE) © 2026 Zendonir – gilt für den Code in diesem Repository. Sie gilt nicht
+für die Original-Firmware der Steuerung, die nicht Teil dieses Repositorys ist. Mit
+diesem Werkzeug erzeugte EPROM-Abbilder enthalten diesen fremden Code und sind nur für
+den eigenen Gebrauch mit der eigenen Firmware bestimmt.
