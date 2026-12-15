@@ -1,5 +1,7 @@
 # Deckel Dialog 11 – Firmware-Modder
 
+**Online:** https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/
+
 Interaktive Seite: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
 
 1. Mods per Checkbox auswählen.
