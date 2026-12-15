@@ -1,9 +1,9 @@
 /* Dialog 11 firmware modder: user interface. */
 (function () {
   'use strict';
-  const M = window.D11Mods, P = window.D11Payloads;
+  const M = window.D11Mods, P = window.D11Payloads, I = window.D11I18n, t = I.t;
   const $ = (id) => document.getElementById(id);
-  const state = { selected: new Set(), level: { nsi: 'nsi_v05' }, chips: {}, params: null, paramsName: '', paramsError: '', seenOther: [] };
+  const state = { selected: new Set(), level: { nsi: 'nsi_v05' }, chips: {}, params: null, paramsName: '', paramsBytes: null, paramsError: '', seenOther: [], notes: [], dl: null };
   const modById = (id) => M.MODS.find((m) => m.id === id);
   const short = (n) => n.split('/').pop();
 
@@ -58,29 +58,26 @@
   function paramsBox() {
     const d = document.createElement('div');
     d.className = 'params';
-    d.innerHTML = '<div class="drop small" tabindex="0"><strong>Parameterdatei hochladen</strong>' +
-      '<span class="muted">TAP, PAR oder andere Textliste mit M-Nummern – das Format wird am Inhalt erkannt</span>' +
+    d.innerHTML = '<div class="drop small" tabindex="0"><strong></strong><span class="muted"></span>' +
       '<input type="file" hidden></div><div class="pstatus"></div>';
+    d.querySelector('strong').textContent = t('params.upload');
+    d.querySelector('.muted').textContent = t('params.uploadHint');
     const drop = d.querySelector('.drop'), inp = d.querySelector('input'), st = d.querySelector('.pstatus');
     if (state.params) {
       const p = state.params;
       st.className = 'pstatus ok';
-      st.textContent = `✓ ${state.paramsName}: ${p.format}, ${Object.keys(p.values).length} Parameter` +
-        (p.version ? `, Firmware-Stand ${p.version}` : ', Firmware-Stand nicht angegeben') + (p.ident ? ` – ${p.ident}` : '') +
-        (p.warnings.length ? ` (Hinweis: ${p.warnings.join('; ')})` : '');
+      st.textContent = t('params.ok', state.paramsName, p.format, Object.keys(p.values).length) +
+        (p.version ? t('params.version', p.version) : t('params.noVersion')) + (p.ident ? ` – ${p.ident}` : '') +
+        (p.warnings.length ? t('params.note', p.warnings.join('; ')) : '');
     } else if (state.paramsError) {
       st.className = 'pstatus bad';
       st.textContent = state.paramsError;
     }
     const takeParam = async (f) => {
       if (!f) return;
-      try {
-        state.params = M.parseParams(new Uint8Array(await f.arrayBuffer()));
-        state.paramsName = f.name; state.paramsError = '';
-      } catch (e) {
-        state.params = null;
-        state.paramsError = `✗ ${f.name}: keine Parameterdatei (${e.message})`;
-      }
+      state.paramsName = f.name;
+      state.paramsBytes = new Uint8Array(await f.arrayBuffer());
+      readParams();
       renderMods(); update();
     };
     drop.addEventListener('click', () => inp.click());
@@ -92,76 +89,89 @@
     return d;
   }
 
+  // parsed again on a language switch, so format, notes and errors follow it
+  function readParams() {
+    if (!state.paramsBytes) return;
+    try { state.params = M.parseParams(state.paramsBytes); state.paramsError = ''; }
+    catch (e) { state.params = null; state.paramsError = t('params.bad', state.paramsName, e.message); }
+  }
+
   // ------------------------------------------------------------ step 2: firmware
   function update() {
     const ul = $('needs');
     ul.innerHTML = '';
-    if (!state.selected.size) ul.innerHTML = '<li class="muted">Erst einen Mod auswählen.</li>';
+    if (!state.selected.size) { const li = document.createElement('li'); li.className = 'muted'; li.textContent = t('needs.none'); ul.appendChild(li); }
     let ready = state.selected.size > 0;
     const problems = [];
     for (const n of neededChips()) {
       if (!n.ids) {
         const li = document.createElement('li');
-        li.textContent = `${n.mod.title}: ` + Object.entries(n.choices).map(([v, ids]) => `${v}: Chips ${ids.map((i) => M.BY_ID[i].chip).join(', ')}`).join(' – oder – ') +
-          ' (der Stand ergibt sich aus Parameterdatei oder Firmware)';
+        li.textContent = t('needs.choice', n.mod.title,
+          Object.entries(n.choices).map(([v, ids]) => t('needs.choiceItem', v, ids.map((i) => M.BY_ID[i].chip).join(', '))).join(t('needs.or')));
         ul.appendChild(li);
         ready = false;
         continue;
       }
       for (const id of n.ids) {
         const k = M.BY_ID[id], li = document.createElement('li');
-        li.textContent = `${k.board} Chip ${k.chip}` + (k.ic !== k.chip ? ` (Sockel ${k.ic})` : '') + ` – für ${n.mod.title}`;
+        li.textContent = t('needs.chip', k.board, k.chip, k.ic !== k.chip ? t('needs.socket', k.ic) : '', n.mod.title);
         if (state.chips[id]) li.className = 'ok'; else ready = false;
         ul.appendChild(li);
       }
     }
     if (state.selected.has('params')) {
-      if (!state.params) { ready = false; problems.push('Parameterdatei fehlt (Feld beim Mod „Parameter-Hardcoding“).'); }
+      if (!state.params) { ready = false; problems.push(t('needs.noParams')); }
       const pv = state.params && state.params.version, cv = M.kdeprVersion(state.chips);
       if (pv && cv && pv !== cv && !M.KDEPR_BANKS[pv].chips.every((i) => state.chips[i]))
-        problems.push(`Parameterdatei ist für ${pv}, hochgeladen ist NPP-Firmware ${cv}.`);
+        problems.push(t('needs.mismatch', pv, cv));
     }
     if (state.selected.has('nsi') && state.seenOther.some((s) => /^NSI 4\.274B/.test(s)) && !(state.chips.NSI_A && state.chips.NSI_B))
-      problems.push('Den NSI-Link gibt es nur für NSI 7.07. Für die NSI 4.274B ist er noch nicht portiert.');
+      problems.push(t('needs.nsi4274'));
     for (const p of problems) { const li = document.createElement('li'); li.className = 'bad'; li.textContent = p; ul.appendChild(li); }
     $('start').disabled = !ready;
   }
 
-  function note(text, bad) {
-    const li = document.createElement('li');
-    li.textContent = text;
-    if (bad) li.className = 'bad';
-    $('loaded').appendChild(li);
+  // notes are kept as text builders and drawn again on a language switch
+  function note(text, bad) { state.notes.push({ text, bad }); renderNotes(); }
+  function renderNotes() {
+    const ul = $('loaded');
+    ul.innerHTML = '';
+    for (const n of state.notes) {
+      const li = document.createElement('li');
+      li.textContent = n.text();
+      if (n.bad) li.className = 'bad';
+      ul.appendChild(li);
+    }
   }
   async function take(name, data, inZip) {
     if (data.length > 3 && data[0] === 0x50 && data[1] === 0x4b && data[2] === 3 && data[3] === 4) {
       let n = 0;
       for (const f of await M.unzip(data)) n += (await take(f.name, f.data, true)) ? 1 : 0;
-      note(`${short(name)}: ZIP, ${n} passende EPROM-Abbilder gefunden`, n === 0);
+      note(() => t('loaded.zip', short(name), n), n === 0);
       return n > 0;
     }
     const h = await M.sha256(data), k = M.KNOWN[h];
     if (k) {
-      if (!state.chips[k.id]) note(`${short(name)}: erkannt als ${k.board} Chip ${k.chip}`);
+      if (!state.chips[k.id]) note(() => t('loaded.known', short(name), k.board, k.chip));
       state.chips[k.id] = data;
       return true;
     }
     if (M.OTHER[h]) {
       if (!state.seenOther.includes(M.OTHER[h])) state.seenOther.push(M.OTHER[h]);
-      if (!inZip) note(`${short(name)}: Original ${M.OTHER[h]} – für die gewählten Mods nicht nötig`);
+      if (!inZip) note(() => t('loaded.other', short(name), M.OTHER[h]));
       return false;
     }
     if (!inZip) {
-      let hint = '';
-      try { M.parseParams(data); hint = ' – das ist eine Parameterdatei: bitte beim Mod „Parameter-Hardcoding“ hochladen'; } catch (e) { /* not a parameter file */ }
-      note(`${short(name)}: keine bekannte Original-Firmware (7.07 / 4.274B)${hint}`, true);
+      let isParams = false;
+      try { M.parseParams(data); isParams = true; } catch (e) { /* not a parameter file */ }
+      note(() => t('loaded.unknown', short(name), isParams ? t('loaded.isParams') : ''), true);
     }
     return false;
   }
   async function takeFiles(list) {
     for (const f of list) {
       try { await take(f.name, new Uint8Array(await f.arrayBuffer()), false); }
-      catch (e) { note(`${f.name}: ${e.message}`, true); }
+      catch (e) { const msg = e.message; note(() => `${f.name}: ${msg}`, true); }
     }
     update();
   }
@@ -176,55 +186,73 @@
   // ------------------------------------------------------------ step 3: build
   function log(s) { const l = $('log'); l.hidden = false; l.textContent += s + '\n'; }
   $('start').addEventListener('click', async () => {
-    $('log').textContent = ''; $('download').hidden = true; $('start').disabled = true;
+    $('log').textContent = ''; $('download').hidden = true; state.dl = null; $('start').disabled = true;
     try {
       const out = {}, files = [], lines = [];
-      lines.push('Deckel Dialog 11 – gemoddete Firmware', `Erstellt: ${new Date().toLocaleString('de-DE')}`, '',
-        'EXPERIMENTELL. Original-EPROMs aufbewahren, Parameter vorher sichern.', '');
+      lines.push(t('readme.head'), t('readme.created', new Date().toLocaleString(I.lang === 'de' ? 'de-DE' : 'en-GB')), '',
+        t('readme.warn'), '');
       if (state.selected.has('params')) {
         const v = paramsVersion(), m = modById('params');
-        log(`▶ ${m.title} (Firmware ${v})`);
+        log(t('log.params', m.title, v));
         const r = M.modKdepr(state.chips, state.params.values, v), k = r.report;
         Object.assign(out, r.chips);
-        lines.push(`Mod: ${m.title} – Firmware-Stand ${v}`,
-          `  Parameterquelle: ${state.paramsName} (${state.params.format}${state.params.ident ? ', ' + state.params.ident : ''})`,
-          `  ${k.changed} Werte übernommen, ${k.same} schon gleich`,
-          `  Ohne Platz im ROM (nicht übernommen): ${k.noRoom.map((x) => 'M' + x).join(', ') || '–'}`,
-          `  Nicht in der Parameterdatei (bleiben 0): ${k.notInTap.map((x) => 'M' + x).join(', ') || '–'}`,
-          '  NPP-ROM-Prüfsumme unverändert (Ausgleich im ungenutzten Füllbereich).',
-          '  Verhalten: CMOS leer -> Steuerung nimmt diese Werte; CMOS mit Daten -> keine Änderung.',
-          v === '4.274B' ? '  Stand 4.274B: Aufbau und ROM-Summen geprüft, nicht im Emulator gelaufen.' : '  Stand 7.07: im Emulator geprüft.', '');
-        log(`  ${k.changed} Werte übernommen, Prüfsumme ausgeglichen`);
+        lines.push(t('readme.params', m.title, v),
+          t('readme.source', state.paramsName, state.params.format + (state.params.ident ? ', ' + state.params.ident : '')),
+          t('readme.counts', k.changed, k.same),
+          t('readme.noRoom', k.noRoom.map((x) => 'M' + x).join(', ') || '–'),
+          t('readme.notIn', k.notInTap.map((x) => 'M' + x).join(', ') || '–'),
+          t('readme.sum'), t('readme.behaviour'),
+          v === '4.274B' ? t('readme.v4274') : t('readme.v707'), '');
+        log(t('log.paramsDone', k.changed));
       }
       if (state.selected.has('nsi')) {
         const m = modById('nsi'), lvl = m.levels.find((l) => l.id === state.level.nsi);
-        log(`▶ ${m.title}, ${lvl.label}`);
+        log(t('log.nsi', m.title, lvl.label));
         const r = M.modNsi(state.chips, M.b64(P.bin[lvl.id]));
         Object.assign(out, r.chips);
-        lines.push(`Mod: ${m.title} – ${lvl.label}`, `  Nutzlast ${r.report.payloadBytes} Byte, NSI-Prüfsumme neu ${r.report.checksum}, Quelle ${P.source}`,
-          '  PC-Client im Ordner pc/ (Python 3, pyserial).', '');
+        lines.push(t('readme.nsi', m.title, lvl.label), t('readme.nsiInfo', r.report.payloadBytes, r.report.checksum, P.source),
+          t('readme.client'), '');
         for (const [n, txt] of Object.entries(P.client)) files.push({ name: n, data: new TextEncoder().encode(txt) });
-        log(`  Nutzlast eingesetzt, Prüfsumme ${r.report.checksum}`);
+        log(t('log.nsiDone', r.report.checksum));
       }
-      lines.push('Zu tauschende EPROMs (alle anderen bleiben original):');
+      lines.push(t('readme.swap'));
       for (const id of Object.keys(out).sort().reverse()) {
         const k = M.BY_ID[id], fn = `${k.board.replace(/ /g, '_')}_Chip_${k.chip}${k.ic !== k.chip ? '_' + k.ic : ''}.BIN`;
         files.unshift({ name: fn, data: out[id] });
-        lines.push(`  ${fn}  ->  ${k.board}, Chip ${k.chip}${k.ic !== k.chip ? ', Sockel ' + k.ic : ''}`,
-          `    SHA-256 neu:      ${await M.sha256(out[id])}`, `    SHA-256 original: ${k.sha256}`);
+        lines.push(t('readme.chip', fn, k.board, k.chip, k.ic !== k.chip ? t('readme.chipSocket', k.ic) : ''),
+          t('readme.shaNew', await M.sha256(out[id])), t('readme.shaOrig', k.sha256));
         log(`  ${fn}`);
       }
-      files.push({ name: 'LIESMICH.txt', data: new TextEncoder().encode(lines.join('\r\n') + '\r\n') });
+      files.push({ name: t('readme.file'), data: new TextEncoder().encode(lines.join('\r\n') + '\r\n') });
       const zip = M.zipStore(files), a = $('download');
       a.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
       a.download = `Dialog11_Mod_${new Date().toISOString().slice(0, 10)}.zip`;
-      a.textContent = `Paket herunterladen (${a.download}, ${(zip.length / 1024).toFixed(0)} KiB)`;
+      state.dl = { name: a.download, kib: (zip.length / 1024).toFixed(0) };
+      a.textContent = t('download.full', state.dl.name, state.dl.kib);
       a.hidden = false;
-      log('✓ Fertig.');
+      log(t('log.done'));
     } catch (e) {
-      log('✗ Fehler: ' + e.message);
+      log(t('log.error', e.message));
     } finally { update(); }
   });
 
-  renderMods(); update();
+  // ------------------------------------------------------------ language
+  function renderStatic() {
+    document.documentElement.lang = I.lang;
+    document.title = t('page.title');
+    for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+    for (const el of document.querySelectorAll('[data-i18n-html]')) el.innerHTML = t(el.dataset.i18nHtml);
+    const src = document.createElement('a');
+    src.href = 'https://github.com/Zendonir/Deckel-Dialog-11-Firmware-Mod';
+    src.textContent = 'Deckel-Dialog-11-Firmware-Mod';
+    const parts = t('footer').split('{0}'), f = $('footer');
+    f.textContent = '';
+    f.append(parts[0], src, parts[1] || '');
+    if (state.dl) $('download').textContent = t('download.full', state.dl.name, state.dl.kib);
+    for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === I.lang));
+  }
+  for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => I.setLang(b.dataset.lang));
+  I.onChange(() => { readParams(); renderStatic(); renderMods(); renderNotes(); update(); });
+
+  renderStatic(); renderMods(); update();
 })();

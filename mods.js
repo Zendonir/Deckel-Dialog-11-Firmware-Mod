@@ -6,6 +6,8 @@
  */
 (function (root) {
   'use strict';
+  const I18N = root.D11I18n || (typeof require === 'function' ? require('./i18n.js') : null);
+  const t = (k, ...a) => (I18N ? I18N.t(k, ...a) : k);
 
   // ---------------------------------------------------------------- known chips
   const KNOWN = {
@@ -45,7 +47,7 @@
     let s = '';
     for (const b of bytes) s += String.fromCharCode(b & 0x7f);
     const a = s.indexOf('%');
-    if (a < 0) throw new Error('Keine MPG-Daten gefunden (kein "%").');
+    if (a < 0) throw new Error(t('err.noMpg'));
     s = s.slice(a);
     const e = s.indexOf('\x04');
     if (e >= 0) s = s.slice(0, e);
@@ -55,24 +57,24 @@
     while (i < lines.length) {
       if (lines[i] === '') { i++; continue; }
       const h = /^%MPG(\d{2}) \(([^()]+)\)$/.exec(lines[i]);
-      if (!h) throw new Error(`Zeile ${i + 1}: kein MPG-Blockkopf`);
+      if (!h) throw new Error(t('err.noHead', i + 1));
       const start = i++;
       while (i < lines.length && lines[i] !== '?') {
         const r = /^M(\d{5}) (.*)$/.exec(lines[i]);
-        if (!r) throw new Error(`Zeile ${i + 1}: ungültiger Eintrag`);
+        if (!r) throw new Error(t('err.badEntry', i + 1));
         const mp = parseInt(r[1], 10);
         if (!(mp in values)) values[mp] = r[2].trim();
         i++;
       }
-      if (i + 1 >= lines.length) throw new Error(`MPG${h[1]}: Block abgeschnitten`);
+      if (i + 1 >= lines.length) throw new Error(t('err.cut', h[1]));
       const want = parseInt(lines[i + 1], 16);
       let got = 0;
       for (const ch of lines.slice(start, i).join('').replace(/ /g, '')) got += ch.charCodeAt(0);
-      if ((got & 0xffff) !== want) warnings.push(`MPG${h[1]}: Prüfsumme stimmt nicht`);
+      if ((got & 0xffff) !== want) warnings.push(t('warn.sum', h[1]));
       blocks++;
       i += 2;
     }
-    if (!blocks) throw new Error('Leere TAP-Datei');
+    if (!blocks) throw new Error(t('err.emptyTap'));
     return { values, blocks, warnings };
   }
 
@@ -113,12 +115,12 @@
       for (let i = 0; i < 6; i++) if (bank[s + i] !== name[i]) { ok = false; break; }
       if (ok && rd32(bank, s - 4) === base + s + 6) head = s - 4;
     }
-    if (head < 0) throw new Error('KDEPR-Satz nicht gefunden');
+    if (head < 0) throw new Error(t('err.noKdepr'));
     const map = {};
     let blocks = 0;
     for (let e = head + 0x1c; rd32(bank, e + 0x14) === 0x4e494cff; e += 0x18) {
       const blk = rd32(bank, e + 4) - base, len = rd32(bank, blk + 4), end = blk + 8 + len;
-      if (blk < 0 || end > bank.length) throw new Error('KDEPR-Blockliste ungültig');
+      if (blk < 0 || end > bank.length) throw new Error(t('err.badBlocks'));
       let p = blk + 8;
       while (p < end && bank[p] === 0) p++;
       while (p < end) {
@@ -131,7 +133,7 @@
       }
       blocks++;
     }
-    if (!blocks) throw new Error('KDEPR ohne Blöcke');
+    if (!blocks) throw new Error(t('err.noBlocks'));
     return { map, head, blocks };
   }
   function kdeprVersion(chips) {
@@ -142,22 +144,22 @@
     const v = value.trim();
     const isInt = /^[+-]?\d+$/.test(v);
     if (L === 1 && (!isInt || orig[0] >= 0x20)) {          // character MP (axis letter etc.)
-      if (v.length !== 1) throw new Error(`Zeichen erwartet, "${v}" gefunden`);
+      if (v.length !== 1) throw new Error(t('err.char', v));
       return Uint8Array.of(v.charCodeAt(0));
     }
     let n;
     const d = /^([+-]?)(\d*)\.(\d*)$/.exec(v);
     if (d) {                                               // decimal: thousandths, 32 bit
-      if (L !== 4 || d[3].length > 3 || (d[2] + d[3]) === '') throw new Error(`Dezimalwert "${v}" passt nicht`);
+      if (L !== 4 || d[3].length > 3 || (d[2] + d[3]) === '') throw new Error(t('err.decimal', v));
       n = BigInt((d[2] || '0') + d[3].padEnd(3, '0'));
       if (d[1] === '-') n = -n;
     } else if (isInt) {
       n = BigInt(v);
     } else {
-      throw new Error(`Wert "${v}" nicht lesbar`);
+      throw new Error(t('err.unreadable', v));
     }
     const bits = BigInt(8 * L);
-    if (n < -(1n << (bits - 1n)) || n >= (1n << (bits - 1n))) throw new Error(`Wert ${v} passt nicht in ${L} Byte`);
+    if (n < -(1n << (bits - 1n)) || n >= (1n << (bits - 1n))) throw new Error(t('err.range', v, L));
     if (n < 0) n += 1n << bits;
     const out = new Uint8Array(L);
     for (let i = L - 1; i >= 0; i--) { out[i] = Number(n & 0xffn); n >>= 8n; }
@@ -166,10 +168,10 @@
   function modKdepr(chips, tapValues, version) {
     version = version || kdeprVersion(chips);
     const cfg = KDEPR_BANKS[version];
-    if (!cfg) throw new Error('NPP-EPROMs für den Parameter-Mod fehlen');
+    if (!cfg) throw new Error(t('err.noNpp'));
     const bank = nppBank(chips, cfg.chips);
     const target = sum16(bank, 0, NPP_BANK);
-    for (let p = FILLER[0]; p < FILLER[1]; p++) if (bank[p] !== 0xff) throw new Error('Füllbereich nicht leer: unbekannte Firmware');
+    for (let p = FILLER[0]; p < FILLER[1]; p++) if (bank[p] !== 0xff) throw new Error(t('err.filler'));
     const found = kdeprRecords(bank, cfg.base), recs = found.map;
     const rep = { version, blocks: found.blocks, changed: 0, same: 0, notInTap: [], noRoom: [], errors: [], ambiguous: [] };
     for (const mpS of Object.keys(recs).sort((a, b) => a - b)) {
@@ -188,10 +190,10 @@
       for (let i = 0; i < L; i++) if (bank[p + 4 + i] !== val[i]) diff = true;
       if (diff) { bank.set(val, p + 4); rep.changed++; } else rep.same++;
     }
-    if (rep.errors.length) throw new Error('Parameterwerte passen nicht ins ROM:\n' + rep.errors.join('\n'));
+    if (rep.errors.length) throw new Error(t('err.values', rep.errors.join('\n')));
     let need = (sum16(bank, 0, NPP_BANK) - target) & 0xffff, q = FILLER[0];
     while (need) { const k = Math.min(need, 0xff); bank[q++] = 0xff - k; need -= k; }
-    if (sum16(bank, 0, NPP_BANK) !== target) throw new Error('Prüfsummenausgleich fehlgeschlagen');
+    if (sum16(bank, 0, NPP_BANK) !== target) throw new Error(t('err.compensate'));
     rep.fillerBytes = q - FILLER[0];
     return { chips: splitNpp(bank, cfg.chips), report: rep };
   }
@@ -204,10 +206,10 @@
     for (let i = 0; i < 0x10000; i++) { bank[2 * i] = b[i]; bank[2 * i + 1] = a[i]; }
     const rd32 = (o) => ((bank[o] << 24) | (bank[o + 1] << 16) | (bank[o + 2] << 8) | bank[o + 3]) >>> 0;
     const start = rd32(12), end = rd32(16), stored = (bank[20] << 8) | bank[21];
-    if (start !== 0x80020 || end !== 0x9ffff || stored !== 0xd937) throw new Error('NSI-Prüfsummenkopf unbekannt');
+    if (start !== 0x80020 || end !== 0x9ffff || stored !== 0xd937) throw new Error(t('err.nsiHead'));
     const at = NSI_HOOK - NSI_BASE, off = NSI_START - NSI_BASE;
-    for (let i = 0; i < 6; i++) if (bank[at + i] !== HOOK_OLD[i]) throw new Error('NSI-Einsprung unbekannt (schon gemoddet?)');
-    for (let i = 0; i < payload.length; i++) if (bank[off + i] !== 0xff) throw new Error('NSI-Erweiterungsbereich belegt');
+    for (let i = 0; i < 6; i++) if (bank[at + i] !== HOOK_OLD[i]) throw new Error(t('err.nsiHook'));
+    for (let i = 0; i < payload.length; i++) if (bank[off + i] !== 0xff) throw new Error(t('err.nsiSpace'));
     bank.set(HOOK_NEW, at);
     bank.set(payload, off);
     const s = sum16(bank, start - NSI_BASE, end - NSI_BASE + 1);
@@ -221,24 +223,21 @@
   const MODS = [
     {
       id: 'params',
-      title: 'Parameter-Hardcoding',
-      text: 'Deine Maschinenparameter werden fest ins NPP-ROM geschrieben (Satz KDEPR). Ist das CMOS leer (z. B. nach ' +
-        'Batterieausfall), arbeitet die Steuerung mit diesen Werten statt mit Nullen. Sind Daten im CMOS, ändert sich nichts. ' +
-        'Es ändern sich nur 4 NPP-EPROMs (7.07: I, K, L, M – 4.274B: A, B, C, D).',
-      status: '7.07 im Emulator geprüft · 4.274B statisch geprüft (Aufbau, ROM-Summen)',
+      get title() { return t('mod.params.title'); },
+      get text() { return t('mod.params.text'); },
+      get status() { return t('mod.params.status'); },
       chips: { '7.07': ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M'], '4.274B': ['NPP4_A', 'NPP4_B', 'NPP4_C', 'NPP4_D'] },
       needsParams: true,
     },
     {
       id: 'nsi',
-      title: 'Erweiterte Live-Kommunikation (NSI-Link)',
-      text: 'Live-Daten über die serielle Schnittstelle nach dem NSI-Link-Protokoll: Rohdaten, KRam, SPS-Abbild. ' +
-        'Ändert NSI-EPROMs A und B, PC-Client liegt bei. Nur für NSI 7.07.',
-      status: 'ALPHA, nur im Emulator geprüft',
+      get title() { return t('mod.nsi.title'); },
+      get text() { return t('mod.nsi.text'); },
+      get status() { return t('mod.nsi.status'); },
       chips: { '7.07': ['NSI_A', 'NSI_B'] },
       levels: [
-        { id: 'nsi_v05', label: 'Protokoll V0.5 – lesen + feste SPS-Sätze M/I/Q/K (empfohlen)' },
-        { id: 'nsi_v04', label: 'Protokoll V0.4 – nur lesen' },
+        { id: 'nsi_v05', get label() { return t('mod.nsi.v05'); } },
+        { id: 'nsi_v04', get label() { return t('mod.nsi.v04'); } },
       ],
     },
   ];
@@ -247,10 +246,10 @@
   // Any text format with M-numbers: %MPG tape/PAR export first, then a loose
   // "M01201 = 100" style. Decided by content, never by file name.
   function parseParams(bytes) {
-    if (bytes.length < 200 || bytes.length > 4 << 20) throw new Error('Größe passt nicht zu einer Parameterdatei');
+    if (bytes.length < 200 || bytes.length > 4 << 20) throw new Error(t('err.size'));
     let bin = 0;
     for (let i = 0; i < Math.min(bytes.length, 8192); i++) { const c = bytes[i] & 0x7f; if (c < 9 || (c > 13 && c < 32 && c !== 4)) bin++; }
-    if (bin > 40) throw new Error('Binärdaten, keine Parameterdatei');
+    if (bin > 40) throw new Error(t('err.binary'));
     let res;
     try { res = parseTap(bytes); res.format = '%MPG (TAP/PAR)'; }
     catch (e) {
@@ -260,11 +259,11 @@
         const m = /^\s*M?(\d{5})\s*[=:;,\t ]\s*(.*?)\s*$/.exec(line);
         if (m && !(+m[1] in values)) values[+m[1]] = m[2].replace(/^"(.*)"$/, '$1');
       }
-      res = { values, blocks: 0, warnings: ['kein %MPG-Format, Zeilen einzeln gelesen'], format: 'Textliste' };
+      res = { values, blocks: 0, warnings: [t('warn.lines')], format: t('fmt.text') };
     }
     const mps = Object.keys(res.values).map(Number);
     const core = mps.filter((n) => n >= 1000 && n < 46000).length;
-    if (mps.length < 100 || core < 80) throw new Error(`zu wenige Maschinenparameter (${mps.length})`);
+    if (mps.length < 100 || core < 80) throw new Error(t('err.few', mps.length));
     const npp = res.values[65012] || '';
     res.version = /4\.274/.test(npp) ? '4.274B' : /7\.0\d/.test(npp) ? '7.07' : null;
     res.ident = [res.values[65000], res.values[65033], res.values[65037]].filter(Boolean).join(' · ');
@@ -311,11 +310,11 @@
     const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), out = [];
     let e = u8.length - 22;
     while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
-    if (e < 0) throw new Error('Kein gültiges ZIP');
+    if (e < 0) throw new Error(t('err.zip'));
     let p = dv.getUint32(e + 16, true);
     const count = dv.getUint16(e + 10, true), dec = new TextDecoder();
     for (let i = 0; i < count; i++) {
-      if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('ZIP-Verzeichnis beschädigt');
+      if (dv.getUint32(p, true) !== 0x02014b50) throw new Error(t('err.zipDir'));
       const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
       const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
       const lo = dv.getUint32(p + 42, true), name = dec.decode(u8.subarray(p + 46, p + 46 + nl));

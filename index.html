@@ -8,46 +8,43 @@
 </head>
 <body>
 <header>
-  <h1>Deckel Dialog 11 – Firmware-Modder</h1>
-  <p class="sub">Für Firmware-Stand 7.07 und 4.274B. Alles läuft lokal in deinem Browser: Es wird nichts hochgeladen, und auf dieser Seite liegt keine Firmware.</p>
+  <div class="lang" role="group" aria-label="Sprache / Language">
+    <button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <h1 data-i18n="page.title">Deckel Dialog 11 – Firmware-Modder</h1>
+  <p class="sub" data-i18n="page.sub"></p>
 </header>
 
 <main>
-  <section class="warn">
-    <strong>Experimentell.</strong> Die Mods sind nur im Emulator bzw. statisch geprüft. Bewahre die Original-EPROMs auf und
-    sichere die Maschinenparameter, bevor du etwas tauschst. Probieren nur mit fachkundiger Person und mit gesicherter Maschine
-    (keine Bewegung, keine Spindel).
-  </section>
+  <section class="warn" data-i18n-html="page.warn"></section>
 
   <section>
-    <h2><span class="step">1</span> Mods auswählen</h2>
+    <h2><span class="step">1</span> <span data-i18n="step1"></span></h2>
     <div id="mods"></div>
   </section>
 
   <section>
-    <h2><span class="step">2</span> Original-Firmware hochladen</h2>
-    <p class="hint">Jede Datei wird am Inhalt (Prüfsumme) erkannt, der Dateiname ist egal. Einzelne EPROM-Abbilder oder ein ZIP gehen beide.</p>
-    <ul id="needs" class="needs"><li class="muted">Erst einen Mod auswählen.</li></ul>
+    <h2><span class="step">2</span> <span data-i18n="step2"></span></h2>
+    <p class="hint" data-i18n="step2.hint"></p>
+    <ul id="needs" class="needs"></ul>
     <div id="drop" class="drop" tabindex="0">
-      <p><strong>EPROM-Abbilder hierher ziehen</strong> oder klicken zum Auswählen</p>
+      <p data-i18n-html="step2.drop"></p>
       <input id="file" type="file" multiple hidden>
     </div>
     <ul id="loaded" class="loaded"></ul>
   </section>
 
   <section>
-    <h2><span class="step">3</span> Paket bauen</h2>
-    <button id="start" disabled>Start</button>
+    <h2><span class="step">3</span> <span data-i18n="step3"></span></h2>
+    <button id="start" data-i18n="start" disabled>Start</button>
     <pre id="log" class="log" hidden></pre>
-    <a id="download" class="download" hidden>Paket herunterladen</a>
+    <a id="download" class="download" hidden></a>
   </section>
 </main>
 
-<footer>
-  Quelle: <a href="https://github.com/Zendonir/Deckel-Dialog-11-Firmware-Mod">Deckel-Dialog-11-Firmware-Mod</a>.
-  Keine Gewähr. Nicht für den Produktionsbetrieb.
-</footer>
+<footer id="footer"></footer>
 
+<script src="i18n.js"></script>
 <script src="mods.js"></script>
 <script src="payloads.js"></script>
 <script src="app.js"></script>

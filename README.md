@@ -8,8 +8,12 @@ Interaktive Seite: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
    am Inhalt, ob es eine Parameterdatei ist und für welchen Firmware-Stand.
 3. Die angezeigten Original-EPROM-Abbilder hochladen, einzeln oder als ZIP.
    **Dateinamen sind egal**: Jede Datei wird am Inhalt (SHA-256) erkannt.
-4. *Start* – das fertige Paket (geänderte EPROMs, LIESMICH mit Chip/Sockel und
+4. *Start* – das fertige Paket (geänderte EPROMs, LIESMICH bzw. README mit Chip/Sockel und
    Prüfsummen, ggf. PC-Client) wird heruntergeladen.
+
+Die Seite gibt es auf Deutsch und Englisch (Umschalter oben rechts). Beim ersten Besuch
+richtet sie sich nach der Browsersprache, danach merkt sie sich die Wahl. Die Texte
+stehen in `i18n.js`.
 
 Alles läuft lokal im Browser. Es wird nichts hochgeladen. Dieses Repository
 enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten.

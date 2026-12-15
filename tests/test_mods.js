@@ -59,3 +59,13 @@ const EXPECT = {
     }
   }
 })().catch((e) => { console.error(e); process.exit(1); });
+
+// both languages carry the same texts and placeholders
+{
+  const I = require('../i18n.js');
+  const { de, en } = I.DICT;
+  const ph = (s) => (s.match(/\{\d+\}/g) || []).sort().join();
+  assert.deepStrictEqual(Object.keys(en).sort(), Object.keys(de).sort(), 'i18n keys differ');
+  for (const k of Object.keys(de)) assert.strictEqual(ph(en[k]), ph(de[k]), `i18n placeholders differ: ${k}`);
+  console.log('i18n de/en', Object.keys(de).length, 'texts, keys and placeholders match');
+}
