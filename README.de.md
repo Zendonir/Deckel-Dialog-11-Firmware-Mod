@@ -1,0 +1,65 @@
+# Deckel Dialog 11 – Firmware-Modder
+
+🌐 [English](README.md) | **Deutsch**
+
+Interaktive Seite: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
+
+1. Mods per Checkbox auswählen.
+2. Beim **Parameter-Hardcoding** die Parameterdatei im eigenen Feld daneben hochladen.
+   Das Format ist egal (TAP, PAR-Export, Textliste mit M-Nummern). Die Seite prüft
+   am Inhalt, ob es eine Parameterdatei ist und für welchen Firmware-Stand.
+3. Die angezeigten Original-EPROM-Abbilder hochladen, einzeln oder als ZIP.
+   **Dateinamen sind egal**: Jede Datei wird am Inhalt (SHA-256) erkannt.
+4. *Start* – das fertige Paket (geänderte EPROMs, LIESMICH bzw. README mit Chip/Sockel und
+   Prüfsummen, ggf. PC-Client) wird heruntergeladen.
+
+Die Seite gibt es auf Deutsch und Englisch (Umschalter oben rechts). Beim ersten Besuch
+richtet sie sich nach der Browsersprache, danach merkt sie sich die Wahl. Die Texte
+stehen in `i18n.js`.
+
+Alles läuft lokal im Browser. Es wird nichts hochgeladen. Dieses Repository
+enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten.
+
+## Mods
+
+| Mod | Firmware-Stand | Ändert | Prüfstand |
+|---|---|---|---|
+| Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
+| Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
+| Erweiterte Live-Kommunikation (NSI-Link, Protokoll V0.5 oder V0.4) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | ALPHA, Emulator |
+
+Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark ab
+(nur rund 21 % gleiche Bytes) und braucht eine eigene Portierung.
+
+### Parameter-Hardcoding (KDEPR)
+- Die NPP liest beim Start mit **leerem CMOS** jeden fehlenden Maschinenparameter aus
+  dem ROM-Satz KDEPR. Im Original stehen dort Nullen. Der Mod trägt deine Werte ein.
+- Mit gültigem CMOS liest die NPP den ROM-Satz nicht. Das CMOS bleibt unverändert
+  (7.07 im Emulator: byte-identisch zur Original-Firmware).
+- Beide Stände haben denselben Aufbau: Satz 2 „KDEPR“ mit Blockliste und dem
+  Datensatzformat Länge, 02, MP, Wert, Flag. Die Seite findet KDEPR über den Namen,
+  nicht über feste Adressen.
+- Die NPP-ROM-Prüfung (Bytesumme je Modul) bleibt gültig: Der Unterschied wird in
+  ungenutzten 0xFF-Bytes derselben Bank ausgeglichen.
+  - 7.07: Modul 0x420–0x17FFFF, Sollwert 0x605F.
+  - 4.274B: Bank 0, Modul 0x420–0x7FFFF, Sollwert 0xB280.
+- Nicht übernommen, weil im ROM kein Platz ist: die Kenntexte M65000 und
+  M65008–M65037.
+- Werte-Kodierung: Ganzzahl mit Vorzeichen in 1, 2 oder 4 Byte. Dezimalwerte werden
+  ×1000 als 32 Bit gespeichert, Achsbuchstaben als ein ASCII-Byte.
+
+Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
+`docs/NSI_BIDIRECTIONAL_LINK.md` und `docs/NSI_V04_V05_SPS_ABBILD.md`.
+
+## Sicherheit
+Experimentell, nicht an der Maschine geprüft. Original-EPROMs aufbewahren und
+Parameter sichern. Probieren nur mit fachkundiger Person und mit gesicherter Maschine
+(keine Bewegung, keine Spindel). Keine Umgehung von Schutzeinrichtungen.
+
+## Entwicklung
+- `mods.js` – Kern (Erkennung, Patches, ZIP), läuft im Browser und in Node.
+- `i18n.js` – alle Texte der Seite auf Deutsch und Englisch.
+- `payloads.js` – erzeugt von `tools/build_payloads.py`: NSI-Hooks (eigener Code,
+  Quelle Commit `0a08355`) und PC-Client.
+- Test gegen die geprüften Referenz-Builds (Firmware nötig, nicht im Repo):
+  `D11_ZIP=EPROM_Original.zip D11_TAP=maschine.TAP node tests/test_mods.js`

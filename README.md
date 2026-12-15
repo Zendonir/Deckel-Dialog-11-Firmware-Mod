@@ -1,62 +1,65 @@
-# Deckel Dialog 11 – Firmware-Modder
+# Deckel Dialog 11 – Firmware Modder
 
-Interaktive Seite: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
+🌐 **English** | [Deutsch](README.de.md)
 
-1. Mods per Checkbox auswählen.
-2. Beim **Parameter-Hardcoding** die Parameterdatei im eigenen Feld daneben hochladen.
-   Das Format ist egal (TAP, PAR-Export, Textliste mit M-Nummern). Die Seite prüft
-   am Inhalt, ob es eine Parameterdatei ist und für welchen Firmware-Stand.
-3. Die angezeigten Original-EPROM-Abbilder hochladen, einzeln oder als ZIP.
-   **Dateinamen sind egal**: Jede Datei wird am Inhalt (SHA-256) erkannt.
-4. *Start* – das fertige Paket (geänderte EPROMs, LIESMICH bzw. README mit Chip/Sockel und
-   Prüfsummen, ggf. PC-Client) wird heruntergeladen.
+Interactive page: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
 
-Die Seite gibt es auf Deutsch und Englisch (Umschalter oben rechts). Beim ersten Besuch
-richtet sie sich nach der Browsersprache, danach merkt sie sich die Wahl. Die Texte
-stehen in `i18n.js`.
+1. Select the mods with the checkboxes.
+2. For **Parameter hardcoding**, upload the parameter file in its own field next to it.
+   Any format works (TAP, PAR export, text list with M numbers). The page checks by
+   content that it is a parameter file and which firmware version it is for.
+3. Upload the original EPROM images it asks for, one by one or as a ZIP.
+   **File names do not matter**: every file is recognised by its content (SHA-256).
+4. *Start* – the finished package is downloaded (modified EPROMs, a README with chip,
+   socket and checksums, and the PC client if needed).
 
-Alles läuft lokal im Browser. Es wird nichts hochgeladen. Dieses Repository
-enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten.
+The page is available in English and German (switch at the top right). On the first
+visit it follows the browser language, after that it remembers your choice. The texts
+are in `i18n.js`.
+
+Everything runs locally in the browser. Nothing is uploaded. This repository contains
+**no firmware**, only checksums of the originals and our own payloads.
 
 ## Mods
 
-| Mod | Firmware-Stand | Ändert | Prüfstand |
+| Mod | Firmware | Changes | Checked |
 |---|---|---|---|
-| Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
-| Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
-| Erweiterte Live-Kommunikation (NSI-Link, Protokoll V0.5 oder V0.4) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | ALPHA, Emulator |
+| Parameter hardcoding | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
+| Parameter hardcoding | 4.274B | NPP chips A, B, C, D | statically: structure and ROM sums |
+| Extended live communication (NSI link, protocol V0.5 or V0.4) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | ALPHA, emulator |
 
-Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark ab
-(nur rund 21 % gleiche Bytes) und braucht eine eigene Portierung.
+The NSI link does not exist for NSI 4.274B yet. Its firmware differs a lot (only about
+21 % identical bytes) and needs a separate port.
 
-### Parameter-Hardcoding (KDEPR)
-- Die NPP liest beim Start mit **leerem CMOS** jeden fehlenden Maschinenparameter aus
-  dem ROM-Satz KDEPR. Im Original stehen dort Nullen. Der Mod trägt deine Werte ein.
-- Mit gültigem CMOS liest die NPP den ROM-Satz nicht. Das CMOS bleibt unverändert
-  (7.07 im Emulator: byte-identisch zur Original-Firmware).
-- Beide Stände haben denselben Aufbau: Satz 2 „KDEPR“ mit Blockliste und dem
-  Datensatzformat Länge, 02, MP, Wert, Flag. Die Seite findet KDEPR über den Namen,
-  nicht über feste Adressen.
-- Die NPP-ROM-Prüfung (Bytesumme je Modul) bleibt gültig: Der Unterschied wird in
-  ungenutzten 0xFF-Bytes derselben Bank ausgeglichen.
-  - 7.07: Modul 0x420–0x17FFFF, Sollwert 0x605F.
-  - 4.274B: Bank 0, Modul 0x420–0x7FFFF, Sollwert 0xB280.
-- Nicht übernommen, weil im ROM kein Platz ist: die Kenntexte M65000 und
+### Parameter hardcoding (KDEPR)
+- At start-up with an **empty CMOS**, the NPP reads every missing machine parameter
+  from the ROM set KDEPR. The original holds zeros there. The mod puts your values in.
+- With a valid CMOS, the NPP does not read the ROM set. The CMOS stays unchanged
+  (7.07 in the emulator: byte-identical to the original firmware).
+- Both versions have the same structure: set 2 "KDEPR" with a block list and the
+  record format length, 02, MP, value, flag. The page finds KDEPR by its name, not
+  by fixed addresses.
+- The NPP ROM test (byte sum per module) stays valid: the difference is compensated
+  in unused 0xFF bytes of the same bank.
+  - 7.07: module 0x420–0x17FFFF, target 0x605F.
+  - 4.274B: bank 0, module 0x420–0x7FFFF, target 0xB280.
+- Not applied, because there is no room in the ROM: the identity texts M65000 and
   M65008–M65037.
-- Werte-Kodierung: Ganzzahl mit Vorzeichen in 1, 2 oder 4 Byte. Dezimalwerte werden
-  ×1000 als 32 Bit gespeichert, Achsbuchstaben als ein ASCII-Byte.
+- Value encoding: signed integer in 1, 2 or 4 bytes. Decimal values are stored ×1000
+  as 32 bits, axis letters as one ASCII byte.
 
-Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
-`docs/NSI_BIDIRECTIONAL_LINK.md` und `docs/NSI_V04_V05_SPS_ABBILD.md`.
+Analysis and evidence: repository *Deckel-Dialog-11-Reverse-Engineering*,
+`docs/NSI_BIDIRECTIONAL_LINK.md` and `docs/NSI_V04_V05_SPS_ABBILD.md`.
 
-## Sicherheit
-Experimentell, nicht an der Maschine geprüft. Original-EPROMs aufbewahren und
-Parameter sichern. Probieren nur mit fachkundiger Person und mit gesicherter Maschine
-(keine Bewegung, keine Spindel). Keine Umgehung von Schutzeinrichtungen.
+## Safety
+Experimental, not tested on a machine. Keep the original EPROMs and back up the
+parameters. Try it only with a qualified person and a secured machine (no motion,
+no spindle). No bypassing of safety devices.
 
-## Entwicklung
-- `mods.js` – Kern (Erkennung, Patches, ZIP), läuft im Browser und in Node.
-- `payloads.js` – erzeugt von `tools/build_payloads.py`: NSI-Hooks (eigener Code,
-  Quelle Commit `0a08355`) und PC-Client.
-- Test gegen die geprüften Referenz-Builds (Firmware nötig, nicht im Repo):
-  `D11_ZIP=EPROM_Original.zip D11_TAP=maschine.TAP node tests/test_mods.js`
+## Development
+- `mods.js` – core (recognition, patches, ZIP), runs in the browser and in Node.
+- `i18n.js` – all page texts in English and German.
+- `payloads.js` – generated by `tools/build_payloads.py`: NSI hooks (our own code,
+  source commit `0a08355`) and PC client.
+- Test against the verified reference builds (needs firmware, not in the repository):
+  `D11_ZIP=EPROM_Original.zip D11_TAP=machine.TAP node tests/test_mods.js`
