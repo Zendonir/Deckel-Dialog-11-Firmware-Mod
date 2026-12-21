@@ -37,7 +37,7 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 |---|---|---|---|
 | Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
-| 3D-Taster: Antast-Menü mit Nullpunkt und Winkel (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
+| 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
 | Erweiterte Live-Kommunikation (NSI-Link, Protokoll V0.5 oder V0.4) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | ALPHA, Emulator |
 
 Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark ab
@@ -65,29 +65,38 @@ Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark 
 - Werte-Kodierung: Ganzzahl mit Vorzeichen in 1, 2 oder 4 Byte. Dezimalwerte werden
   ×1000 als 32 Bit gespeichert, Achsbuchstaben als ein ASCII-Byte.
 
-### 3D-Taster: Antast-Menü mit Nullpunkt und Winkel (Beta)
-- Für einen mechanischen 3D-Taster mit Messuhr (Messuhr auf 0 = Spindelachse auf der Kante).
+### 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta)
+- Für einen mechanischen 3D-Taster mit Messuhr (Uhr auf 0 = Spindelachse an der Kante).
 - Handbetrieb (BA 1): Softkey 4 „Antasten 3D-Taster“ öffnet eine eigene Softkey-Zeile:
 
   | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
   |---|---|---|---|---|---|---|---|
-  | X Null | Y Null | Z Null | X Rotation | Y Rotation | Z Rotation | Nullpunkt Loeschen | zurueck |
+  | X Null | Y Null | Z Null | Mitte 2 Punkte | Kreis 3 Punkte | Rotation 2 Punkte | Rotation löschen | zurück |
 
-- X/Y/Z Null: die Achse wird an der aktuellen Position 0. Der Mod gibt die
-  originalen Preset-Tasten ein (Preset, `X`, `0`, Eingabe, Preset).
-- X/Y/Z Rotation: zweiten Punkt antasten, Taste drücken. Der Softkey zeigt den
-  Winkel der Linie vom Preset-Nullpunkt zu diesem Punkt (0,0001 Grad, gegen den
-  Uhrzeigersinn positiv wie G55/G56 W). X: Kante entlang Y, Y: Kante entlang X,
-  Z: Neigung der Fläche über X oder Y (der längere Versatz, Anzeige XZ/YZ).
-  Abstände unter 1 mm zeigen `--`.
-- Der Winkel wird nicht auf die Bewegung angewendet; er ist der Wert für
-  `G56 ... W` im Programm. Nullpunkt Loeschen löscht die Winkel (der
-  Preset-Nullpunkt bleibt).
-- NPP: Code in der Tastenannahme (0x1050A6 → 0x168000), Prüfsummen-Ausgleich ab
+- Jede Funktion endet in einer normalen Preset-Eingabe, die der Mod für dich
+  tippt (Preset, Buchstaben und Ziffern, Enter, Preset). Die Original-Firmware
+  speichert und wendet die Werte an; der Bewegungscode wird nicht verändert.
+- X/Y/Z Null: Achse an der aktuellen Position auf 0 (`X0`).
+- Mitte: beide Seiten antasten (an jedem Punkt die Taste). Die Achse mit der
+  größten Änderung bekommt ihren Nullpunkt in der Mitte.
+- Kreis: 3 Punkte einer Bohrung oder eines Zapfens antasten. Beide Achsen der
+  Ebene bekommen den Nullpunkt in der Mitte; der Softkey zeigt den Durchmesser
+  durch die Antastpunkte (Tastermitte: bei einer Bohrung kommt der
+  Tasterdurchmesser dazu).
+- Rotation: 2 Punkte entlang einer Kante antasten. Vertikalspindel: Kante in XY,
+  Horizontalspindel: Kante in ZX (aus der größeren Änderung von Y und Z). Der
+  Winkel geht als `W` in den Preset (0,001°). Die Original-Firmware dreht die
+  Programmkoordinaten um den Preset-Nullpunkt, in der Ebene des Programms:
+  G17 XY, G18 ZX (Emulator: Preset W30, `G0 X10` endet bei X 8,660 Y 5,000; mit
+  G18 bei X 8,660 Z −5,000; Satzfahren ebenso). Tippen und Positionsanzeige
+  bleiben auf den Maschinenachsen. Der Softkey zeigt das aktive W.
+- Rotation löschen: `W0`. Punkte näher als 1 mm: „zu kurz“, es wird nichts getippt.
+- NPP: Code in der Tastenannahme (0x1050A6 → 0x168000), Prüfsummen-Füller ab
   0x16F000. NGE: die neuen Softkey-Texte kommen über einen Hook auf die
-  Textsuche der Softkey-Leiste (0x10530C → 0x118000), Ausgleich ab 0x11C000.
-  Keine Überschneidung mit dem Parameter-Hardcoding; beide zusammen wählbar.
-- Noch nicht an der Maschine getestet.
+  Textsuche der Softkey-Leiste (0x10530C → 0x118000), Füller ab 0x11C000.
+  Keine Überschneidung mit dem Parameter-Hardcoding; beides gleichzeitig wählbar.
+- Noch nicht an der Maschine getestet. Zuerst Preset `W30` von Hand und ein
+  kurzes Programm in der Luft probieren.
 
 Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/NSI_BIDIRECTIONAL_LINK.md` und `docs/NSI_V04_V05_SPS_ABBILD.md`.

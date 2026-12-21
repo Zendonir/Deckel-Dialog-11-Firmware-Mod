@@ -35,7 +35,7 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 |---|---|---|---|
 | Parameter hardcoding | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
 | Parameter hardcoding | 4.274B | NPP chips A, B, C, D | statically: structure and ROM sums |
-| 3D probe: probing menu with zero and angle (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
+| 3D probe: probing menu with zero, centre and rotation (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
 | Extended live communication (NSI link, protocol V0.5 or V0.4) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | ALPHA, emulator |
 
 The NSI link does not exist for NSI 4.274B yet. Its firmware differs a lot (only about
@@ -63,28 +63,37 @@ The NSI link does not exist for NSI 4.274B yet. Its firmware differs a lot (only
 - Value encoding: signed integer in 1, 2 or 4 bytes. Decimal values are stored ×1000
   as 32 bits, axis letters as one ASCII byte.
 
-### 3D probe: probing menu with zero and angle (beta)
+### 3D probe: probing menu with zero, centre and rotation (beta)
 - For a mechanical 3D probe with dial gauge (dial at 0 = spindle axis on the edge).
 - Manual mode (BA 1): softkey 4 "Antasten 3D-Taster" opens its own softkey line:
 
   | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
   |---|---|---|---|---|---|---|---|
-  | X Null | Y Null | Z Null | X Rotation | Y Rotation | Z Rotation | Nullpunkt Loeschen | zurueck |
+  | X Null | Y Null | Z Null | Mitte 2 Punkte | Kreis 3 Punkte | Rotation 2 Punkte | Rotation loeschen | zurueck |
 
-- X/Y/Z Null: the axis becomes 0 at the current position. The mod feeds the
-  original Preset keys (Preset, `X`, `0`, Enter, Preset).
-- X/Y/Z Rotation: probe a second point, press the key. The softkey shows the
-  angle of the line from the Preset zero point to this point (0.0001 degree,
-  counterclockwise positive as G55/G56 W). X: edge along Y, Y: edge along X,
-  Z: slope of the surface over X or Y (the longer offset, shown as XZ/YZ).
-  Distances under 1 mm show `--`.
-- The angle is not applied to motion; it is the value for `G56 ... W` in a
-  program. Nullpunkt Loeschen clears the angles (the Preset zero stays).
+- Every function ends in an ordinary Preset input that the mod types for you
+  (Preset, letters and digits, Enter, Preset). The original firmware stores and
+  applies the values; the motion code is not patched.
+- X/Y/Z Null: the axis becomes 0 at the current position (`X0`).
+- Mitte: probe both sides (key at each point). The axis with the largest change
+  gets its zero in the middle.
+- Kreis: probe 3 points of a bore or boss. Both axes of the plane get their zero
+  in the centre; the softkey shows the diameter through the probed points
+  (stylus centre: add the stylus diameter for a bore).
+- Rotation: probe 2 points along an edge. Vertical spindle: edge in XY; horizontal
+  spindle: edge in ZX (chosen from the larger of the Y and Z changes). The angle
+  goes into the Preset as `W` (0.001 degree). The original firmware turns the
+  program coordinates about the Preset zero, in the plane of the program:
+  G17 XY, G18 ZX (emulator: Preset W30, `G0 X10` ends at X 8.660 Y 5.000; with
+  G18 at X 8.660 Z -5.000; Satzfahren as well). Jogging and the position display
+  stay on the machine axes. The softkey shows the active W.
+- Rotation loeschen: `W0`. Points closer than 1 mm: "zu kurz", nothing is typed.
 - NPP: code in the key intake (0x1050A6 → 0x168000), checksum filler at
   0x16F000. NGE: the new softkey texts come from a hook on the text lookup of
   the softkey bar (0x10530C → 0x118000), checksum filler at 0x11C000.
   No overlap with parameter hardcoding; both can be selected together.
-- Not yet tested on the machine.
+- Not yet tested on the machine. First try Preset `W30` by hand and a short
+  program in the air.
 
 Analysis and evidence: repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/NSI_BIDIRECTIONAL_LINK.md` and `docs/NSI_V04_V05_SPS_ABBILD.md`.
