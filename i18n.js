@@ -22,6 +22,10 @@
 
     'needs.none': 'Erst einen Mod auswählen.',
     'needs.choice': '{0}: {1} (Ziel-Firmware beim Mod wählen oder Firmware hochladen)',
+    'needs.auto': 'Einfach alle Original-EPROM-Abbilder hochladen (einzeln oder als ZIP). Die Seite nimmt nur die, die sie für die gewählten Mods braucht.',
+    'needs.autoOk': 'Alle benötigten EPROMs gefunden.',
+    'needs.autoMissing': 'Es fehlt noch: {0}',
+    'needs.autoUnknown': 'Firmware-Stand nicht eindeutig (7.07 und 4.274B gemischt?). Bitte beim Mod die Ziel-Firmware wählen.',
     'needs.choiceItem': '{0}: Chips {1}',
     'needs.or': ' – oder – ',
     'needs.chip': '{0} Chip {1}{2} – für {3}',
@@ -43,7 +47,7 @@
 
     'loaded.zip': '{0}: ZIP, {1} passende EPROM-Abbilder gefunden',
     'loaded.known': '{0}: erkannt als {1} Chip {2}',
-    'loaded.other': '{0}: Original {1} – für die gewählten Mods nicht nötig',
+    'loaded.other': '{0}: Original {1} – bleibt unverändert',
     'loaded.unknown': '{0}: keine bekannte Original-Firmware (7.07 / 4.274B){1}',
     'loaded.isParams': ' – das ist eine Parameterdatei: bitte beim Mod „Parameter-Hardcoding“ hochladen',
 
@@ -131,6 +135,10 @@
 
     'needs.none': 'Select a mod first.',
     'needs.choice': '{0}: {1} (choose the target firmware at the mod or upload firmware)',
+    'needs.auto': 'Just upload all original EPROM images (one by one or as a ZIP). The page takes only the ones the selected mods need.',
+    'needs.autoOk': 'All needed EPROMs found.',
+    'needs.autoMissing': 'Still missing: {0}',
+    'needs.autoUnknown': 'Firmware version not clear (7.07 and 4.274B mixed?). Please choose the target firmware at the mod.',
     'needs.choiceItem': '{0}: chips {1}',
     'needs.or': ' – or – ',
     'needs.chip': '{0} chip {1}{2} – for {3}',
@@ -152,7 +160,7 @@
 
     'loaded.zip': '{0}: ZIP, {1} matching EPROM images found',
     'loaded.known': '{0}: recognised as {1} chip {2}',
-    'loaded.other': '{0}: original {1} – not needed for the selected mods',
+    'loaded.other': '{0}: original {1} – stays unchanged',
     'loaded.unknown': '{0}: not a known original firmware (7.07 / 4.274B){1}',
     'loaded.isParams': ' – this is a parameter file: please upload it at the mod “Parameter hardcoding”',
 

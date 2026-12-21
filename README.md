@@ -11,7 +11,9 @@ Interactive page: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
    version (same M numbers), so the target version follows the uploaded firmware, not
    the parameter file; it can also be chosen at the mod (7.07 or 4.274B). Parameters
    missing in the file stay as in the original ROM and are listed in the README.
-3. Upload the original EPROM images it asks for, one by one or as a ZIP.
+3. Upload all original EPROM images, one by one or as a ZIP. The page takes only the
+   ones it needs and names only what is still missing (with a fixed target firmware it
+   shows the list of needed chips).
    **File names do not matter**: every file is recognised by its content (SHA-256).
 4. *Start* – the finished package is downloaded (modified EPROMs, a README with chip,
    socket and checksums, and the PC client if needed).

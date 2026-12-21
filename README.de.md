@@ -12,7 +12,9 @@ Interaktive Seite: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
    hochgeladenen Firmware, nicht nach der Parameterdatei; er lässt sich beim Mod auch
    fest wählen (7.07 oder 4.274B). Parameter, die in der Datei fehlen, bleiben wie im
    Original-ROM und stehen in der LIESMICH.
-3. Die angezeigten Original-EPROM-Abbilder hochladen, einzeln oder als ZIP.
+3. Alle Original-EPROM-Abbilder hochladen, einzeln oder als ZIP. Die Seite nimmt nur die,
+   die sie braucht, und nennt nur, was noch fehlt (bei fest gewählter Ziel-Firmware
+   zeigt sie die Liste der nötigen Chips).
    **Dateinamen sind egal**: Jede Datei wird am Inhalt (SHA-256) erkannt.
 4. *Start* – das fertige Paket (geänderte EPROMs, LIESMICH bzw. README mit Chip/Sockel und
    Prüfsummen, ggf. PC-Client) wird heruntergeladen.

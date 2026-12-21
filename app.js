@@ -140,21 +140,40 @@
     if (!state.selected.size) { const li = document.createElement('li'); li.className = 'muted'; li.textContent = t('needs.none'); ul.appendChild(li); }
     let ready = state.selected.size > 0;
     const problems = [];
+    // Automatic: no chip list up front. The user uploads all original EPROMs,
+    // the page takes the ones it needs and names only what is still missing.
+    const auto = state.target === 'auto' && state.selected.size > 0;
+    const anyFirmware = Object.keys(state.chips).length > 0 || state.seenOther.length > 0;
+    const missing = [];
+    let open = false;
     for (const n of neededChips()) {
       if (!n.ids) {
+        ready = false;
+        open = true;
+        if (auto) continue;
         const li = document.createElement('li');
         li.textContent = t('needs.choice', n.mod.title,
           Object.entries(n.choices).map(([v, ids]) => t('needs.choiceItem', v, ids.map((i) => M.BY_ID[i].chip).join(', '))).join(t('needs.or')));
         ul.appendChild(li);
-        ready = false;
         continue;
       }
       for (const id of n.ids) {
-        const k = M.BY_ID[id], li = document.createElement('li');
-        li.textContent = t('needs.chip', k.board, k.chip, k.ic !== k.chip ? t('needs.socket', k.ic) : '', n.mod.title);
-        if (state.chips[id]) li.className = 'ok'; else ready = false;
+        const k = M.BY_ID[id], text = t('needs.chip', k.board, k.chip, k.ic !== k.chip ? t('needs.socket', k.ic) : '', n.mod.title);
+        if (!state.chips[id]) { ready = false; missing.push(text); }
+        if (auto) continue;
+        const li = document.createElement('li');
+        li.textContent = text;
+        if (state.chips[id]) li.className = 'ok';
         ul.appendChild(li);
       }
+    }
+    if (auto) {
+      const li = document.createElement('li');
+      if (!anyFirmware) { li.textContent = t('needs.auto'); }
+      else if (open) { li.className = 'bad'; li.textContent = t('needs.autoUnknown'); }
+      else if (missing.length) { li.className = 'bad'; li.textContent = t('needs.autoMissing', missing.join('; ')); }
+      else { li.className = 'ok'; li.textContent = t('needs.autoOk'); }
+      ul.appendChild(li);
     }
     if (state.selected.has('params')) {
       if (!state.params) { ready = false; problems.push(t('needs.noParams')); }
