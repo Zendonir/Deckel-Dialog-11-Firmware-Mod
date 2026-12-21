@@ -476,6 +476,10 @@
       get text() { return t('mod.probe.text'); },
       get status() { return t('mod.probe.status'); },
       chips: { '7.07': ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M', 'NGE_G', 'NGE_H'] },
+      // emulator screenshots (owner machine data, after the reference travel)
+      shots: ['01_main', '02_menu', '03_null', '04_mitte_p2', '05_mitte', '06_kreis_p3',
+        '07_kreis', '08_rot_xy', '09_rot_zx', '10_zu_kurz', '11_prog_g17', '12_prog_g18']
+        .map((n) => ({ src: 'img/probe/' + n + '.png', key: 'shot.probe.' + n.slice(3) })),
     },
     {
       id: 'nsi',

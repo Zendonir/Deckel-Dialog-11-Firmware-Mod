@@ -3,7 +3,7 @@
   'use strict';
   const M = window.D11Mods, P = window.D11Payloads, I = window.D11I18n, t = I.t;
   const $ = (id) => document.getElementById(id);
-  const state = { selected: new Set(), level: { nsi: 'nsi_v05' }, target: 'auto', eprom: {}, chips: {}, params: null, paramsName: '', paramsBytes: null, paramsError: '', seenOther: [], notes: [], dl: null };
+  const state = { selected: new Set(), level: { nsi: 'nsi_v05' }, target: 'auto', eprom: {}, chips: {}, params: null, paramsName: '', paramsBytes: null, paramsError: '', seenOther: [], notes: [], dl: null, shotsOpen: {} };
   const modById = (id) => M.MODS.find((m) => m.id === id);
   const short = (n) => n.split('/').pop();
 
@@ -68,8 +68,40 @@
         }
       }
       if (on && m.needsParams) { extra.appendChild(paramsBox()); extra.appendChild(targetBox()); }
+      if (m.shots) card.appendChild(shotsBox(m));
       box.appendChild(card);
     }
+  }
+  // screenshots of what the mod shows (emulator), captions per language
+  function shotsBox(m) {
+    const d = document.createElement('details');
+    d.className = 'shots';
+    d.open = !!state.shotsOpen[m.id];
+    d.addEventListener('toggle', () => { state.shotsOpen[m.id] = d.open; });
+    const s = document.createElement('summary');
+    s.textContent = t('shots.title');
+    d.appendChild(s);
+    const p = document.createElement('p');
+    p.className = 'hint';
+    p.textContent = t('shots.hint');
+    d.appendChild(p);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const x of m.shots) {
+      const fig = document.createElement('figure');
+      const a = document.createElement('a');
+      a.href = x.src; a.target = '_blank'; a.rel = 'noopener';
+      const img = document.createElement('img');
+      img.src = x.src; img.loading = 'lazy'; img.width = 640; img.height = 400;
+      img.alt = t(x.key);
+      a.appendChild(img);
+      const c = document.createElement('figcaption');
+      c.textContent = t(x.key);
+      fig.append(a, c);
+      grid.appendChild(fig);
+    }
+    d.appendChild(grid);
+    return d;
   }
   function paramsBox() {
     const d = document.createElement('div');
