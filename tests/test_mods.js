@@ -25,12 +25,14 @@ const EXPECT = {
     NPP_K: '4f52169cde212cc3acdf56587b2d26ff014e3db812ed084d26b3965b47d3f1f6',
     NPP_M: 'e56ee66839007d7320ada719397abc9f69a1f13f9f5dec39140ca28d7867cdfb',
   },
-  // 3D probe zero mod alone, same as emulator/d11/npp_probe_patch.py (emulator-verified)
+  // 3D probe menu mod alone, same as emulator/d11/npp_probe_patch.py (emulator-verified)
   probe: {
-    NPP_L: '862ddcdb30caf355cb1077f551659a601678202a6f642cbfc7801a0c8b759e9f',
-    NPP_I: '3458b3837a8d84829ff4fd823b0c6ae89a80b11cd493927d562d4473cc4556b0',
-    NPP_K: '41d114346fc9820d27655a526c17768183c537cc984dfc2733badf642464f373',
-    NPP_M: 'ef3ff872bc6861162689dc2f32336b99b7a856468e98a4dee2e2199338f3151d',
+    NPP_L: '2f95b9b8cda96714e145ecf657a1a660a290206b052f651f5a9aa09e85834678',
+    NPP_I: 'f989047d11dc313dd4b724e3223110764d3b371b73302c0e4fbbdf62c2c8db42',
+    NPP_K: '9d850c1aa6a0b891be7316fe6c1242294c3085292788074bcc37bd3e7e56b021',
+    NPP_M: '2e60b0ae6a4c4d96824dd8f43cbe3b20940b562c2aa7cdbf45a944ab9ae560e0',
+    NGE_G: '76bcb8b257b7b35c3d76c7df7a6e58770cdc9e5e032736a4ce0f0d1d635cb819',
+    NGE_H: '44b634d875a2588e62122529f64ed673c5f74ef8554e25088c3bbf7fe214d984',
   },
 };
 
@@ -73,7 +75,7 @@ const EXPECT = {
     const k = M.KNOWN[await M.sha256(f.data)];
     if (k && !chips[k.id]) chips[k.id] = f.data;
   }
-  assert.strictEqual(Object.keys(chips).length, 10, 'not all ten known chips found');
+  assert.strictEqual(Object.keys(chips).length, 12, 'not all twelve known chips found');
   for (const k of ['nsi_v04', 'nsi_v05']) {
     const r = M.modNsi(chips, M.b64(P.bin[k]));
     for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(r.chips[id]), EXPECT[k][id], `${k} ${id}`);
@@ -100,7 +102,7 @@ const EXPECT = {
       // both orders of parameter mod and probe mod give the same chips
       const a = M.modProbe(Object.assign({}, chips, r.chips)).chips;
       const b = M.modKdepr(Object.assign({}, chips, M.modProbe(chips).chips), tap.values, '7.07', lists).chips;
-      for (const id of Object.keys(a)) assert.strictEqual(await M.sha256(a[id]), await M.sha256(b[id]), `order ${id}`);
+      for (const id of Object.keys(b)) assert.strictEqual(await M.sha256(a[id]), await M.sha256(b[id]), `order ${id}`);
       console.log('params + probe: order-independent');
     }
   }

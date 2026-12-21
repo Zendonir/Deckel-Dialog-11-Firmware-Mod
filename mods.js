@@ -22,11 +22,14 @@
     '9e0145164dab684568122dbf7af2c2c7c943543d08079dca4dd7a2c19820004b': { id: 'NPP4_C', board: 'NPP 4.274B', chip: 'C', ic: 'C', name: 'C.BIN', lane: 1 },
     '8127cdaad552c08028aa272c7ce578c874ca84cd9bf77cd65b93ff25a3dc1d2c': { id: 'NPP4_D', board: 'NPP 4.274B', chip: 'D', ic: 'D', name: 'D.BIN', lane: 0 },
     // NSI-02 bank 0x80000..0x9FFFF: IC52B = even bytes, IC51A = odd bytes
+    // NGE-01 bank 0x100000..0x11FFFF: IC18H = even bytes, IC17G = odd bytes
+    'ebfddb58e2d759d14051ea261b31d044b6a96faffc4c66e930fee0e4d74ff891': { id: 'NGE_G', board: 'NGE-01 7.07', chip: 'G', ic: 'IC17', name: 'IC17G-44209-464-07.BIN' },
+    '9f12d0eeb24368e6a0ab9b11b5561b3735c450d9d2088be23b49c535fba50b18': { id: 'NGE_H', board: 'NGE-01 7.07', chip: 'H', ic: 'IC18', name: 'IC18H-44209-464-07.BIN' },
     'b3b160705b177ce54c56babf6a6e6cf339216e63b302de9b1ca8c9d8403e82d8': { id: 'NSI_A', board: 'NSI-02 7.07', chip: 'A', ic: 'IC51', name: 'IC51A_44209-424-08.BIN' },
     '758a2fdf813853fe709007b8e6fcdbb0bb8043e7d530d09d6798a022369e3c47': { id: 'NSI_B', board: 'NSI-02 7.07', chip: 'B', ic: 'IC52', name: 'IC52B_44209-424-08.BIN' },
   };
   // other original 7.07 chips: recognised, not needed by any mod
-  const OTHER = { "0d776b0dd6cf1828a27d93823a35c46ff56bab6e8d94d1a7df936c0748cdd0a5": "NBP-02 IC10", "6ad85db7c782fbf44e84ebf4ed94b0a18c63598f3d4218993dee26ff3b92059f": "NGE-01 IC09P", "da994f3b58a6ae73dc7724da00812122c7ba0dee8afaa9ac4f1f3dbe6b385326": "NGE-01 IC10Q", "c3ffe70cecd9aa593b015b531b38917ece065f596da50eefc9a37358000c9cd6": "NGE-01 IC11N", "72a2fb7c34cd089641b16e48d5da55c062c12dae623169d183144d3696bed4ec": "NGE-01 IC12O", "d7ee04e2c3b8beea023c83009782d71ab2ba886c3213366d1554ee9d1567153d": "NGE-01 IC15I", "e8503bb5c6d978d6e8eae9fddc1d99660f78c8f2617cb0f890c2a820c996c330": "NGE-01 IC16K", "ebfddb58e2d759d14051ea261b31d044b6a96faffc4c66e930fee0e4d74ff891": "NGE-01 IC17G", "9f12d0eeb24368e6a0ab9b11b5561b3735c450d9d2088be23b49c535fba50b18": "NGE-01 IC18H", "b38047130b88da1a70f47ae6462c1a960b66d4866a28ad00d180e49ea6bb58c3": "NGE-01 IC21C", "3a3923871761f893c6ca0c89c2fea281d49b43c9d69cad76b5d06dc5c25c6018": "NGE-01 IC22D", "40d1942f13e96bd2cb90962149fba2359f1c736d47acfb06a83afcceb0c8b382": "NGE-01 IC23A", "0156430a5e3bd5616831edd376297b360fd715d098640a142356a483c3b8f38d": "NGE-01 IC24B", "1b9027f2b49e437e2227ba7e11dfd65dbca38073c6d44ed82eda15812192e7ad": "NPC-01 ATAAW", "32bd01139cf9f83f7e04e1fd26eb0af1476c35bdb3f44fe56e96f0562d054fd3": "NPC-01 ATAAW", "7a7d5745211a96ab2a6ba50ee31c879d64ebacdb36b31e2822438b1aec1121f6": "NPC-01 IC12D12", "83fbe81f783ca67aa2fb386534c7112bce9e373c507e72044fb6bb7b0e18839d": "NPC-01 IC13D13", "26cad712711a9242ed83a54af87f4bb4a6430f2e0b02ab955874405eed4bbbe3": "NPP-04 IC65G", "8cad5c894e449910aba07db07c422464e4a9223ddbec0f53fd79414fdd3ac73f": "NPP-04 IC66H", "769c68b700c392c81f78c1d2656a93a2bd09c794eeb5fc0f91ce296b04ba6d6a": "NPP-04 IC67F", "5728c73fde6671c3f1197a0ff49eeb409606ccb05e953a65cd4ffa90008f0ae0": "NPP-04 IC68E", "77a96f4872b11465509fbc3f6f0dc7ec154e4713abe25a1a890eadb0a67dda53": "NPP-04 IC69C", "d2b7def959e3cbbb122de7c30d4b302f41f45f6460508494772adf3f354aeb10": "NPP-04 IC70A", "f58a359d4f2f42347348c83128e614a8fd1b2c34a06c257e572ac243e7d486c0": "NPP-04 IC71B", "3c3d81fb8932d20acdea66a347a5d9d278b251df8c11087f138fbb356d2cfc6c": "NPP-04 IC72D", "09f0b3a233435c6325c8e5f2d53d02fa99f2cf830fb33961bef4586456167221": "NRP-02 IC102A", "74751a69e7687b5dbec5ac9d892b72de8bbabd88a9014c4a4644597b666781ea": "NRP-02 IC103B", "514bc193e99e61f4341f5facdafd99bf23a34146deb3bb60174984a9fd6e0dd1": "NSI-02 IC53C", "a0c0ee79ec131cb5f6bc67959568a6149d93d112a1d6f47888fd700979e812fa": "NSI-02 IC54D", "c28f37db9407021237bced9048ec9c8218d380bbd13a3abc640129116b5a132c": "NGE 4.274B Chip A", "a7fd070c10c20b15f0e0d0850c79fb0b005b19d5f12db971628d7162ae430958": "NGE 4.274B Chip B", "53e67e2e7571cc0c673127d7c6c49eb414dde280cabd6bf0113aa54981feb4b8": "NGE 4.274B Chip C", "1abd99182ca37eb9fb21c40f31390a89603e71001ab611de85a5da086b06f789": "NGE 4.274B Chip D", "6aa9ab8e826c40b947cf19aec9284c93493181d1d041c2712bff828dbce58270": "NGE 4.274B Chip G", "77044e374745234863a603a711d4083a6483fce410411b9f9bb0c98c82371cbe": "NGE 4.274B Chip H", "2537c4594f49cf54bb12d4081ec324495579f94154522366cc48476fbd94ddfa": "NGE 4.274B Chip I", "98d72e5212ee0039a8a17891163233debf7a1143aa1d67b97a081f90c05698b4": "NGE 4.274B Chip K", "14e119fb045406415308b703d68cc7b978f68323386ed0fe51c91a725d31d62c": "NGE 4.274B Chip N", "f38eb113eacb725443d50adce2cfdb63a63fda40f287daf19be3f0ec7e3483b3": "NGE 4.274B Chip O", "5c6b2cfc41b14dc8d6a812d9ecba9aed24d2617f0b1dc263d9fe052ce25fb3b3": "NGE 4.274B Chip P", "f944ba4b57b56d59248b84916929cd3aacc38a218327c5a3fe6608dea3e116a3": "NGE 4.274B Chip Q", "d6de8978f0df8e7b60e88a996822635c24e0b323048eee06df8c077a22ea799c": "NPP 4.274B Chip E", "b639377a8b2899e12b37b945a627b17f84bb2bc544a8787ba55ff5586a1b1025": "NPP 4.274B Chip F", "aca4b1fd4b4fa41373fbf99c30164a6dcaee1772cb0af2e61163ac262594f099": "NPP 4.274B Chip G", "1e76c0a60dc0873d5edc6e4cd01fe7dcb62e172cd3b84537fe43a31a0385ed9e": "NPP 4.274B Chip H", "268f42c30169e0a3f5184327cb762428c2e12d2275057393a213e323a891160a": "NPP 4.274B Chip I", "772b469ec22941efdc3898945b57baa20fa804608384d3fc1ba021e4be9722dc": "NPP 4.274B Chip K", "4caa7fa6e488152e3cbe1e75c8064ddad572acdaa8333fd44d35a94f7ffcdc68": "NPP 4.274B Chip L", "287036643f379824f355be919e0b485428dfb9a76e44b43fe7f311cd728918b0": "NPP 4.274B Chip M", "b2cf9ae567020cbd1a44f3b8c5139a24801755231132f1bfb9923f198603f8ca": "NPP 4.274B Chip N", "a4de1f4560418504b7bd01f23bf7f1aa04b341ad56d2e02cbabf2a9401879cec": "NPP 4.274B Chip O", "eff6d66e52a20a9c07f4c52494a38bee43b3aad91f0ccaf87330f92c5962907e": "NPP 4.274B Chip P", "ebcae4ea1918f678e55e548d868fb874d38fd8b7c989c221705942fd3be2f197": "NPP 4.274B Chip Q", "0e7f8f4852469a561735c2a6184e567ffa189f6fb8acbcc9a43bd0924e99d783": "NRP 4.274B Chip A", "e1b5451009017d671245c59ccfc104a134b1e073e387a201a7f1e3587c2b6ecc": "NRP 4.274B Chip B", "2d98358675bec6949153664be93390db304a1565e370040c19051b5f26905c74": "NRP 4.274B Chip C", "9c26ebb2b59139e0ba3f93ab81170c0a2c0ba046020c8b9dc3ee77202d9a733a": "NRP 4.274B Chip D", "5d75f7b756e78e0959fdd471df20d6f0fb3007db3d551b51d7bd2167dd98c606": "NSI 4.274B Chip A", "e8bb86489b445dc38dde70175d93c0fbfbb9a4db2815634db300a4c2cd84ebd7": "NSI 4.274B Chip B", "bb3a2989bf116d91ce4350096a358c13ee317d1b9d42d1e52a5fd43dac89f990": "NSI 4.274B Chip C", "6863e60f416754041bf8e19f1360497d61af867e22fb2d5d85630e75af230987": "NSI 4.274B Chip D" };
+  const OTHER = { "0d776b0dd6cf1828a27d93823a35c46ff56bab6e8d94d1a7df936c0748cdd0a5": "NBP-02 IC10", "6ad85db7c782fbf44e84ebf4ed94b0a18c63598f3d4218993dee26ff3b92059f": "NGE-01 IC09P", "da994f3b58a6ae73dc7724da00812122c7ba0dee8afaa9ac4f1f3dbe6b385326": "NGE-01 IC10Q", "c3ffe70cecd9aa593b015b531b38917ece065f596da50eefc9a37358000c9cd6": "NGE-01 IC11N", "72a2fb7c34cd089641b16e48d5da55c062c12dae623169d183144d3696bed4ec": "NGE-01 IC12O", "d7ee04e2c3b8beea023c83009782d71ab2ba886c3213366d1554ee9d1567153d": "NGE-01 IC15I", "e8503bb5c6d978d6e8eae9fddc1d99660f78c8f2617cb0f890c2a820c996c330": "NGE-01 IC16K", "b38047130b88da1a70f47ae6462c1a960b66d4866a28ad00d180e49ea6bb58c3": "NGE-01 IC21C", "3a3923871761f893c6ca0c89c2fea281d49b43c9d69cad76b5d06dc5c25c6018": "NGE-01 IC22D", "40d1942f13e96bd2cb90962149fba2359f1c736d47acfb06a83afcceb0c8b382": "NGE-01 IC23A", "0156430a5e3bd5616831edd376297b360fd715d098640a142356a483c3b8f38d": "NGE-01 IC24B", "1b9027f2b49e437e2227ba7e11dfd65dbca38073c6d44ed82eda15812192e7ad": "NPC-01 ATAAW", "32bd01139cf9f83f7e04e1fd26eb0af1476c35bdb3f44fe56e96f0562d054fd3": "NPC-01 ATAAW", "7a7d5745211a96ab2a6ba50ee31c879d64ebacdb36b31e2822438b1aec1121f6": "NPC-01 IC12D12", "83fbe81f783ca67aa2fb386534c7112bce9e373c507e72044fb6bb7b0e18839d": "NPC-01 IC13D13", "26cad712711a9242ed83a54af87f4bb4a6430f2e0b02ab955874405eed4bbbe3": "NPP-04 IC65G", "8cad5c894e449910aba07db07c422464e4a9223ddbec0f53fd79414fdd3ac73f": "NPP-04 IC66H", "769c68b700c392c81f78c1d2656a93a2bd09c794eeb5fc0f91ce296b04ba6d6a": "NPP-04 IC67F", "5728c73fde6671c3f1197a0ff49eeb409606ccb05e953a65cd4ffa90008f0ae0": "NPP-04 IC68E", "77a96f4872b11465509fbc3f6f0dc7ec154e4713abe25a1a890eadb0a67dda53": "NPP-04 IC69C", "d2b7def959e3cbbb122de7c30d4b302f41f45f6460508494772adf3f354aeb10": "NPP-04 IC70A", "f58a359d4f2f42347348c83128e614a8fd1b2c34a06c257e572ac243e7d486c0": "NPP-04 IC71B", "3c3d81fb8932d20acdea66a347a5d9d278b251df8c11087f138fbb356d2cfc6c": "NPP-04 IC72D", "09f0b3a233435c6325c8e5f2d53d02fa99f2cf830fb33961bef4586456167221": "NRP-02 IC102A", "74751a69e7687b5dbec5ac9d892b72de8bbabd88a9014c4a4644597b666781ea": "NRP-02 IC103B", "514bc193e99e61f4341f5facdafd99bf23a34146deb3bb60174984a9fd6e0dd1": "NSI-02 IC53C", "a0c0ee79ec131cb5f6bc67959568a6149d93d112a1d6f47888fd700979e812fa": "NSI-02 IC54D", "c28f37db9407021237bced9048ec9c8218d380bbd13a3abc640129116b5a132c": "NGE 4.274B Chip A", "a7fd070c10c20b15f0e0d0850c79fb0b005b19d5f12db971628d7162ae430958": "NGE 4.274B Chip B", "53e67e2e7571cc0c673127d7c6c49eb414dde280cabd6bf0113aa54981feb4b8": "NGE 4.274B Chip C", "1abd99182ca37eb9fb21c40f31390a89603e71001ab611de85a5da086b06f789": "NGE 4.274B Chip D", "6aa9ab8e826c40b947cf19aec9284c93493181d1d041c2712bff828dbce58270": "NGE 4.274B Chip G", "77044e374745234863a603a711d4083a6483fce410411b9f9bb0c98c82371cbe": "NGE 4.274B Chip H", "2537c4594f49cf54bb12d4081ec324495579f94154522366cc48476fbd94ddfa": "NGE 4.274B Chip I", "98d72e5212ee0039a8a17891163233debf7a1143aa1d67b97a081f90c05698b4": "NGE 4.274B Chip K", "14e119fb045406415308b703d68cc7b978f68323386ed0fe51c91a725d31d62c": "NGE 4.274B Chip N", "f38eb113eacb725443d50adce2cfdb63a63fda40f287daf19be3f0ec7e3483b3": "NGE 4.274B Chip O", "5c6b2cfc41b14dc8d6a812d9ecba9aed24d2617f0b1dc263d9fe052ce25fb3b3": "NGE 4.274B Chip P", "f944ba4b57b56d59248b84916929cd3aacc38a218327c5a3fe6608dea3e116a3": "NGE 4.274B Chip Q", "d6de8978f0df8e7b60e88a996822635c24e0b323048eee06df8c077a22ea799c": "NPP 4.274B Chip E", "b639377a8b2899e12b37b945a627b17f84bb2bc544a8787ba55ff5586a1b1025": "NPP 4.274B Chip F", "aca4b1fd4b4fa41373fbf99c30164a6dcaee1772cb0af2e61163ac262594f099": "NPP 4.274B Chip G", "1e76c0a60dc0873d5edc6e4cd01fe7dcb62e172cd3b84537fe43a31a0385ed9e": "NPP 4.274B Chip H", "268f42c30169e0a3f5184327cb762428c2e12d2275057393a213e323a891160a": "NPP 4.274B Chip I", "772b469ec22941efdc3898945b57baa20fa804608384d3fc1ba021e4be9722dc": "NPP 4.274B Chip K", "4caa7fa6e488152e3cbe1e75c8064ddad572acdaa8333fd44d35a94f7ffcdc68": "NPP 4.274B Chip L", "287036643f379824f355be919e0b485428dfb9a76e44b43fe7f311cd728918b0": "NPP 4.274B Chip M", "b2cf9ae567020cbd1a44f3b8c5139a24801755231132f1bfb9923f198603f8ca": "NPP 4.274B Chip N", "a4de1f4560418504b7bd01f23bf7f1aa04b341ad56d2e02cbabf2a9401879cec": "NPP 4.274B Chip O", "eff6d66e52a20a9c07f4c52494a38bee43b3aad91f0ccaf87330f92c5962907e": "NPP 4.274B Chip P", "ebcae4ea1918f678e55e548d868fb874d38fd8b7c989c221705942fd3be2f197": "NPP 4.274B Chip Q", "0e7f8f4852469a561735c2a6184e567ffa189f6fb8acbcc9a43bd0924e99d783": "NRP 4.274B Chip A", "e1b5451009017d671245c59ccfc104a134b1e073e387a201a7f1e3587c2b6ecc": "NRP 4.274B Chip B", "2d98358675bec6949153664be93390db304a1565e370040c19051b5f26905c74": "NRP 4.274B Chip C", "9c26ebb2b59139e0ba3f93ab81170c0a2c0ba046020c8b9dc3ee77202d9a733a": "NRP 4.274B Chip D", "5d75f7b756e78e0959fdd471df20d6f0fb3007db3d551b51d7bd2167dd98c606": "NSI 4.274B Chip A", "e8bb86489b445dc38dde70175d93c0fbfbb9a4db2815634db300a4c2cd84ebd7": "NSI 4.274B Chip B", "bb3a2989bf116d91ce4350096a358c13ee317d1b9d42d1e52a5fd43dac89f990": "NSI 4.274B Chip C", "6863e60f416754041bf8e19f1360497d61af867e22fb2d5d85630e75af230987": "NSI 4.274B Chip D" };
   const BY_ID = {};
   for (const [h, k] of Object.entries(KNOWN)) BY_ID[k.id] = Object.assign({ sha256: h }, k);
 
@@ -285,46 +288,116 @@
     return { chips: splitNpp(bank, cfg.chips), report: rep };
   }
 
-  // ---------------------------------------------------------------- mod: 3D probe zero (7.07)
-  // Softkeys 4/5/7 in the Preset line (BA 1, softkey 1) are labelled X/Y/Z and
-  // become X0/Y0/Z0 + Enter.
-  // Hook in the NPP key intake 0x1050A6; code 0x168000, filler 0x16F000 (bank
-  // 0x100000). No overlap with the parameter mod (0x170000.., 0x17F000..).
-  // Source: Deckel-Dialog-11-Reverse-Engineering emulator/d11/npp_probe_zero.s
+  // ---------------------------------------------------------------- mod: 3D probe menu (7.07)
+  // Manual main menu (BA 1): softkey 4 "Antasten 3D-Taster" opens a softkey
+  // line X/Y/Z Null, X/Y/Z Rotation, Nullpunkt Loeschen, zurueck.
+  // NPP: hook in the key intake 0x1050A6; code 0x168000, filler 0x16F000 (bank
+  // 0x100000, chips I/K/L/M). No overlap with the parameter mod (0x170000..,
+  // 0x17F000..).
+  // NGE: the labels come from a hook on the text lookup call 0x10530C of the
+  // softkey bar; code 0x118000, filler 0x11C000 (bank 0x100000, chips G/H).
+  // Source: Deckel-Dialog-11-Reverse-Engineering emulator/d11/npp_probe_menu.s,
+  // nge_probe_text.s, builder npp_probe_patch.py (emulator-verified).
   const PROBE = { hook: 0x050a6, code: 0x68000, filler: [0x6f000, 0x70000],
     old: '4a1466064a2c0001670e', jump: '4ef9001680004e714e71',
-    bin: '610000c230146700006a32000241ff000c41f200670000620c41f30067000066' +
-      '42546100008c6600003e43fa0176321967000034305934195889b0416600fff0' +
-      '0cb0000100000170fffe920066000018b4700170fffe92046600000c06420753' +
-      '300238bcf230206e000c30804ef9001050d44ef9001050be38bcf300303c0730' +
-      '6000ffe44254303c0b076000ffda0c380001be27660000180cb900060000fffe' +
-      '92046600000a0c790001fffe92084e756100ffdc6600000c0cb94735312a0045' +
-      'd9d04e754af9fffe92006b0000d474006100ffbc660000be6100ffd657c143fa' +
-      '00c24a51670000ae3069000220300170fffe92004a01670000520c8000010000' +
-      '6600001c30300170fffe9204b06900046700007a4a4067000018600000704840' +
-      '47f9fffe93000833000000006600005e21bc000100000170fffe920031a90004' +
-      '0170fffe9204600000360c80000100006600003a30300170fffe9204b0690004' +
-      '6600002a302900064840424021800170fffe920031a900080170fffe92043029' +
-      '0002594048c080fc000601c243e9000a6000ff508539fffe92014239fffe9200' +
-      '4e75080300160005000100000804001c0006000902c5080600280007000b0004' +
-      '0000' };
+    bin: '0c793d7a0047c0006700002841f90047c0007012429851c8fffc41f9fffe92c0' +
+      '4210422800144228002833fc3d7a0047c0006100021e4a390047c003660000ec' +
+      '30146700019842540c380001be27660001803200044108000c41000762000172' +
+      '4a390047c0026600004c0c410003660001600cb900010000fffe921666000152' +
+      '0c79f009fffe921a66000146610001766600013e41f9fffe920443f90047c008' +
+      '740b22d851cafffc13fc00010047c0026000012a0c410002630000480c410007' +
+      '6700005c0c4100066700000a6100029a6000010a42b90047c03c42b90047c040' +
+      '42b90047c04441f9fffe92c042104228001442280028003900380047c0386000' +
+      '00dc0641075833c10047c00442790047c00613fc00010047c003600000c013fc' +
+      '00020047c002600000b452790047c0060c790bb80047c0066500000c42390047' +
+      'c0036000009812390047c0030c0100016600001a13fc00020047c003610000de' +
+      '6700007a303c0800600000660c0100026600001c610000c66600006213fc0003' +
+      '0047c00330390047c004600000440c0100036600001213fc00040047c003303c' +
+      '07306000002c0c0100046600001213fc00050047c003303c0b07600000144239' +
+      '0047c0036100007666000012303c0800206e000c30804ef9001050d44ef90010' +
+      '50be0c380001be27660000180cb900060000fffe92046600000a0c790001fffe' +
+      '92084e756100ffdc6600003008390001fffe93066600002408390001fffe9308' +
+      '660000180cb94735312a0045d9d067000006b0004e75023c00fb4e750c380001' +
+      'be276600000c0cb94735312a0045d9d04e754af9fffe92006b00010c74000c38' +
+      '0001be276700001242390047c00242390047c003600000e44a390047c0026600' +
+      '005a6100ff806600002a0cb900010000fffe9216660000c44a79fffe921a6600' +
+      '00ba33fcf009fffe921a08c20003600000aa0cb900010000fffe92166600009c' +
+      '0c79f009fffe921a660000904279fffe921a08c20003600000820c3900020047' +
+      'c0026600002241f90047c00843f9fffe9204720b22d851c9fffc42390047c002' +
+      '74ff600000560c79f001fffe92086600001214390047c03842390047c0386000' +
+      '003a6100febe670000164a390047c0036600002842390047c0026000001e41f9' +
+      'fffe9204303cf001720720fc0001000030c0524051c9fff474ff8539fffe9201' +
+      '4239fffe92004e7548e71e003c01574641f90046e23c43f9fffe9f4026189699' +
+      '281898992a109a914a466600000c200422034481600000400c4600016600000a' +
+      '200322046000003020036a000004448022046a000004448142390047c048b081' +
+      '6400001013fc00010047c048200460000004200322054a806a00000644804481' +
+      '0c80000003e86c00000a700076ff60000008610000fc76003206e54941f90047' +
+      'c03c218010003206c2fc001441f9fffe92c0d0c110fc001243fa00543206e749' +
+      'd246d2c112390047c0480c4600026600000c4a016700000643fa004f720810d9' +
+      '51c9fffc4a836700001243fa0046720810d951c9fffc60000006610000403206' +
+      '564103f90047c0384cdf00784e755820526f742e2058595920526f742e205859' +
+      '5a20526f742e20585a5a20526f742e20595a202020202d2d2020200048e71800' +
+      '762b4a806a0000064480762d720811bc0020100051c9fff841e8000978034c7c' +
+      '00020000000a06020030110251ccfff0113c002e4c7c00020000000a06020030' +
+      '11024a806600ffee11034cdf00184e7548e71c00780024016a00000444828480' +
+      '670000440c82080000006400000cd080d281d4826000ffee41fa00347a002400' +
+      'eaa22601eaa34a816f00000cd0839282d898600000089083d282989852450c45' +
+      '00186500ffda20044cdf00384e750006ddd000040db30002244a000116520000' +
+      '8bb3000045eb000022f80000117c000008be0000045f00000230000001180000' +
+      '008c000000460000002300000011000000090000000400000002000000010000' +
+      '0001000000000000000000000000' };
+  const PROBE_NGE = { head: 0x00100020, sum: [0x20, 0x1d000], sumAt: 0x14, call: 0x530c,
+    old: '4eb9001041ce', jump: '4eb900118000', code: 0x18000, filler: [0x1c000, 0x1d000],
+    bin: '302f000c0c40f00165480440f001320057410c4100026218c2fc001441f900fe' +
+      '92c0d0c17200121067060c010013631641fa00267200121067184a40670841f0' +
+      '1001534060ee226f000812d851c9fffc4e754ef9001041ce1020202020582020' +
+      '20202020204e756c6c102020202059202020202020204e756c6c10202020205a' +
+      '202020202020204e756c6c1220202020582020202020526f746174696f6e1220' +
+      '202020592020202020526f746174696f6e12202020205a2020202020526f7461' +
+      '74696f6e124e756c6c70756e6b744c6f65736368656e200e7a752d2020202020' +
+      '20727565636b1220416e74617374656e33442d54617374657200' };
   const unhex = (h) => Uint8Array.from(h.match(/../g), (x) => parseInt(x, 16));
+  function lowerFiller(bank, start, need) {
+    let q = start;
+    while (need) { const k = Math.min(need, 0xff); bank[q++] = 0xff - k; need -= k; }
+    return q - start;
+  }
+  function blankOrThrow(bank, areas) {
+    for (const [lo, hi] of areas) for (let p = lo; p < hi; p++) if (bank[p] !== 0xff) throw new Error(t('err.filler'));
+  }
   function modProbe(chips) {
     const ids = KDEPR_BANKS['7.07'].chips;
-    for (const id of ids) if (!chips[id]) throw new Error(t('err.probeChips'));
+    for (const id of ids.concat(['NGE_G', 'NGE_H'])) if (!chips[id]) throw new Error(t('err.probeChips'));
+    // NPP
     const bank = nppBank(chips, ids), target = sum16(bank, 0, NPP_BANK);
     const cur = hex(bank.subarray(PROBE.hook, PROBE.hook + 10));
     if (cur === PROBE.jump) throw new Error(t('err.probeTwice'));
     if (cur !== PROBE.old) throw new Error(t('err.probeHook'));
     const code = unhex(PROBE.bin);
-    for (const [lo, hi] of [[PROBE.code, PROBE.code + code.length], PROBE.filler])
-      for (let p = lo; p < hi; p++) if (bank[p] !== 0xff) throw new Error(t('err.filler'));
+    blankOrThrow(bank, [[PROBE.code, PROBE.code + code.length], PROBE.filler]);
     bank.set(code, PROBE.code);
     bank.set(unhex(PROBE.jump), PROBE.hook);
-    let need = (sum16(bank, 0, NPP_BANK) - target) & 0xffff, q = PROBE.filler[0];
-    while (need) { const k = Math.min(need, 0xff); bank[q++] = 0xff - k; need -= k; }
+    const fill = lowerFiller(bank, PROBE.filler[0], (sum16(bank, 0, NPP_BANK) - target) & 0xffff);
     if (sum16(bank, 0, NPP_BANK) !== target) throw new Error(t('err.compensate'));
-    return { chips: splitNpp(bank, ids), report: { codeBytes: code.length, fillerBytes: q - PROBE.filler[0] } };
+    // NGE: H even, G odd
+    const g = chips.NGE_G, h = chips.NGE_H, nb = new Uint8Array(0x20000);
+    for (let i = 0; i < 0x10000; i++) { nb[2 * i] = h[i]; nb[2 * i + 1] = g[i]; }
+    const nsum = () => sum16(nb, PROBE_NGE.sum[0], PROBE_NGE.sum[1]);
+    const ntarget = (nb[PROBE_NGE.sumAt] << 8) | nb[PROBE_NGE.sumAt + 1];
+    if (rd32(nb, 12) !== PROBE_NGE.head || nsum() !== ntarget) throw new Error(t('err.probeNge'));
+    const call = hex(nb.subarray(PROBE_NGE.call, PROBE_NGE.call + 6));
+    if (call === PROBE_NGE.jump) throw new Error(t('err.probeTwice'));
+    if (call !== PROBE_NGE.old) throw new Error(t('err.probeNge'));
+    const ncode = unhex(PROBE_NGE.bin);
+    blankOrThrow(nb, [[PROBE_NGE.code, PROBE_NGE.code + ncode.length], PROBE_NGE.filler]);
+    nb.set(ncode, PROBE_NGE.code);
+    nb.set(unhex(PROBE_NGE.jump), PROBE_NGE.call);
+    const nfill = lowerFiller(nb, PROBE_NGE.filler[0], (nsum() - ntarget) & 0xffff);
+    if (nsum() !== ntarget) throw new Error(t('err.compensate'));
+    const out = splitNpp(bank, ids);
+    out.NGE_H = new Uint8Array(0x10000); out.NGE_G = new Uint8Array(0x10000);
+    for (let i = 0; i < 0x10000; i++) { out.NGE_H[i] = nb[2 * i]; out.NGE_G[i] = nb[2 * i + 1]; }
+    return { chips: out, report: { codeBytes: code.length, fillerBytes: fill, ngeCodeBytes: ncode.length, ngeFillerBytes: nfill } };
   }
 
   // ---------------------------------------------------------------- mod: NSI link
@@ -363,7 +436,7 @@
       get title() { return t('mod.probe.title'); },
       get text() { return t('mod.probe.text'); },
       get status() { return t('mod.probe.status'); },
-      chips: { '7.07': ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M'] },
+      chips: { '7.07': ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M', 'NGE_G', 'NGE_H'] },
     },
     {
       id: 'nsi',

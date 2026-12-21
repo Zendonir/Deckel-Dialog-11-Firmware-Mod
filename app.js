@@ -249,7 +249,10 @@
   function epromGroups() {
     const g = [];
     if (state.selected.has('params') || state.selected.has('probe')) g.push({ size: 0x20000, name: 'NPP' });
-    if (state.selected.has('nsi')) g.push({ size: 0x10000, name: 'NSI' });
+    const small = [];
+    if (state.selected.has('nsi')) small.push('NSI');
+    if (state.selected.has('probe')) small.push('NGE');
+    if (small.length) g.push({ size: 0x10000, name: small.join('/') });
     return g;
   }
   function renderEproms() {
@@ -317,7 +320,7 @@
         const r = M.modProbe(Object.assign({}, state.chips, out));
         Object.assign(out, r.chips);
         lines.push(t('readme.probe', m.title), t('readme.probeUse'), '');
-        log(t('log.probeDone', r.report.codeBytes));
+        log(t('log.probeDone', r.report.codeBytes, r.report.ngeCodeBytes));
       }
       if (state.selected.has('nsi')) {
         const m = modById('nsi'), lvl = m.levels.find((l) => l.id === state.level.nsi);
