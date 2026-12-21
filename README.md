@@ -7,7 +7,10 @@ Interactive page: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
 1. Select the mods with the checkboxes.
 2. For **Parameter hardcoding**, upload the parameter file in its own field next to it.
    Any format works (TAP, PAR export, text list with M numbers). The page checks by
-   content that it is a parameter file and which firmware version it is for.
+   content that it is a parameter file. The machine values apply to every firmware
+   version (same M numbers), so the target version follows the uploaded firmware, not
+   the parameter file; it can also be chosen at the mod (7.07 or 4.274B). Parameters
+   missing in the file stay as in the original ROM and are listed in the README.
 3. Upload the original EPROM images it asks for, one by one or as a ZIP.
    **File names do not matter**: every file is recognised by its content (SHA-256).
 4. *Start* – the finished package is downloaded (modified EPROMs, a README with chip,

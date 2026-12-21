@@ -3,14 +3,30 @@
   'use strict';
   const M = window.D11Mods, P = window.D11Payloads, I = window.D11I18n, t = I.t;
   const $ = (id) => document.getElementById(id);
-  const state = { selected: new Set(), level: { nsi: 'nsi_v05' }, chips: {}, params: null, paramsName: '', paramsBytes: null, paramsError: '', seenOther: [], notes: [], dl: null };
+  const state = { selected: new Set(), level: { nsi: 'nsi_v05' }, target: 'auto', chips: {}, params: null, paramsName: '', paramsBytes: null, paramsError: '', seenOther: [], notes: [], dl: null };
   const modById = (id) => M.MODS.find((m) => m.id === id);
   const short = (n) => n.split('/').pop();
 
   // ------------------------------------------------------------ version for the parameter mod
+  // The machine values are the same for every firmware version (same M numbers),
+  // so the target follows the uploaded firmware, not the header of the
+  // parameter file. Order: own choice, KDEPR chips, any NPP chip of one
+  // version, then the parameter file as a last hint.
+  function firmwareVersion() {
+    const kd = M.kdeprVersion(state.chips);
+    if (kd) return kd;
+    const seen = new Set();
+    for (const id of Object.keys(state.chips)) {
+      if (/^NPP4_/.test(id)) seen.add('4.274B'); else if (/^NPP_/.test(id)) seen.add('7.07');
+    }
+    for (const s of state.seenOther) {
+      if (/^NPP 4\.274B/.test(s)) seen.add('4.274B'); else if (/^NPP-04 /.test(s)) seen.add('7.07');
+    }
+    return seen.size === 1 ? [...seen][0] : null;
+  }
   function paramsVersion() {
-    if (state.params && state.params.version) return state.params.version;
-    return M.kdeprVersion(state.chips);
+    if (state.target !== 'auto') return state.target;
+    return firmwareVersion() || (state.params && state.params.version) || null;
   }
   function neededChips() {
     const out = [];
@@ -51,7 +67,7 @@
           extra.appendChild(r);
         }
       }
-      if (on && m.needsParams) extra.appendChild(paramsBox());
+      if (on && m.needsParams) { extra.appendChild(paramsBox()); extra.appendChild(targetBox()); }
       box.appendChild(card);
     }
   }
@@ -89,6 +105,27 @@
     return d;
   }
 
+  function targetBox() {
+    const d = document.createElement('div');
+    d.className = 'target';
+    const head = document.createElement('div');
+    head.className = 'muted';
+    head.textContent = t('target.head');
+    d.appendChild(head);
+    const v = paramsVersion();
+    for (const [id, label] of [['auto', t('target.auto', v || t('target.unknown'))], ['7.07', '7.07 (NPP-04: I, K, L, M)'], ['4.274B', '4.274B (NPP: A, B, C, D)']]) {
+      const r = document.createElement('label');
+      r.className = 'level';
+      r.innerHTML = '<input type="radio" name="target"> <span></span>';
+      r.querySelector('span').textContent = label;
+      const ri = r.querySelector('input');
+      ri.checked = state.target === id;
+      ri.addEventListener('change', () => { state.target = id; renderMods(); update(); });
+      d.appendChild(r);
+    }
+    return d;
+  }
+
   // parsed again on a language switch, so format, notes and errors follow it
   function readParams() {
     if (!state.paramsBytes) return;
@@ -121,9 +158,12 @@
     }
     if (state.selected.has('params')) {
       if (!state.params) { ready = false; problems.push(t('needs.noParams')); }
-      const pv = state.params && state.params.version, cv = M.kdeprVersion(state.chips);
-      if (pv && cv && pv !== cv && !M.KDEPR_BANKS[pv].chips.every((i) => state.chips[i]))
-        problems.push(t('needs.mismatch', pv, cv));
+      const pv = state.params && state.params.version, tv = paramsVersion();
+      if (pv && tv && pv !== tv) {
+        const li = document.createElement('li');
+        li.textContent = t('needs.otherVersion', pv, tv);
+        ul.appendChild(li);
+      }
     }
     if (state.selected.has('nsi') && state.seenOther.some((s) => /^NSI 4\.274B/.test(s)) && !(state.chips.NSI_A && state.chips.NSI_B))
       problems.push(t('needs.nsi4274'));
@@ -154,10 +194,11 @@
     if (k) {
       if (!state.chips[k.id]) note(() => t('loaded.known', short(name), k.board, k.chip));
       state.chips[k.id] = data;
+      renderMods();
       return true;
     }
     if (M.OTHER[h]) {
-      if (!state.seenOther.includes(M.OTHER[h])) state.seenOther.push(M.OTHER[h]);
+      if (!state.seenOther.includes(M.OTHER[h])) { state.seenOther.push(M.OTHER[h]); renderMods(); }
       if (!inZip) note(() => t('loaded.other', short(name), M.OTHER[h]));
       return false;
     }

@@ -7,7 +7,11 @@ Interaktive Seite: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
 1. Mods per Checkbox auswählen.
 2. Beim **Parameter-Hardcoding** die Parameterdatei im eigenen Feld daneben hochladen.
    Das Format ist egal (TAP, PAR-Export, Textliste mit M-Nummern). Die Seite prüft
-   am Inhalt, ob es eine Parameterdatei ist und für welchen Firmware-Stand.
+   am Inhalt, ob es eine Parameterdatei ist. Die Maschinenwerte gelten für jeden
+   Firmware-Stand (gleiche M-Nummern). Der Ziel-Stand richtet sich deshalb nach der
+   hochgeladenen Firmware, nicht nach der Parameterdatei; er lässt sich beim Mod auch
+   fest wählen (7.07 oder 4.274B). Parameter, die in der Datei fehlen, bleiben wie im
+   Original-ROM und stehen in der LIESMICH.
 3. Die angezeigten Original-EPROM-Abbilder hochladen, einzeln oder als ZIP.
    **Dateinamen sind egal**: Jede Datei wird am Inhalt (SHA-256) erkannt.
 4. *Start* – das fertige Paket (geänderte EPROMs, LIESMICH bzw. README mit Chip/Sockel und
