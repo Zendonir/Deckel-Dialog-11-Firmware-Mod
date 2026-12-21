@@ -55,3 +55,4 @@ header h1 { padding-right: 90px; }
 .shots figure { margin: 0; }
 .shots img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; background: #000; }
 .shots figcaption { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+.download[hidden], [hidden] { display: none !important; }
