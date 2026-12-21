@@ -54,8 +54,14 @@ Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark 
   ungenutzten 0xFF-Bytes derselben Bank ausgeglichen.
   - 7.07: Modul 0x420–0x17FFFF, Sollwert 0x605F.
   - 4.274B: Bank 0, Modul 0x420–0x7FFFF, Sollwert 0xB280.
-- Nicht übernommen, weil im ROM kein Platz ist: die Kenntexte M65000 und
-  M65008–M65037.
+- Kenntexte M65000, M65033–M65037 und Kompensationstabellen (z. B. M03999) haben
+  eine andere Länge als im ROM. Die Seite baut die betroffenen Blöcke neu (Flag 00) und
+  legt sie in den freien 0xFF-Bereich derselben Bank; der Blockzeiger in der KDEPR-Liste
+  wird umgesetzt. 7.07 im Emulator: Export nach leerem CMOS = Original-Export.
+- Versionstexte (M65002–M65031) gehören zur Firmware und werden nicht vergrößert.
+- An der Maschine geprüft (7.07, 21.12.2026): Zahlenwerte nach gelöschtem CMOS
+  vollständig da. Texte und Kompensationstabelle sind seitdem neu, an der Maschine
+  noch nicht geprüft.
 - Werte-Kodierung: Ganzzahl mit Vorzeichen in 1, 2 oder 4 Byte. Dezimalwerte werden
   ×1000 als 32 Bit gespeichert, Achsbuchstaben als ein ASCII-Byte.
 

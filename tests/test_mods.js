@@ -18,11 +18,28 @@ const EXPECT = {
     NPP_K: '64b8878f2b5f55c5145633f4e341d172e8974c0f51fd4598a3d19fa8400f05f7',
     NPP_M: 'b533f1a4c358715aa031274a454b91a55a2ed43cd39704772e128114be9a3b51',
   },
+  // same plus texts M65000/M65033..37 and table M03999 in moved blocks (emulator-verified)
+  kdepr_4b092_full: {
+    NPP_L: '686e24879668b33351a1bbc08e520fa42534140e25a7b140e4028d7855831803',
+    NPP_I: '164cfcaf9e8774afc77670745144be7e7167fdf6675b44ff8070288f087c2508',
+    NPP_K: '4f52169cde212cc3acdf56587b2d26ff014e3db812ed084d26b3965b47d3f1f6',
+    NPP_M: 'e56ee66839007d7320ada719397abc9f69a1f13f9f5dec39140ca28d7867cdfb',
+  },
 };
 
 (async () => {
   // firmware-free checks
   assert.deepStrictEqual(Array.from(M.encode('-385.000', 4, [0, 0, 0, 0])), [0xff, 0xfa, 0x20, 0x18]);
+  // grown records and block layout (as in the ROM and the owner CMOS)
+  assert.strictEqual(M.hex(M.grownRecord(3999, '', ['', '-365000 +9', '+0 +0'])),
+    '1502' + '0f9f' + 'fffa6e38' + '0009' + '00000000' + '0000' + '7fffffff' + '00');
+  assert.strictEqual(M.hex(M.grownRecord(65033, 'FP 2A')), '0a02fe09' + '4650203241' + '00');
+  {
+    const blk = M.buildBlock([Uint8Array.from([9, 2, 0, 1, 0, 0, 0, 0, 0xff]), Uint8Array.from([6, 2, 0, 2, 0x30, 0])]);
+    assert.strictEqual(M.hex(blk), '000000000000001a' + '0000' + '00' + '0902000100000000ff' + '00' + '060200023000');
+    const bank = new Uint8Array(0x40); bank.set(blk, 0x10);
+    assert.deepStrictEqual(M.blockRecords(bank, 0x10).map(M.hex), ['0902000100000000ff', '060200023000']);
+  }
   assert.deepStrictEqual(Array.from(M.encode('0.032', 4, [0, 0, 0, 0])), [0, 0, 0, 0x20]);
   assert.deepStrictEqual(Array.from(M.encode('+4000', 4, [0, 0, 0, 0])), [0, 0, 0x0f, 0xa0]);
   assert.deepStrictEqual(Array.from(M.encode('C', 1, [0x30])), [0x43]);
@@ -57,13 +74,15 @@ const EXPECT = {
   }
   if (process.env.D11_TAP) {
     const tap = M.parseTap(new Uint8Array(fs.readFileSync(process.env.D11_TAP)));
-    const r = M.modKdepr(chips, tap.values, '7.07');
-    const got = {};
-    for (const id of Object.keys(r.chips)) got[id] = await M.sha256(r.chips[id]);
-    console.log('kdepr', JSON.stringify(r.report));
-    if (/4B092/.test(process.env.D11_TAP)) {
-      assert.deepStrictEqual(got, EXPECT.kdepr_4b092);
-      console.log('kdepr matches the emulator-verified 4B092 build');
+    for (const [key, lists] of [['kdepr_4b092_full', tap.lists]]) {
+      const r = M.modKdepr(chips, tap.values, '7.07', lists);
+      const got = {};
+      for (const id of Object.keys(r.chips)) got[id] = await M.sha256(r.chips[id]);
+      console.log(key, JSON.stringify(r.report));
+      if (/4B092/.test(process.env.D11_TAP)) {
+        assert.deepStrictEqual(got, EXPECT[key]);
+        console.log(key, 'matches the emulator-verified build');
+      }
     }
   }
 })().catch((e) => { console.error(e); process.exit(1); });

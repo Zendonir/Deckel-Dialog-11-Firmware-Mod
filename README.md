@@ -52,8 +52,14 @@ The NSI link does not exist for NSI 4.274B yet. Its firmware differs a lot (only
   in unused 0xFF bytes of the same bank.
   - 7.07: module 0x420–0x17FFFF, target 0x605F.
   - 4.274B: bank 0, module 0x420–0x7FFFF, target 0xB280.
-- Not applied, because there is no room in the ROM: the identity texts M65000 and
-  M65008–M65037.
+- Identity texts M65000, M65033–M65037 and compensation tables (e.g. M03999) have
+  another length than in the ROM. The page rebuilds the affected blocks (flag 00), puts
+  them into the free 0xFF area of the same bank and moves the block pointer in the
+  KDEPR list. 7.07 in the emulator: export after a blank CMOS = original export.
+- Version texts (M65002–M65031) belong to the firmware and are not grown.
+- Tested on the machine (7.07, 2026-12-21): all numeric values present after the CMOS
+  was cleared. Texts and the compensation table are new since then and not yet tested
+  on the machine.
 - Value encoding: signed integer in 1, 2 or 4 bytes. Decimal values are stored ×1000
   as 32 bits, axis letters as one ASCII byte.
 

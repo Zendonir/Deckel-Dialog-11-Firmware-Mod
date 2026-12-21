@@ -299,11 +299,12 @@
       if (state.selected.has('params')) {
         const v = paramsVersion(), m = modById('params');
         log(t('log.params', m.title, v));
-        const r = M.modKdepr(state.chips, state.params.values, v), k = r.report;
+        const r = M.modKdepr(state.chips, state.params.values, v, state.params.lists), k = r.report;
         Object.assign(out, r.chips);
         lines.push(t('readme.params', m.title, v),
           t('readme.source', state.paramsName, state.params.format + (state.params.ident ? ', ' + state.params.ident : '')),
           t('readme.counts', k.changed, k.same),
+          t('readme.grown', k.grown.map((x) => 'M' + String(x).padStart(5, '0')).join(', ') || '–'),
           t('readme.noRoom', k.noRoom.map((x) => 'M' + x).join(', ') || '–'),
           t('readme.notIn', k.notInTap.map((x) => 'M' + x).join(', ') || '–'),
           t('readme.sum'), t('readme.behaviour'),

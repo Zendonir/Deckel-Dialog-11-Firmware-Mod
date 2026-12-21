@@ -52,7 +52,7 @@
     const e = s.indexOf('\x04');
     if (e >= 0) s = s.slice(0, e);
     const lines = s.replace(/\r\n?/g, '\n').replace(/\0/g, '').split('\n').filter((l, i, arr) => !(l === '' && i === arr.length - 1));
-    const values = {}, warnings = [];
+    const values = {}, lists = {}, warnings = [];
     let blocks = 0, i = 0;
     while (i < lines.length) {
       if (lines[i] === '') { i++; continue; }
@@ -64,6 +64,7 @@
         if (!r) throw new Error(t('err.badEntry', i + 1));
         const mp = parseInt(r[1], 10);
         if (!(mp in values)) values[mp] = r[2].trim();
+        (lists[mp] = lists[mp] || []).push(r[2].trim());
         i++;
       }
       if (i + 1 >= lines.length) throw new Error(t('err.cut', h[1]));
@@ -75,7 +76,7 @@
       i += 2;
     }
     if (!blocks) throw new Error(t('err.emptyTap'));
-    return { values, blocks, warnings };
+    return { values, lists, blocks, warnings };
   }
 
   // ---------------------------------------------------------------- mod: KDEPR
@@ -136,6 +137,76 @@
     if (!blocks) throw new Error(t('err.noBlocks'));
     return { map, head, blocks };
   }
+  // Records of one KDEPR block: header 4 x 00, size (32 bit), 2 x 00; every
+  // record starts at an odd address (00 pad byte if needed). The size field
+  // is the end rounded down to even, so an odd last record's flag lies past it.
+  function blockRecords(bank, blk) {
+    const size = rd32(bank, blk + 4), out = [];
+    let p = blk + 10;
+    while (p < blk + size) {
+      if (bank[p] === 0 && p % 2 === 0) { p++; continue; }
+      const n = bank[p];
+      if (p % 2 !== 1 || bank[p + 1] !== 2 || n < 5) throw new Error(t('err.badBlocks'));
+      out.push(bank.slice(p, p + n));
+      p += n;
+    }
+    return out;
+  }
+  function buildBlock(recs) {
+    const b = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    for (const r of recs) { if (b.length % 2 === 0) b.push(0); for (const x of r) b.push(x); }
+    const size = b.length & ~1;
+    b[4] = size >>> 24; b[5] = (size >>> 16) & 0xff; b[6] = (size >>> 8) & 0xff; b[7] = size & 0xff;
+    return Uint8Array.from(b);
+  }
+  // Record with a new length: text MPs (M65000, M65033..) and compensation
+  // tables (Mxx999: pairs of position 32 bit + correction 16 bit, end 7FFFFFFF).
+  // Flag byte 00: with FF the NPP rejects the set (emulator: KD 4303, export 1601).
+  function grownRecord(mp, value, list) {
+    let val;
+    if (mp % 1000 === 999) {
+      const v = [];
+      for (const line of (list || []).slice(1)) {
+        const m = /^([+-]?\d+)\s+([+-]?\d+)$/.exec(line);
+        if (!m) throw new Error(t('err.table', 'M' + String(mp).padStart(5, '0'), line));
+        const pos = parseInt(m[1], 10), cor = parseInt(m[2], 10);
+        if (pos < -0x80000000 || pos > 0x7ffffffe || cor < -0x8000 || cor > 0x7fff) throw new Error(t('err.table', 'M' + String(mp).padStart(5, '0'), line));
+        v.push((pos >>> 24) & 0xff, (pos >>> 16) & 0xff, (pos >>> 8) & 0xff, pos & 0xff, (cor >>> 8) & 0xff, cor & 0xff);
+      }
+      v.push(0x7f, 0xff, 0xff, 0xff);
+      val = v;
+    } else {
+      val = [];
+      for (const ch of value) { const c = ch.charCodeAt(0); if (c < 0x20 || c > 0x7e) throw new Error(t('err.text', 'M' + mp, value)); val.push(c); }
+    }
+    if (val.length + 5 > 0xfe) throw new Error(t('err.long', 'M' + String(mp).padStart(5, '0')));
+    return Uint8Array.from([val.length + 5, 2, mp >> 8, mp & 0xff, ...val, 0]);
+  }
+  // Rebuilt blocks go into the 0xFF run that ends with FILLER, from 0x70000
+  // at the earliest (7.07: 0x70000, as verified in the emulator; 4.274B: 0x7BA50).
+  function relocate(bank, base, head, grown) {
+    let lo = FILLER[0];
+    while (lo > 0 && bank[lo - 1] === 0xff) lo--;
+    const RELOC = [Math.max(0x70000, ((lo + 0xf) & ~0xf) + 0x10), FILLER[0]];
+    let at = RELOC[0];
+    const moved = [];
+    for (let e = head + 0x1c; rd32(bank, e + 0x14) === 0x4e494cff; e += 0x18) {
+      const blk = rd32(bank, e + 4) - base, recs = blockRecords(bank, blk);
+      let hit = false;
+      for (let i = 0; i < recs.length; i++) {
+        const mp = (recs[i][2] << 8) | recs[i][3];
+        if (grown[mp]) { recs[i] = grown[mp]; moved.push(mp); hit = true; }
+      }
+      if (!hit) continue;
+      const b = buildBlock(recs);
+      if (at + b.length > RELOC[1]) throw new Error(t('err.filler'));
+      bank.set(b, at);
+      const a = base + at;
+      bank[e + 4] = a >>> 24; bank[e + 5] = (a >>> 16) & 0xff; bank[e + 6] = (a >>> 8) & 0xff; bank[e + 7] = a & 0xff;
+      at = (at + b.length + 0xf) & ~0xf;
+    }
+    return moved.sort((x, y) => x - y);
+  }
   function kdeprVersion(chips) {
     for (const [v, c] of Object.entries(KDEPR_BANKS)) if (c.chips.every((id) => chips[id])) return v;
     return null;
@@ -165,7 +236,7 @@
     for (let i = L - 1; i >= 0; i--) { out[i] = Number(n & 0xffn); n >>= 8n; }
     return out;
   }
-  function modKdepr(chips, tapValues, version) {
+  function modKdepr(chips, tapValues, version, tapLists) {
     version = version || kdeprVersion(chips);
     const cfg = KDEPR_BANKS[version];
     if (!cfg) throw new Error(t('err.noNpp'));
@@ -173,15 +244,30 @@
     const target = sum16(bank, 0, NPP_BANK);
     for (let p = FILLER[0]; p < FILLER[1]; p++) if (bank[p] !== 0xff) throw new Error(t('err.filler'));
     const found = kdeprRecords(bank, cfg.base), recs = found.map;
-    const rep = { version, blocks: found.blocks, changed: 0, same: 0, notInTap: [], noRoom: [], errors: [], ambiguous: [] };
+    const rep = { version, blocks: found.blocks, changed: 0, same: 0, notInTap: [], noRoom: [], grown: [], errors: [], ambiguous: [] };
+    const grown = {};
     for (const mpS of Object.keys(recs).sort((a, b) => a - b)) {
       const mp = +mpS, ps = recs[mp];
       if (ps.length !== 1) { rep.ambiguous.push(mp); continue; }
       const p = ps[0], L = bank[p] - 5;
       if (!(mp in tapValues)) { rep.notInTap.push(mp); continue; }
       const v = tapValues[mp];
+      // compensation table or machine identity text (M65000, M65033..37) with
+      // another length: rebuilt record in a moved block. Version texts
+      // (M65002..) belong to the firmware and are not grown.
+      const table = mp % 1000 === 999 && tapLists && (tapLists[mp] || []).length > 1;
+      const ident = (mp === 65000 || (mp >= 65033 && mp <= 65037)) && v !== '' && v.length !== L;
+      if (table || ident) {
+        try {
+          const r = grownRecord(mp, v, tapLists && tapLists[mp]);
+          let same = r.length === bank[p];
+          for (let i = 4; same && i < r.length - 1; i++) if (r[i] !== bank[p + i]) same = false;
+          if (same) rep.same++; else grown[mp] = r;
+        } catch (e) { rep.errors.push(e.message); }
+        continue;
+      }
       if (v === '') continue;
-      // identity texts (M65000..): only copied if they fit, otherwise left as in ROM
+      // other texts: only copied if they fit, otherwise left as in ROM
       if (L === 0 || (mp >= 65000 && !/^[+-]?\d+(\.\d*)?$/.test(v) && v.length > L)) { rep.noRoom.push(mp); continue; }
       let val;
       try { val = encode(v, L, bank.subarray(p + 4, p + 4 + L)); }
@@ -191,6 +277,7 @@
       if (diff) { bank.set(val, p + 4); rep.changed++; } else rep.same++;
     }
     if (rep.errors.length) throw new Error(t('err.values', rep.errors.join('\n')));
+    if (Object.keys(grown).length) { rep.grown = relocate(bank, cfg.base, found.head, grown); rep.changed += rep.grown.length; }
     let need = (sum16(bank, 0, NPP_BANK) - target) & 0xffff, q = FILLER[0];
     while (need) { const k = Math.min(need, 0xff); bank[q++] = 0xff - k; need -= k; }
     if (sum16(bank, 0, NPP_BANK) !== target) throw new Error(t('err.compensate'));
@@ -349,6 +436,6 @@
     return { data: out, copies: e.size / data.length, eprom: e };
   }
 
-  root.D11Mods = { EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modNsi, zipStore, unzip, encode, hex };
+  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modNsi, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
