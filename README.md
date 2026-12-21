@@ -35,6 +35,7 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 |---|---|---|---|
 | Parameter hardcoding | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
 | Parameter hardcoding | 4.274B | NPP chips A, B, C, D | statically: structure and ROM sums |
+| 3D probe: zero X/Y/Z by softkey (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
 | Extended live communication (NSI link, protocol V0.5 or V0.4) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | ALPHA, emulator |
 
 The NSI link does not exist for NSI 4.274B yet. Its firmware differs a lot (only about
@@ -61,6 +62,16 @@ The NSI link does not exist for NSI 4.274B yet. Its firmware differs a lot (only
   equals the original export, texts and compensation table included.
 - Value encoding: signed integer in 1, 2 or 4 bytes. Decimal values are stored ×1000
   as 32 bits, axis letters as one ASCII byte.
+
+### 3D probe: zero X/Y/Z by softkey (beta)
+- For a mechanical 3D probe with dial gauge (dial at 0 = spindle axis on the edge).
+- Manual mode (BA 1), softkey 1 "Preset": softkeys 4, 5 and 7 show X, Y and Z.
+  Each key does the same as typing `X0` (or `Y0`, `Z0`) and Enter.
+- Only empty or hidden softkeys are used. Outside the Preset line the original
+  softkey bar comes back. All other keys are unchanged.
+- Code in the NPP key intake (0x1050A6 → 0x168000), checksum filler at 0x16F000.
+  No overlap with parameter hardcoding; both can be selected together.
+- Not yet tested on the machine. Rotation (Rot X/Y/Z) will follow.
 
 Analysis and evidence: repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/NSI_BIDIRECTIONAL_LINK.md` and `docs/NSI_V04_V05_SPS_ABBILD.md`.

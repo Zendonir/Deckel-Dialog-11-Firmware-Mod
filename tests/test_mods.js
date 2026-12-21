@@ -25,6 +25,13 @@ const EXPECT = {
     NPP_K: '4f52169cde212cc3acdf56587b2d26ff014e3db812ed084d26b3965b47d3f1f6',
     NPP_M: 'e56ee66839007d7320ada719397abc9f69a1f13f9f5dec39140ca28d7867cdfb',
   },
+  // 3D probe zero mod alone, same as emulator/d11/npp_probe_patch.py (emulator-verified)
+  probe: {
+    NPP_L: '862ddcdb30caf355cb1077f551659a601678202a6f642cbfc7801a0c8b759e9f',
+    NPP_I: '3458b3837a8d84829ff4fd823b0c6ae89a80b11cd493927d562d4473cc4556b0',
+    NPP_K: '41d114346fc9820d27655a526c17768183c537cc984dfc2733badf642464f373',
+    NPP_M: 'ef3ff872bc6861162689dc2f32336b99b7a856468e98a4dee2e2199338f3151d',
+  },
 };
 
 (async () => {
@@ -72,6 +79,13 @@ const EXPECT = {
     for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(r.chips[id]), EXPECT[k][id], `${k} ${id}`);
     console.log(k, 'matches the verified package', r.report);
   }
+  {
+    const r = M.modProbe(chips), got = {};
+    for (const id of Object.keys(r.chips)) got[id] = await M.sha256(r.chips[id]);
+    assert.deepStrictEqual(got, EXPECT.probe);
+    assert.throws(() => M.modProbe(Object.assign({}, chips, r.chips)));
+    console.log('probe matches the Python build', r.report);
+  }
   if (process.env.D11_TAP) {
     const tap = M.parseTap(new Uint8Array(fs.readFileSync(process.env.D11_TAP)));
     for (const [key, lists] of [['kdepr_4b092_full', tap.lists]]) {
@@ -83,6 +97,11 @@ const EXPECT = {
         assert.deepStrictEqual(got, EXPECT[key]);
         console.log(key, 'matches the emulator-verified build');
       }
+      // both orders of parameter mod and probe mod give the same chips
+      const a = M.modProbe(Object.assign({}, chips, r.chips)).chips;
+      const b = M.modKdepr(Object.assign({}, chips, M.modProbe(chips).chips), tap.values, '7.07', lists).chips;
+      for (const id of Object.keys(a)) assert.strictEqual(await M.sha256(a[id]), await M.sha256(b[id]), `order ${id}`);
+      console.log('params + probe: order-independent');
     }
   }
 })().catch((e) => { console.error(e); process.exit(1); });

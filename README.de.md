@@ -37,6 +37,7 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 |---|---|---|---|
 | Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
+| 3D-Taster: Nullpunkt X/Y/Z per Softkey (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
 | Erweiterte Live-Kommunikation (NSI-Link, Protokoll V0.5 oder V0.4) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | ALPHA, Emulator |
 
 Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark ab
@@ -63,6 +64,16 @@ Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark 
   identisch mit dem Original-Export, Texte und Kompensationstabelle eingeschlossen.
 - Werte-Kodierung: Ganzzahl mit Vorzeichen in 1, 2 oder 4 Byte. Dezimalwerte werden
   ×1000 als 32 Bit gespeichert, Achsbuchstaben als ein ASCII-Byte.
+
+### 3D-Taster: Nullpunkt X/Y/Z per Softkey (Beta)
+- Für einen mechanischen 3D-Taster mit Messuhr (Messuhr auf 0 = Spindelachse auf der Kante).
+- Handbetrieb (BA 1), Softkey 1 „Preset“: Softkeys 4, 5 und 7 zeigen X, Y und Z.
+  Jede Taste wirkt wie die Eingabe `X0` (bzw. `Y0`, `Z0`) und Eingabe.
+- Es werden nur leere oder ausgeblendete Softkeys belegt. Außerhalb der Preset-Zeile
+  kommt die originale Softkey-Leiste zurück. Alle anderen Tasten bleiben unverändert.
+- Code in der NPP-Tastenannahme (0x1050A6 → 0x168000), Prüfsummen-Ausgleich ab 0x16F000.
+  Keine Überschneidung mit dem Parameter-Hardcoding; beide zusammen wählbar.
+- Noch nicht an der Maschine getestet. Rotation (Rot X/Y/Z) folgt.
 
 Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/NSI_BIDIRECTIONAL_LINK.md` und `docs/NSI_V04_V05_SPS_ABBILD.md`.

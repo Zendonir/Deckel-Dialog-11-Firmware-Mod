@@ -285,6 +285,48 @@
     return { chips: splitNpp(bank, cfg.chips), report: rep };
   }
 
+  // ---------------------------------------------------------------- mod: 3D probe zero (7.07)
+  // Softkeys 4/5/7 in the Preset line (BA 1, softkey 1) are labelled X/Y/Z and
+  // become X0/Y0/Z0 + Enter.
+  // Hook in the NPP key intake 0x1050A6; code 0x168000, filler 0x16F000 (bank
+  // 0x100000). No overlap with the parameter mod (0x170000.., 0x17F000..).
+  // Source: Deckel-Dialog-11-Reverse-Engineering emulator/d11/npp_probe_zero.s
+  const PROBE = { hook: 0x050a6, code: 0x68000, filler: [0x6f000, 0x70000],
+    old: '4a1466064a2c0001670e', jump: '4ef9001680004e714e71',
+    bin: '610000c230146700006a32000241ff000c41f200670000620c41f30067000066' +
+      '42546100008c6600003e43fa0176321967000034305934195889b0416600fff0' +
+      '0cb0000100000170fffe920066000018b4700170fffe92046600000c06420753' +
+      '300238bcf230206e000c30804ef9001050d44ef9001050be38bcf300303c0730' +
+      '6000ffe44254303c0b076000ffda0c380001be27660000180cb900060000fffe' +
+      '92046600000a0c790001fffe92084e756100ffdc6600000c0cb94735312a0045' +
+      'd9d04e754af9fffe92006b0000d474006100ffbc660000be6100ffd657c143fa' +
+      '00c24a51670000ae3069000220300170fffe92004a01670000520c8000010000' +
+      '6600001c30300170fffe9204b06900046700007a4a4067000018600000704840' +
+      '47f9fffe93000833000000006600005e21bc000100000170fffe920031a90004' +
+      '0170fffe9204600000360c80000100006600003a30300170fffe9204b0690004' +
+      '6600002a302900064840424021800170fffe920031a900080170fffe92043029' +
+      '0002594048c080fc000601c243e9000a6000ff508539fffe92014239fffe9200' +
+      '4e75080300160005000100000804001c0006000902c5080600280007000b0004' +
+      '0000' };
+  const unhex = (h) => Uint8Array.from(h.match(/../g), (x) => parseInt(x, 16));
+  function modProbe(chips) {
+    const ids = KDEPR_BANKS['7.07'].chips;
+    for (const id of ids) if (!chips[id]) throw new Error(t('err.probeChips'));
+    const bank = nppBank(chips, ids), target = sum16(bank, 0, NPP_BANK);
+    const cur = hex(bank.subarray(PROBE.hook, PROBE.hook + 10));
+    if (cur === PROBE.jump) throw new Error(t('err.probeTwice'));
+    if (cur !== PROBE.old) throw new Error(t('err.probeHook'));
+    const code = unhex(PROBE.bin);
+    for (const [lo, hi] of [[PROBE.code, PROBE.code + code.length], PROBE.filler])
+      for (let p = lo; p < hi; p++) if (bank[p] !== 0xff) throw new Error(t('err.filler'));
+    bank.set(code, PROBE.code);
+    bank.set(unhex(PROBE.jump), PROBE.hook);
+    let need = (sum16(bank, 0, NPP_BANK) - target) & 0xffff, q = PROBE.filler[0];
+    while (need) { const k = Math.min(need, 0xff); bank[q++] = 0xff - k; need -= k; }
+    if (sum16(bank, 0, NPP_BANK) !== target) throw new Error(t('err.compensate'));
+    return { chips: splitNpp(bank, ids), report: { codeBytes: code.length, fillerBytes: q - PROBE.filler[0] } };
+  }
+
   // ---------------------------------------------------------------- mod: NSI link
   const NSI_BASE = 0x80000, NSI_HOOK = 0x0858ea, NSI_START = 0x9d0b8;
   const HOOK_OLD = [0x4e, 0xb9, 0x00, 0x09, 0x52, 0x98], HOOK_NEW = [0x4e, 0xb9, 0x00, 0x09, 0xd0, 0xb8];
@@ -315,6 +357,13 @@
       get status() { return t('mod.params.status'); },
       chips: { '7.07': ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M'], '4.274B': ['NPP4_A', 'NPP4_B', 'NPP4_C', 'NPP4_D'] },
       needsParams: true,
+    },
+    {
+      id: 'probe',
+      get title() { return t('mod.probe.title'); },
+      get text() { return t('mod.probe.text'); },
+      get status() { return t('mod.probe.status'); },
+      chips: { '7.07': ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M'] },
     },
     {
       id: 'nsi',
@@ -436,6 +485,6 @@
     return { data: out, copies: e.size / data.length, eprom: e };
   }
 
-  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modNsi, zipStore, unzip, encode, hex };
+  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modNsi, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

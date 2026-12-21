@@ -248,7 +248,7 @@
   // One choice per image size: NPP chips 128 KiB (27C010), NSI chips 64 KiB (27C512).
   function epromGroups() {
     const g = [];
-    if (state.selected.has('params')) g.push({ size: 0x20000, name: 'NPP' });
+    if (state.selected.has('params') || state.selected.has('probe')) g.push({ size: 0x20000, name: 'NPP' });
     if (state.selected.has('nsi')) g.push({ size: 0x10000, name: 'NSI' });
     return g;
   }
@@ -310,6 +310,14 @@
           t('readme.sum'), t('readme.behaviour'),
           v === '4.274B' ? t('readme.v4274') : t('readme.v707'), '');
         log(t('log.paramsDone', k.changed));
+      }
+      if (state.selected.has('probe')) {
+        const m = modById('probe');
+        log(t('log.probe', m.title));
+        const r = M.modProbe(Object.assign({}, state.chips, out));
+        Object.assign(out, r.chips);
+        lines.push(t('readme.probe', m.title), t('readme.probeUse'), '');
+        log(t('log.probeDone', r.report.codeBytes));
       }
       if (state.selected.has('nsi')) {
         const m = modById('nsi'), lvl = m.levels.find((l) => l.id === state.level.nsi);
