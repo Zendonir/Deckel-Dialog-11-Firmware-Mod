@@ -59,9 +59,8 @@ Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark 
   legt sie in den freien 0xFF-Bereich derselben Bank; der Blockzeiger in der KDEPR-Liste
   wird umgesetzt. 7.07 im Emulator: Export nach leerem CMOS = Original-Export.
 - Versionstexte (M65002–M65031) gehören zur Firmware und werden nicht vergrößert.
-- An der Maschine geprüft (7.07, 21.12.2026): Zahlenwerte nach gelöschtem CMOS
-  vollständig da. Texte und Kompensationstabelle sind seitdem neu, an der Maschine
-  noch nicht geprüft.
+- An der Maschine geprüft (7.07, 21.12.2026): nach gelöschtem CMOS ist der Export
+  identisch mit dem Original-Export, Texte und Kompensationstabelle eingeschlossen.
 - Werte-Kodierung: Ganzzahl mit Vorzeichen in 1, 2 oder 4 Byte. Dezimalwerte werden
   ×1000 als 32 Bit gespeichert, Achsbuchstaben als ein ASCII-Byte.
 

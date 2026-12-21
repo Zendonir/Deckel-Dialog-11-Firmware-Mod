@@ -57,9 +57,8 @@ The NSI link does not exist for NSI 4.274B yet. Its firmware differs a lot (only
   them into the free 0xFF area of the same bank and moves the block pointer in the
   KDEPR list. 7.07 in the emulator: export after a blank CMOS = original export.
 - Version texts (M65002–M65031) belong to the firmware and are not grown.
-- Tested on the machine (7.07, 2026-12-21): all numeric values present after the CMOS
-  was cleared. Texts and the compensation table are new since then and not yet tested
-  on the machine.
+- Tested on the machine (7.07, 2026-12-21): after the CMOS was cleared the export
+  equals the original export, texts and compensation table included.
 - Value encoding: signed integer in 1, 2 or 4 bytes. Decimal values are stored ×1000
   as 32 bits, axis letters as one ASCII byte.
 
