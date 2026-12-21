@@ -10,8 +10,8 @@ Interaktive Seite: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
    am Inhalt, ob es eine Parameterdatei ist. Die Maschinenwerte gelten für jeden
    Firmware-Stand (gleiche M-Nummern). Der Ziel-Stand richtet sich deshalb nach der
    hochgeladenen Firmware, nicht nach der Parameterdatei; er lässt sich beim Mod auch
-   fest wählen (7.07 oder 4.274B). Parameter, die in der Datei fehlen, bleiben wie im
-   Original-ROM und stehen in der LIESMICH.
+   fest wählen (7.07 oder 4.274B). Parameter, die in der Datei fehlen, werden aus der
+   Original-Firmware übernommen und stehen in der LIESMICH.
 3. Alle Original-EPROM-Abbilder hochladen, einzeln oder als ZIP. Die Seite nimmt nur die,
    die sie braucht, und nennt nur, was noch fehlt (bei fest gewählter Ziel-Firmware
    zeigt sie die Liste der nötigen Chips).

@@ -10,7 +10,7 @@ Interactive page: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
    content that it is a parameter file. The machine values apply to every firmware
    version (same M numbers), so the target version follows the uploaded firmware, not
    the parameter file; it can also be chosen at the mod (7.07 or 4.274B). Parameters
-   missing in the file stay as in the original ROM and are listed in the README.
+   missing in the file are kept from the original firmware and are listed in the README.
 3. Upload all original EPROM images, one by one or as a ZIP. The page takes only the
    ones it needs and names only what is still missing (with a fixed target firmware it
    shows the list of needed chips).
