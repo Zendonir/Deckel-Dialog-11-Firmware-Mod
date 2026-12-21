@@ -16,7 +16,12 @@ Interaktive Seite: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
    die sie braucht, und nennt nur, was noch fehlt (bei fest gewählter Ziel-Firmware
    zeigt sie die Liste der nötigen Chips).
    **Dateinamen sind egal**: Jede Datei wird am Inhalt (SHA-256) erkannt.
-4. *Start* – das fertige Paket (geänderte EPROMs, LIESMICH bzw. README mit Chip/Sockel und
+4. Optional: **Ziel-EPROM** wählen, wenn du einen größeren Typ brennst (NPP original
+   27C010, NSI original 27C512). Die Datei enthält dann den Inhalt 2×, 4× oder 8×
+   hintereinander, damit die zusätzlichen Adressleitungen egal sind. Im Brenner den Typ
+   einstellen und die ganze Datei brennen. 32-polige Typen in 28-poligen Sockeln
+   brauchen einen Adapter.
+5. *Start* – das fertige Paket (geänderte EPROMs, LIESMICH bzw. README mit Chip/Sockel und
    Prüfsummen, ggf. PC-Client) wird heruntergeladen.
 
 Die Seite gibt es auf Deutsch und Englisch (Umschalter oben rechts). Beim ersten Besuch

@@ -3,7 +3,7 @@
   'use strict';
   const M = window.D11Mods, P = window.D11Payloads, I = window.D11I18n, t = I.t;
   const $ = (id) => document.getElementById(id);
-  const state = { selected: new Set(), level: { nsi: 'nsi_v05' }, target: 'auto', chips: {}, params: null, paramsName: '', paramsBytes: null, paramsError: '', seenOther: [], notes: [], dl: null };
+  const state = { selected: new Set(), level: { nsi: 'nsi_v05' }, target: 'auto', eprom: {}, chips: {}, params: null, paramsName: '', paramsBytes: null, paramsError: '', seenOther: [], notes: [], dl: null };
   const modById = (id) => M.MODS.find((m) => m.id === id);
   const short = (n) => n.split('/').pop();
 
@@ -188,6 +188,7 @@
       problems.push(t('needs.nsi4274'));
     for (const p of problems) { const li = document.createElement('li'); li.className = 'bad'; li.textContent = p; ul.appendChild(li); }
     $('start').disabled = !ready;
+    renderEproms();
   }
 
   // notes are kept as text builders and drawn again on a language switch
@@ -243,6 +244,50 @@
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); takeFiles(Array.from(e.dataTransfer.files)); });
 
+  // ------------------------------------------------------------ step 3: target EPROM (optional)
+  // One choice per image size: NPP chips 128 KiB (27C010), NSI chips 64 KiB (27C512).
+  function epromGroups() {
+    const g = [];
+    if (state.selected.has('params')) g.push({ size: 0x20000, name: 'NPP' });
+    if (state.selected.has('nsi')) g.push({ size: 0x10000, name: 'NSI' });
+    return g;
+  }
+  function renderEproms() {
+    const box = $('eproms');
+    box.innerHTML = '';
+    const groups = epromGroups();
+    if (!groups.length) return;
+    const head = document.createElement('div');
+    head.className = 'muted';
+    head.textContent = t('eprom.head');
+    box.appendChild(head);
+    for (const gr of groups) {
+      const orig = M.EPROMS.find((e) => e.id === M.ORIGINAL_EPROM[gr.size]);
+      const row = document.createElement('label');
+      row.className = 'level';
+      row.innerHTML = '<span></span> <select></select>';
+      row.querySelector('span').textContent = t('eprom.group', gr.name, orig.label);
+      const sel = row.querySelector('select');
+      for (const e of M.epromChoices(gr.size)) {
+        const o = document.createElement('option');
+        o.value = e.id === orig.id ? '' : e.id;
+        o.textContent = e.id === orig.id ? t('eprom.original', e.label)
+          : t('eprom.bigger', e.label, e.size / gr.size);
+        sel.appendChild(o);
+      }
+      sel.value = state.eprom[gr.size] || '';
+      sel.addEventListener('change', () => { state.eprom[gr.size] = sel.value; renderEproms(); });
+      box.appendChild(row);
+      const e = M.EPROMS.find((x) => x.id === state.eprom[gr.size]);
+      if (e) {
+        const n = document.createElement('div');
+        n.className = 'hint';
+        n.textContent = t('eprom.note', e.size / gr.size) + (e.pins !== orig.pins ? ' ' + t('eprom.adapter', e.pins, orig.pins) : '');
+        box.appendChild(n);
+      }
+    }
+  }
+
   // ------------------------------------------------------------ step 3: build
   function log(s) { const l = $('log'); l.hidden = false; l.textContent += s + '\n'; }
   $('start').addEventListener('click', async () => {
@@ -277,10 +322,13 @@
       }
       lines.push(t('readme.swap'));
       for (const id of Object.keys(out).sort().reverse()) {
-        const k = M.BY_ID[id], fn = `${k.board.replace(/ /g, '_')}_Chip_${k.chip}${k.ic !== k.chip ? '_' + k.ic : ''}.BIN`;
-        files.unshift({ name: fn, data: out[id] });
+        const k = M.BY_ID[id], img = out[id], choice = state.eprom[img.length];
+        const x = choice ? M.expandImage(img, choice) : null;
+        const fn = `${k.board.replace(/ /g, '_')}_Chip_${k.chip}${k.ic !== k.chip ? '_' + k.ic : ''}${x ? '_' + x.eprom.id : ''}.BIN`;
+        files.unshift({ name: fn, data: x ? x.data : img });
         lines.push(t('readme.chip', fn, k.board, k.chip, k.ic !== k.chip ? t('readme.chipSocket', k.ic) : ''),
-          t('readme.shaNew', await M.sha256(out[id])), t('readme.shaOrig', k.sha256));
+          t('readme.shaNew', await M.sha256(img)), t('readme.shaOrig', k.sha256));
+        if (x) lines.push(t('readme.eprom', x.eprom.label, x.copies), t('readme.shaFile', await M.sha256(x.data)));
         log(`  ${fn}`);
       }
       files.push({ name: t('readme.file'), data: new TextEncoder().encode(lines.join('\r\n') + '\r\n') });

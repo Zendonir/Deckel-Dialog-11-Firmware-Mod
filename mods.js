@@ -328,6 +328,27 @@
     return out;
   }
 
-  root.D11Mods = { parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modNsi, zipStore, unzip, encode, hex };
+  // ---------------------------------------------------------------- target EPROM (optional)
+  // A bigger EPROM type takes the original image several times in a row.
+  // The board leaves the extra address lines at a fixed or floating level;
+  // with the copies every value of them gives the same data. Sizes in bytes.
+  const EPROMS = [
+    { id: '27C512', size: 0x10000, pins: 28, label: '27C512 / W27C512 (64 KiB, DIP28)' },
+    { id: '27C010', size: 0x20000, pins: 32, label: '27C010 / 27C1001 / W27C010 (128 KiB, DIP32)' },
+    { id: '27C020', size: 0x40000, pins: 32, label: '27C020 / 27C2001 (256 KiB, DIP32)' },
+    { id: '27C040', size: 0x80000, pins: 32, label: '27C040 / 27C4001 (512 KiB, DIP32)' },
+  ];
+  const ORIGINAL_EPROM = { 0x10000: '27C512', 0x20000: '27C010' };
+  function epromChoices(size) { return EPROMS.filter((e) => e.size >= size); }
+  function expandImage(data, eprom) {
+    const e = EPROMS.find((x) => x.id === eprom);
+    if (!e) throw new Error(t('err.eprom', eprom));
+    if (e.size < data.length || e.size % data.length) throw new Error(t('err.epromSmall', eprom, data.length));
+    const out = new Uint8Array(e.size);
+    for (let o = 0; o < e.size; o += data.length) out.set(data, o);
+    return { data: out, copies: e.size / data.length, eprom: e };
+  }
+
+  root.D11Mods = { EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modNsi, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

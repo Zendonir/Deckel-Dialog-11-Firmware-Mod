@@ -33,6 +33,14 @@ const EXPECT = {
   const back = await M.unzip(z);
   assert.strictEqual(new TextDecoder().decode(back[0].data), 'hallo');
   for (const k of ['nsi_v04', 'nsi_v05']) assert.strictEqual(await M.sha256(M.b64(P.bin[k])), P.sha256[k]);
+  const img = new Uint8Array(0x20000); img[0] = 1; img[0x1ffff] = 2;
+  const x = M.expandImage(img, '27C040');
+  assert.strictEqual(x.copies, 4);
+  assert.strictEqual(x.data.length, 0x80000);
+  for (const o of [0, 0x20000, 0x40000, 0x60000]) { assert.strictEqual(x.data[o], 1); assert.strictEqual(x.data[o + 0x1ffff], 2); }
+  assert.throws(() => M.expandImage(img, '27C512'));
+  assert.deepStrictEqual(M.epromChoices(0x20000).map((e) => e.id), ['27C010', '27C020', '27C040']);
+  assert.deepStrictEqual(M.epromChoices(0x10000).map((e) => e.id), ['27C512', '27C010', '27C020', '27C040']);
   console.log('firmware-free checks OK');
 
   if (!process.env.D11_ZIP) { console.log('D11_ZIP not set: firmware checks skipped'); return; }

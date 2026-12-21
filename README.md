@@ -15,7 +15,11 @@ Interactive page: **https://zendonir.github.io/Deckel-Dialog-11-Firmware-Mod/**
    ones it needs and names only what is still missing (with a fixed target firmware it
    shows the list of needed chips).
    **File names do not matter**: every file is recognised by its content (SHA-256).
-4. *Start* – the finished package is downloaded (modified EPROMs, a README with chip,
+4. Optional: choose a **target EPROM** if you burn a bigger type (NPP original
+   27C010, NSI original 27C512). The file then holds the content 2×, 4× or 8× in a row,
+   so the extra address lines do not matter. Set the type in the programmer and burn
+   the whole file. 32-pin types in 28-pin sockets need an adapter.
+5. *Start* – the finished package is downloaded (modified EPROMs, a README with chip,
    socket and checksums, and the PC client if needed).
 
 The page is available in English and German (switch at the top right). On the first
