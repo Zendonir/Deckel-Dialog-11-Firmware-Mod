@@ -127,7 +127,11 @@ Für die NSI 4.274B gibt es beide noch nicht. Ihre Firmware weicht stark ab
   DNC extern lesen und schreiben. Schreiben und Löschen sind gesperrt, solange ein
   Programm läuft oder unterbrochen ist. Nachladen startet wie bisher an der Steuerung.
 - Braucht das PC-Programm D11 Link (Windows). Download auf der
-  Seite oder in `download/`; ohne Meldungstexte, die Firmware-Text sind.
+  Seite oder in `download/`, Oberfläche deutsch oder englisch. Mit einem Knopf
+  sichert es alle Programme, Makros, Werkzeuge und Nullpunkte.
+- Meldungen im Klartext: Die Seite erzeugt die Datei `messages.tsv` im Browser aus
+  deinen NGE-EPROMs IC09P und IC10Q (7.07). Sie enthält Firmware-Text und ist
+  deshalb nicht im Download; bitte nicht weitergeben.
 - Fällt der PC beim Nachladen aus, läuft das Programm bis zum Ende des geladenen
   Teils und hält dort an, wie mit der Original-Firmware (Meldung 8103, der
   programmierte Spindelzustand bleibt).

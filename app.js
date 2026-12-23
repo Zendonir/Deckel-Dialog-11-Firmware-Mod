@@ -90,6 +90,34 @@
     const h = document.createElement('code');
     h.textContent = 'SHA-256 d11-live.exe: ' + x.sha256;
     d.append(a, p, h);
+    if (x.messages) d.append(messagesBox());
+    return d;
+  }
+  // messages.tsv for D11 Link from the user's own NGE chips P and Q
+  function messagesBox() {
+    const d = document.createElement('div');
+    d.className = 'msgs';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = t('live.messages');
+    b.disabled = !(state.chips.NGE_P && state.chips.NGE_Q);
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = t('live.messagesHint');
+    const s = document.createElement('p');
+    s.className = 'pstatus' + (b.disabled ? '' : ' ok');
+    s.textContent = b.disabled ? t('live.messagesMissing', ['P', 'Q'].filter((c) => !state.chips['NGE_' + c]).map((c) => M.BY_ID['NGE_' + c].ic + c).join(', ')) : t('live.messagesReady');
+    b.addEventListener('click', () => {
+      try {
+        const r = M.messageTable(state.chips), a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([r.text], { type: 'text/tab-separated-values' }));
+        a.download = 'messages.tsv';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        s.className = 'pstatus ok'; s.textContent = t('live.messagesDone', r.count);
+      } catch (e) { s.className = 'pstatus bad'; s.textContent = e.message; }
+    });
+    d.append(b, p, s);
     return d;
   }
   function shotsBox(m) {

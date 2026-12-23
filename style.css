@@ -62,3 +62,5 @@ header h1 { padding-right: 90px; }
 .pcprog a { display: inline-block; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 600; text-decoration: none; }
 .pcprog p { margin: .4rem 0; }
 .pcprog code { font-size: .75rem; overflow-wrap: anywhere; }
+.msgs { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.msgs button { padding: 8px 14px; }

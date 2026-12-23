@@ -122,7 +122,11 @@ Both do not exist for NSI 4.274B yet. Its firmware differs a lot (only about
   selecting DNC extern. Writing and deleting are refused while a program runs or
   is interrupted. Drip feed is started at the control as before.
 - Needs the PC program D11 Link (Windows). Download on the
-  page or in `download/`; without message texts, which are firmware text.
+  page or in `download/`, in English or German. One button backs up all programs,
+  macros, tools and zero points.
+- Messages as text: the page makes the file `messages.tsv` in the browser from your
+  NGE EPROMs IC09P and IC10Q (7.07). It contains firmware text, so it is not in the
+  download; please do not pass it on.
 - If the PC fails during a drip feed, the program runs to the end of the loaded
   part and stops there, as with the original firmware (message 8103, the
   programmed spindle state stays).

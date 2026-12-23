@@ -77,7 +77,7 @@ const EXPECT = {
     const k = M.KNOWN[await M.sha256(f.data)];
     if (k && !chips[k.id]) chips[k.id] = f.data;
   }
-  assert.strictEqual(Object.keys(chips).length, 12, 'not all twelve known chips found');
+  assert.strictEqual(Object.keys(chips).length, 14, 'not all known chips found');
   for (const k of ['nsi_v04', 'nsi_v05']) {
     const r = M.modNsi(chips, M.b64(P.bin[k]));
     for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(r.chips[id]), EXPECT[k][id], `${k} ${id}`);
@@ -89,6 +89,13 @@ const EXPECT = {
     assert.throws(() => M.modLive(Object.assign({}, chips, r.chips), M.b64(P.bin.nsi_live)));
     assert.throws(() => M.modNsi(Object.assign({}, chips, r.chips), M.b64(P.bin.nsi_v05)));
     console.log('live link matches the machine test package', r.report);
+    // same table as `python -m d11.nge_messages` (hash only, the texts stay with the firmware)
+    const m = M.messageTable(chips);
+    assert.strictEqual(m.count, 2548);
+    assert.strictEqual(await M.sha256(new TextEncoder().encode(m.text)), 'ab937c277eec66603a4865a9d9b686adc7d52e3f2226fcfceecf5837c297cf73');
+    assert.throws(() => M.messageTable({ NGE_P: chips.NGE_P }));
+    assert.throws(() => M.messageTable({ NGE_P: chips.NGE_Q, NGE_Q: chips.NGE_P }));
+    console.log('message table', m.count, 'texts');
   }
   {
     const r = M.modProbe(chips), got = {};
