@@ -38,9 +38,12 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
+| Live-Link: PC-Verbindung mit D11 Link, Version 0.12 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Erweiterte Live-Kommunikation (NSI-Link, Protokoll V0.5 oder V0.4) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | ALPHA, Emulator |
 
-Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark ab
+Live-Link und NSI-Link nutzen dieselben zwei EPROMs: Es geht nur einer von beiden.
+
+Für die NSI 4.274B gibt es beide noch nicht. Ihre Firmware weicht stark ab
 (nur rund 21 % gleiche Bytes) und braucht eine eigene Portierung.
 
 ### Parameter-Hardcoding (KDEPR)
@@ -98,8 +101,35 @@ Den NSI-Link gibt es für die NSI 4.274B noch nicht. Ihre Firmware weicht stark 
 - Noch nicht an der Maschine getestet. Zuerst Preset `W30` von Hand und ein
   kurzes Programm in der Luft probieren.
 
+### Live-Link: PC-Verbindung mit D11 Link (Beta)
+- Die Steuerung antwortet einem PC an der seriellen Schnittstelle ab dem
+  Einschalten, an der Maschine muss nichts gestartet werden. Protokoll: die
+  LSV2-Prozedur (DIN 66019) und die DNC-Telegramme der Original-Firmware, dazu
+  einige neue Lese-Telegramme:
+
+  | Telegramm | Antwort |
+  |---|---|
+  | `R VR` | Version und freier Programmspeicher |
+  | `R PO`, `R PM`, `R ZP` | Position (Werkstück, Maschine), aktiver Nullpunkt und W |
+  | `R ST`, `R BL` | Betriebsart, Programm, Satz, Zustand, F, S, Overrides, Werkzeug; Satztext |
+  | `R AL` | Meldungsnummer |
+
+- Programme, Werkzeugtabelle und Nullpunktspeicher lassen sich ohne Anwahl von
+  DNC extern lesen und schreiben. Schreiben und Löschen sind gesperrt, solange ein
+  Programm läuft oder unterbrochen ist. Nachladen startet wie bisher an der Steuerung.
+- Braucht das PC-Programm D11 Link (Windows). Es liegt nicht in diesem Repository.
+- Fällt der PC beim Nachladen aus, läuft das Programm bis zum Ende des geladenen
+  Teils und hält dort an, wie mit der Original-Firmware (Meldung 8103, der
+  programmierte Spindelzustand bleibt).
+- Code ab 0x9F000, Einsprünge 0x85A56, 0x80D32, 0x86F70, 0x8F392, 0x83552, neue
+  Prüfsumme im ROM-Kopf. Die beiden EPROM-Abbilder sind identisch mit dem geprüften
+  Stand aus `emulator/d11/nsi_livelink.py`.
+- Noch nicht an der Maschine geprüft. Zuerst nur lesen, dann ein kleines
+  Testprogramm senden, Nachladen zuletzt.
+
 Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
-`docs/NSI_BIDIRECTIONAL_LINK.md` und `docs/NSI_V04_V05_SPS_ABBILD.md`.
+`docs/NSI_BIDIRECTIONAL_LINK.md`, `docs/NSI_V04_V05_SPS_ABBILD.md` und
+`docs/PC_LIVE_LINK_PROTOCOL.md`.
 
 ## Sicherheit
 Experimentell, nicht an der Maschine geprüft. Original-EPROMs aufbewahren und
@@ -110,7 +140,7 @@ Parameter sichern. Probieren nur mit fachkundiger Person und mit gesicherter Mas
 - `mods.js` – Kern (Erkennung, Patches, ZIP), läuft im Browser und in Node.
 - `i18n.js` – alle Texte der Seite auf Deutsch und Englisch.
 - `payloads.js` – erzeugt von `tools/build_payloads.py`: NSI-Hooks (eigener Code,
-  Quelle Commit `0a08355`) und PC-Client.
+  Quelle Commit `0a08355`), Live-Link-Code (`c499818`) und PC-Client zum NSI-Link.
 - Test gegen die geprüften Referenz-Builds (Firmware nötig, nicht im Repo):
   `D11_ZIP=EPROM_Original.zip D11_TAP=maschine.TAP node tests/test_mods.js`
 

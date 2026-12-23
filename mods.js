@@ -460,6 +460,37 @@
     return { chips: { NSI_A: oa, NSI_B: ob }, report: { payloadBytes: payload.length, checksum: s.toString(16).toUpperCase().padStart(4, '0') } };
   }
 
+  // ---------------------------------------------------------------- mod: live link (D11 Link)
+  // Same two chips as the NSI link above, so only one of the two can be used.
+  // Source: emulator/d11/nsi_livelink.s, builder nsi_livelink.py. The bytes
+  // at the hooks are checked by CRC-32: no firmware bytes in this file.
+  const LIVE = { code: 0x9f000, hooks: [               // [address, length, CRC-32, entry, opcode, rest]
+    [0x085a56, 6, 0x3d51b7f8, 0x9f000, '4ef9', ''],            // telegram check
+    [0x080d32, 6, 0x04da207e, 0x9f42e, '4ef9', ''],            // dispatcher idle
+    [0x086f70, 6, 0x3d919ea1, 0x9f490, '4eb9', ''],            // name check of a received file
+    [0x08f392, 10, 0x461106d2, 0x9f4d6, '4eb9', '60000012'],   // T NB
+    [0x083552, 6, 0xb9c0995a, 0x9f528, '4eb9', ''],            // T WA
+  ] };
+  function modLive(chips, payload) {
+    const a = chips.NSI_A, b = chips.NSI_B, bank = new Uint8Array(0x20000);
+    for (let i = 0; i < 0x10000; i++) { bank[2 * i] = b[i]; bank[2 * i + 1] = a[i]; }
+    const start = rd32(bank, 12), end = rd32(bank, 16);
+    if (start !== 0x80020 || end !== 0x9ffff || ((bank[20] << 8) | bank[21]) !== 0xd937) throw new Error(t('err.nsiHead'));
+    const off = LIVE.code - NSI_BASE;
+    for (let i = 0; i < payload.length; i++) if (bank[off + i] !== 0xff) throw new Error(t('err.nsiSpace'));
+    for (const [addr, len, crc, entry, op, rest] of LIVE.hooks) {
+      const at = addr - NSI_BASE;
+      if (crc32(bank.subarray(at, at + len)) !== crc) throw new Error(t('err.nsiHook'));
+      bank.set(unhex(op + entry.toString(16).padStart(8, '0') + rest), at);
+    }
+    bank.set(payload, off);
+    const s = sum16(bank, start - NSI_BASE, end - NSI_BASE + 1);
+    bank[20] = s >> 8; bank[21] = s & 0xff;
+    const oa = new Uint8Array(0x10000), ob = new Uint8Array(0x10000);
+    for (let i = 0; i < 0x10000; i++) { ob[i] = bank[2 * i]; oa[i] = bank[2 * i + 1]; }
+    return { chips: { NSI_A: oa, NSI_B: ob }, report: { payloadBytes: payload.length, checksum: s.toString(16).toUpperCase().padStart(4, '0') } };
+  }
+
   // ---------------------------------------------------------------- mod catalogue
   const MODS = [
     {
@@ -482,7 +513,20 @@
         .map((n) => ({ src: 'img/probe/' + n + '.png', key: 'shot.probe.' + n.slice(3) })),
     },
     {
+      id: 'live',
+      get title() { return t('mod.live.title'); },
+      get text() { return t('mod.live.text'); },
+      get status() { return t('mod.live.status'); },
+      chips: { '7.07': ['NSI_A', 'NSI_B'] },
+      excludes: ['nsi'],               // same chips
+      // PC program D11 Link in its demo mode
+      shotsTitle: 'shots.live.title', shotsHint: 'shots.live.hint', photo: true,
+      shots: ['01_live', '02_programs', '03_compare', '04_tools', '05_zeros']
+        .map((n) => ({ src: 'img/live/' + n + '.png', key: 'shot.live.' + n.slice(3) })),
+    },
+    {
       id: 'nsi',
+      excludes: ['live'],
       get title() { return t('mod.nsi.title'); },
       get text() { return t('mod.nsi.text'); },
       get status() { return t('mod.nsi.status'); },
@@ -601,6 +645,6 @@
     return { data: out, copies: e.size / data.length, eprom: e };
   }
 
-  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modNsi, zipStore, unzip, encode, hex };
+  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modNsi, modLive, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

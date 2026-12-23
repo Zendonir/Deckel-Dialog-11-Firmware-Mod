@@ -53,7 +53,11 @@
       card.querySelector('.status').textContent = m.status;
       const cb = card.querySelector('input');
       cb.checked = on;
-      cb.addEventListener('change', () => { cb.checked ? state.selected.add(m.id) : state.selected.delete(m.id); renderMods(); update(); });
+      cb.addEventListener('change', () => {
+        if (cb.checked) { state.selected.add(m.id); for (const x of m.excludes || []) state.selected.delete(x); }
+        else state.selected.delete(m.id);
+        renderMods(); update();
+      });
       const extra = card.querySelector('.extra');
       if (on && m.levels) {
         for (const l of m.levels) {
@@ -79,14 +83,14 @@
     d.open = !!state.shotsOpen[m.id];
     d.addEventListener('toggle', () => { state.shotsOpen[m.id] = d.open; });
     const s = document.createElement('summary');
-    s.textContent = t('shots.title');
+    s.textContent = t(m.shotsTitle || 'shots.title');
     d.appendChild(s);
     const p = document.createElement('p');
     p.className = 'hint';
-    p.textContent = t('shots.hint');
+    p.textContent = t(m.shotsHint || 'shots.hint');
     d.appendChild(p);
     const grid = document.createElement('div');
-    grid.className = 'grid';
+    grid.className = 'grid' + (m.photo ? ' photo' : '');
     for (const x of m.shots) {
       const fig = document.createElement('figure');
       const a = document.createElement('a');
@@ -216,7 +220,7 @@
         ul.appendChild(li);
       }
     }
-    if (state.selected.has('nsi') && state.seenOther.some((s) => /^NSI 4\.274B/.test(s)) && !(state.chips.NSI_A && state.chips.NSI_B))
+    if ((state.selected.has('nsi') || state.selected.has('live')) && state.seenOther.some((s) => /^NSI 4\.274B/.test(s)) && !(state.chips.NSI_A && state.chips.NSI_B))
       problems.push(t('needs.nsi4274'));
     for (const p of problems) { const li = document.createElement('li'); li.className = 'bad'; li.textContent = p; ul.appendChild(li); }
     $('start').disabled = !ready;
@@ -282,7 +286,7 @@
     const g = [];
     if (state.selected.has('params') || state.selected.has('probe')) g.push({ size: 0x20000, name: 'NPP' });
     const small = [];
-    if (state.selected.has('nsi')) small.push('NSI');
+    if (state.selected.has('nsi') || state.selected.has('live')) small.push('NSI');
     if (state.selected.has('probe')) small.push('NGE');
     if (small.length) g.push({ size: 0x10000, name: small.join('/') });
     return g;
@@ -353,6 +357,15 @@
         Object.assign(out, r.chips);
         lines.push(t('readme.probe', m.title), t('readme.probeUse'), '');
         log(t('log.probeDone', r.report.codeBytes, r.report.ngeCodeBytes));
+      }
+      if (state.selected.has('live')) {
+        const m = modById('live');
+        log(t('log.probe', m.title));
+        const r = M.modLive(state.chips, M.b64(P.bin.nsi_live));
+        Object.assign(out, r.chips);
+        lines.push(t('readme.probe', m.title), t('readme.nsiInfo', r.report.payloadBytes, r.report.checksum, P.liveSource),
+          t('readme.liveUse'), '');
+        log(t('log.nsiDone', r.report.checksum));
       }
       if (state.selected.has('nsi')) {
         const m = modById('nsi'), lvl = m.levels.find((l) => l.id === state.level.nsi);

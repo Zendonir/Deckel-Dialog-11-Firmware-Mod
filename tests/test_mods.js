@@ -9,6 +9,8 @@ const M = require('../mods.js');
 const P = require('../payloads.js');
 
 const EXPECT = {
+  // live link V0.12, same as emulator/d11/nsi_livelink.py (emulator-verified)
+  nsi_live: { NSI_A: '0bf54ba9c6274636cf9abe97d044bf5a4b8dc08d0157058444f0fde5ff64a93b', NSI_B: 'e3a6d2addd9c998fd96bab8bd676f3fbc1a4092a9a5da69d23f82684494d8081' },
   nsi_v04: { NSI_A: '6e7a3b92eb0e8bf1b0e6c1663a496d17ed7a276e0dcac67cfe6621f5349fa1e3', NSI_B: '5a9e1a99431553f9a2e9543c3eae67f0ecff5224cdae991643a87cdce34ddc7d' },
   nsi_v05: { NSI_A: '66ed72afa2cb21834a16207689a4dd237bf47f51a01c0ad88416a18cc7db6502', NSI_B: '6832abfeba352eb2750a55ba0f1380fc2d6e9e2051e987c848300d99b975d8e5' },
   // emulator-verified build from FP2A00B1_7.06_4B092.TAP
@@ -58,7 +60,7 @@ const EXPECT = {
   const z = M.zipStore([{ name: 'a.txt', data: new TextEncoder().encode('hallo') }]);
   const back = await M.unzip(z);
   assert.strictEqual(new TextDecoder().decode(back[0].data), 'hallo');
-  for (const k of ['nsi_v04', 'nsi_v05']) assert.strictEqual(await M.sha256(M.b64(P.bin[k])), P.sha256[k]);
+  for (const k of ['nsi_v04', 'nsi_v05', 'nsi_live']) assert.strictEqual(await M.sha256(M.b64(P.bin[k])), P.sha256[k]);
   const img = new Uint8Array(0x20000); img[0] = 1; img[0x1ffff] = 2;
   const x = M.expandImage(img, '27C040');
   assert.strictEqual(x.copies, 4);
@@ -80,6 +82,13 @@ const EXPECT = {
     const r = M.modNsi(chips, M.b64(P.bin[k]));
     for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(r.chips[id]), EXPECT[k][id], `${k} ${id}`);
     console.log(k, 'matches the verified package', r.report);
+  }
+  {
+    const r = M.modLive(chips, M.b64(P.bin.nsi_live));
+    for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(r.chips[id]), EXPECT.nsi_live[id], `live ${id}`);
+    assert.throws(() => M.modLive(Object.assign({}, chips, r.chips), M.b64(P.bin.nsi_live)));
+    assert.throws(() => M.modNsi(Object.assign({}, chips, r.chips), M.b64(P.bin.nsi_v05)));
+    console.log('live link matches the machine test package', r.report);
   }
   {
     const r = M.modProbe(chips), got = {};
