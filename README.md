@@ -123,7 +123,8 @@ Live link and baud rate extension do not exist for NSI 4.274B. Its firmware diff
   selecting DNC extern. Writing and deleting are refused while a program runs or
   is interrupted. Drip feed is started at the control as before.
 - Needs the PC program D11 Link (Windows). Download on the
-  page or in `download/`, in English or German. One button backs up all programs,
+  page or in `download/`, as a setup (as a Windows service if you like) or as a ZIP
+  without installation, in English or German. One button backs up all programs,
   macros, tools and zero points.
 - Messages as text: the page makes the file `messages.tsv` in the browser from your
   NGE EPROMs IC09P and IC10Q (7.07). It contains firmware text, so it is not in the

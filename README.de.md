@@ -128,7 +128,8 @@ Für die NSI 4.274B gibt es Live-Link und Baudratenerweiterung nicht. Ihre Firmw
   DNC extern lesen und schreiben. Schreiben und Löschen sind gesperrt, solange ein
   Programm läuft oder unterbrochen ist. Nachladen startet wie bisher an der Steuerung.
 - Braucht das PC-Programm D11 Link (Windows). Download auf der
-  Seite oder in `download/`, Oberfläche deutsch oder englisch. Mit einem Knopf
+  Seite oder in `download/`, als Setup (auf Wunsch als Windows-Dienst) oder als ZIP
+  ohne Installation, Oberfläche deutsch oder englisch. Mit einem Knopf
   sichert es alle Programme, Makros, Werkzeuge und Nullpunkte.
 - Meldungen im Klartext: Die Seite erzeugt die Datei `messages.tsv` im Browser aus
   deinen NGE-EPROMs IC09P und IC10Q (7.07). Sie enthält Firmware-Text und ist

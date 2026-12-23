@@ -68,15 +68,21 @@
   function downloadBox(x) {
     const d = document.createElement('div');
     d.className = 'pcprog';
-    const a = document.createElement('a');
-    a.href = x.href; a.setAttribute('download', '');
-    a.textContent = t(x.key);
-    const p = document.createElement('p');
-    p.className = 'muted';
-    p.textContent = t(x.hint);
-    const h = document.createElement('code');
-    h.textContent = 'SHA-256 d11-live.exe: ' + x.sha256;
-    d.append(a, p, h);
+    const note = (key) => {
+      const p = document.createElement('p');
+      p.className = 'muted';
+      p.textContent = t(key);
+      return p;
+    };
+    for (const f of x.files) {
+      const a = document.createElement('a');
+      a.href = f.href; a.setAttribute('download', '');
+      a.textContent = t(f.key);
+      const h = document.createElement('code');
+      h.textContent = 'SHA-256: ' + f.sha256;
+      d.append(a, note(f.hint), h);
+    }
+    d.append(note(x.hint));
     if (x.messages) d.append(messagesBox());
     return d;
   }
