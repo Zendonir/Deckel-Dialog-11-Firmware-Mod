@@ -78,7 +78,7 @@
         (lists[mp] = lists[mp] || []).push(r[2].trim());
         i++;
       }
-      if (i + 1 >= lines.length) throw new Error(t('err.cut', h[1]));
+      if (i + 1 >= lines.length) throw Object.assign(new Error(t('err.cut', h[1])), { cut: true });
       const want = parseInt(lines[i + 1], 16);
       let got = 0;
       for (const ch of lines.slice(start, i).join('').replace(/ /g, '')) got += ch.charCodeAt(0);
@@ -667,13 +667,15 @@
     let res;
     try { res = parseTap(bytes); res.format = '%MPG (TAP/PAR)'; }
     catch (e) {
+      // broken off transfer: half the machine values must not go into the EPROMs
+      if (e.cut) throw e;
       let s = ''; for (const b of bytes) s += String.fromCharCode(b & 0x7f);
       const values = {};
       for (const line of s.split(/\r\n|\r|\n/)) {
         const m = /^\s*M?(\d{5})\s*[=:;,\t ]\s*(.*?)\s*$/.exec(line);
         if (m && !(+m[1] in values)) values[+m[1]] = m[2].replace(/^"(.*)"$/, '$1');
       }
-      res = { values, blocks: 0, warnings: [t('warn.lines')], format: t('fmt.text') };
+      res = { values, blocks: 0, warnings: [t('warn.lines') + (s.includes('%MPG') ? ': ' + e.message : '')], format: t('fmt.text') };
     }
     const mps = Object.keys(res.values).map(Number);
     const core = mps.filter((n) => n >= 1000 && n < 46000).length;

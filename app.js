@@ -155,8 +155,13 @@
       const p = state.params;
       st.className = 'pstatus ok';
       st.textContent = t('params.ok', state.paramsName, p.format, Object.keys(p.values).length) +
-        (p.version ? t('params.version', p.version) : t('params.noVersion')) + (p.ident ? ` – ${p.ident}` : '') +
-        (p.warnings.length ? t('params.note', p.warnings.join('; ')) : '');
+        (p.version ? t('params.version', p.version) : t('params.noVersion')) + (p.ident ? ` – ${p.ident}` : '');
+      if (p.warnings.length) {
+        const w = document.createElement('div');
+        w.className = 'pstatus bad';
+        w.textContent = t('params.note', p.warnings.join('; '));
+        st.appendChild(w);
+      }
     } else if (state.paramsError) {
       st.className = 'pstatus bad';
       st.textContent = state.paramsError;
@@ -165,6 +170,7 @@
       if (!f) return;
       state.paramsName = f.name;
       state.paramsBytes = new Uint8Array(await f.arrayBuffer());
+      state.paramsRev = (state.paramsRev || 0) + 1;
       readParams();
       renderMods(); update();
     };
@@ -206,7 +212,11 @@
   }
 
   // ------------------------------------------------------------ step 2: firmware
+  // What the package depends on; another choice afterwards takes the old download away.
+  const choice = () => JSON.stringify([[...state.selected].sort(), paramsVersion(), state.selected.has('params') && state.paramsRev, state.eprom]);
+  function dropOld() { if (state.dl && state.dl.choice !== choice()) { state.dl = null; $('download').hidden = true; $('log').hidden = true; } }
   function update() {
+    dropOld();
     const ul = $('needs');
     ul.innerHTML = '';
     if (!state.selected.size) { const li = document.createElement('li'); li.className = 'muted'; li.textContent = t('needs.none'); ul.appendChild(li); }
@@ -351,7 +361,7 @@
         sel.appendChild(o);
       }
       sel.value = state.eprom[gr.size] || '';
-      sel.addEventListener('change', () => { state.eprom[gr.size] = sel.value; renderEproms(); });
+      sel.addEventListener('change', () => { state.eprom[gr.size] = sel.value; dropOld(); renderEproms(); });
       box.appendChild(row);
       const e = M.EPROMS.find((x) => x.id === state.eprom[gr.size]);
       if (e) {
@@ -367,6 +377,7 @@
   function log(s) { const l = $('log'); l.hidden = false; l.textContent += s + '\n'; }
   $('start').addEventListener('click', async () => {
     $('log').textContent = ''; $('download').hidden = true; state.dl = null; $('start').disabled = true;
+    const chosen = choice();
     try {
       const out = {}, files = [], lines = [];
       lines.push(t('readme.head'), t('readme.created', new Date().toLocaleString(I.lang === 'de' ? 'de-DE' : 'en-GB')), '',
@@ -428,7 +439,7 @@
       const zip = M.zipStore(files), a = $('download');
       a.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
       a.download = `Dialog11_Mod_${new Date().toISOString().slice(0, 10)}.zip`;
-      state.dl = { name: a.download, kib: (zip.length / 1024).toFixed(0) };
+      state.dl = { name: a.download, kib: (zip.length / 1024).toFixed(0), choice: chosen };
       a.textContent = t('download.full', state.dl.name, state.dl.kib);
       a.hidden = false;
       log(t('log.done'));

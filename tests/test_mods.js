@@ -76,6 +76,15 @@ const EXPECT = {
   assert.throws(() => M.expandImage(img, '27C512'));
   assert.deepStrictEqual(M.epromChoices(0x20000).map((e) => e.id), ['27C010', '27C020', '27C040']);
   assert.deepStrictEqual(M.epromChoices(0x10000).map((e) => e.id), ['27C512', '27C010', '27C020', '27C040']);
+  {
+    const line = Array.from({ length: 200 }, (_, i) => `M${String(1000 + i).padStart(5, '0')} ${i}`), sum = (l) => (l.join('').replace(/ /g, '').split('').reduce((a, c) => a + c.charCodeAt(0), 0) & 0xffff).toString(16).toUpperCase();
+    const b = ['%MPG04 (ACHSEN)', ...line], enc = (s) => new TextEncoder().encode(s), good = b.join('\r\n') + `\r\n?\r\n${sum(b)}\r\n`;
+    assert.deepStrictEqual(M.parseParams(enc(good)).warnings, []);
+    assert.strictEqual(M.parseParams(enc(good.replace('M01005 5', 'M01005 6'))).warnings.length, 1);
+    // broken off in the middle: refused, not read line by line
+    assert.throws(() => M.parseParams(enc(good.slice(0, 1800))), /MPG04/);
+    assert.strictEqual(Object.keys(M.parseParams(enc(line.join('\n'))).values).length, 200);
+  }
   console.log('firmware-free checks OK');
 
   if (!process.env.D11_ZIP) { console.log('D11_ZIP not set: firmware checks skipped'); return; }
