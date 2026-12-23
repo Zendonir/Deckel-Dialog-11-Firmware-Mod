@@ -57,3 +57,8 @@ header h1 { padding-right: 90px; }
 .shots .photo img { image-rendering: auto; background: none; }
 .shots figcaption { font-size: .82rem; color: var(--muted); margin-top: 4px; }
 .download[hidden], [hidden] { display: none !important; }
+
+.pcprog { margin-top: .8rem; }
+.pcprog a { display: inline-block; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.pcprog p { margin: .4rem 0; }
+.pcprog code { font-size: .75rem; overflow-wrap: anywhere; }

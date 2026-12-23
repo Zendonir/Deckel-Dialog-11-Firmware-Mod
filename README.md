@@ -121,7 +121,8 @@ Both do not exist for NSI 4.274B yet. Its firmware differs a lot (only about
 - Programs, tool table and zero point memory can be read and written without
   selecting DNC extern. Writing and deleting are refused while a program runs or
   is interrupted. Drip feed is started at the control as before.
-- Needs the PC program D11 Link (Windows). It is not part of this repository.
+- Needs the PC program D11 Link (Windows). Download on the
+  page or in `download/`; without message texts, which are firmware text.
 - If the PC fails during a drip feed, the program runs to the end of the loaded
   part and stops there, as with the original firmware (message 8103, the
   programmed spindle state stays).

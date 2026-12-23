@@ -72,11 +72,26 @@
         }
       }
       if (on && m.needsParams) { extra.appendChild(paramsBox()); extra.appendChild(targetBox()); }
+      if (m.download) card.appendChild(downloadBox(m.download));
       if (m.shots) card.appendChild(shotsBox(m));
       box.appendChild(card);
     }
   }
   // screenshots of what the mod shows (emulator), captions per language
+  function downloadBox(x) {
+    const d = document.createElement('div');
+    d.className = 'pcprog';
+    const a = document.createElement('a');
+    a.href = x.href; a.setAttribute('download', '');
+    a.textContent = t(x.key);
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = t(x.hint);
+    const h = document.createElement('code');
+    h.textContent = 'SHA-256 d11-live.exe: ' + x.sha256;
+    d.append(a, p, h);
+    return d;
+  }
   function shotsBox(m) {
     const d = document.createElement('details');
     d.className = 'shots';

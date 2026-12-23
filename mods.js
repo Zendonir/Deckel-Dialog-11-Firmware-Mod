@@ -549,6 +549,11 @@
       get status() { return t('mod.live.status'); },
       chips: { '7.07': ['NSI_A', 'NSI_B'] },
       excludes: ['nsi'],               // same chips
+      download: {
+        href: 'download/D11-Link_0.12_Windows.zip', key: 'live.download', hint: 'live.downloadHint',
+        // d11-live.exe inside the ZIP
+        sha256: 'b9358b6ee46234f76959f33a1f0c5f36940ba33893add11f11c3982375cdf6f5',
+      },
       // PC program D11 Link in its demo mode
       shotsTitle: 'shots.live.title', shotsHint: 'shots.live.hint', photo: true,
       shots: ['01_live', '02_programs', '03_compare', '04_tools', '05_zeros']
