@@ -553,10 +553,10 @@
       chips: { '7.07': ['NSI_A', 'NSI_B'] },
       excludes: ['nsi'],               // same chips
       download: {
-        href: 'download/D11-Link_0.13_Windows.zip', key: 'live.download', hint: 'live.downloadHint',
+        href: 'download/D11-Link_0.13.1_Windows.zip', key: 'live.download', hint: 'live.downloadHint',
         messages: true,
         // d11-live.exe inside the ZIP
-        sha256: 'efd9f41800c93f0a14cb29f51b587eb707bdadb30757748f737e6b2e056c4b42',
+        sha256: '50b6f6aaa21f6ea27232aac5a9c64a542d2ced8dfba870aea7ea461d9500a784',
       },
       // PC program D11 Link in its demo mode
       shotsTitle: 'shots.live.title', shotsHint: 'shots.live.hint', photo: true,
