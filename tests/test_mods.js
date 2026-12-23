@@ -11,10 +11,15 @@ const P = require('../payloads.js');
 const EXPECT = {
   // live link V0.14, same as emulator/d11/nsi_livelink.py (emulator-verified)
   nsi_live: { NSI_A: '01e096af23b77290d1dfd1f01b45b956d2978a0fa3376bcfea578d8781726ed6', NSI_B: '19dc5403ed552080887078d7de9bf14dfb8e561f36d613b854fbcc0f1b088409' },
-  // live link + baud rate extension V0.1, same as emulator/d11/nsi_baud.py
-  nsi_baud: { NSI_A: '07ae39776fa4edfbc1c150641d8f0d1df271983001ce317e72867027abbed3a9', NSI_B: '9ad83311e80d54a0d6e3c0ac46297b430774a7cc53cd438d2affab0ce48c34fe' },
-  nsi_v04: { NSI_A: '6e7a3b92eb0e8bf1b0e6c1663a496d17ed7a276e0dcac67cfe6621f5349fa1e3', NSI_B: '5a9e1a99431553f9a2e9543c3eae67f0ecff5224cdae991643a87cdce34ddc7d' },
-  nsi_v05: { NSI_A: '66ed72afa2cb21834a16207689a4dd237bf47f51a01c0ad88416a18cc7db6502', NSI_B: '6832abfeba352eb2750a55ba0f1380fc2d6e9e2051e987c848300d99b975d8e5' },
+  // baud rate extension V0.2, same as emulator/d11/nsi_baud.py: alone and on top of the live link
+  baud_menu: {
+    NPP_E: 'b112e6e0bb3055ce06ece136421104905a7462d172bd278ee04fb60bc64a81ea',
+    NPP_F: '276a6ac11cd5a4529024a9c70d28403ec3be17c906a9c4ff4c92a9259c8dac83',
+    NPP_G: 'ef5e7a744769e3f6a833c998f647789cda7f160d20c3b1b68a8c37886b9ebe41',
+    NPP_H: 'ec4b4661e35e34156a2fa482601a4725d15e57808395cbcc1a1f510fd3059f5d',
+  },
+  baud_alone: { NSI_A: '07608d8a44e99c6b43a9b290b55471c37be26bded0f7299c7478d1818f495a30', NSI_B: '2911315c39a71ce9dc51dbaef6a5149e8a0cb8ee8dd00aac98e0f1d6bcb80ec6' },
+  baud_live: { NSI_A: '48f46f88ed9662b0b4d4cdb6513297ced408f301ca15d815ac7e19f5e77d14d4', NSI_B: '730e7c1ca522e37404ccb3ad8081befcf81cbf45bc6bae5a112e799e83a187fe' },
   // emulator-verified build from FP2A00B1_7.06_4B092.TAP
   kdepr_4b092: {
     NPP_L: '5935eeb181abe144828dc00e4323f9e69d98e781c8584331efee824114a9ab75',
@@ -62,7 +67,7 @@ const EXPECT = {
   const z = M.zipStore([{ name: 'a.txt', data: new TextEncoder().encode('hallo') }]);
   const back = await M.unzip(z);
   assert.strictEqual(new TextDecoder().decode(back[0].data), 'hallo');
-  for (const k of ['nsi_v04', 'nsi_v05', 'nsi_live', 'nsi_baud']) assert.strictEqual(await M.sha256(M.b64(P.bin[k])), P.sha256[k]);
+  for (const k of ['nsi_live', 'nsi_baud']) assert.strictEqual(await M.sha256(M.b64(P.bin[k])), P.sha256[k]);
   const img = new Uint8Array(0x20000); img[0] = 1; img[0x1ffff] = 2;
   const x = M.expandImage(img, '27C040');
   assert.strictEqual(x.copies, 4);
@@ -79,23 +84,21 @@ const EXPECT = {
     const k = M.KNOWN[await M.sha256(f.data)];
     if (k && !chips[k.id]) chips[k.id] = f.data;
   }
-  assert.strictEqual(Object.keys(chips).length, 14, 'not all known chips found');
-  for (const k of ['nsi_v04', 'nsi_v05']) {
-    const r = M.modNsi(chips, M.b64(P.bin[k]));
-    for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(r.chips[id]), EXPECT[k][id], `${k} ${id}`);
-    console.log(k, 'matches the verified package', r.report);
-  }
+  assert.strictEqual(Object.keys(chips).length, 18, 'not all known chips found');
   {
     const r = M.modLive(chips, M.b64(P.bin.nsi_live));
     for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(r.chips[id]), EXPECT.nsi_live[id], `live ${id}`);
     assert.throws(() => M.modLive(Object.assign({}, chips, r.chips), M.b64(P.bin.nsi_live)));
-    assert.throws(() => M.modNsi(Object.assign({}, chips, r.chips), M.b64(P.bin.nsi_v05)));
     console.log('live link matches the machine test package', r.report);
-    const x = M.modBaud(r.chips, M.b64(P.bin.nsi_baud));
-    for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(x.chips[id]), EXPECT.nsi_baud[id], `baud ${id}`);
-    assert.throws(() => M.modBaud(chips, M.b64(P.bin.nsi_baud)));          // needs the live link
-    assert.throws(() => M.modBaud(x.chips, M.b64(P.bin.nsi_baud)));
-    console.log('baud rate extension matches the emulator package', x.report);
+    const baud = M.b64(P.bin.nsi_baud);
+    for (const [live, src, want] of [[false, chips, EXPECT.baud_alone], [true, Object.assign({}, chips, r.chips), EXPECT.baud_live]]) {
+      const x = M.modBaud(src, baud, live), got = {};
+      for (const id of Object.keys(x.chips)) got[id] = await M.sha256(x.chips[id]);
+      assert.deepStrictEqual(got, Object.assign({}, want, EXPECT.baud_menu));
+      assert.throws(() => M.modBaud(src, baud, !live));
+      assert.throws(() => M.modBaud(Object.assign({}, src, x.chips), baud, live));
+      console.log('baud rate extension', live ? 'on the live link' : 'alone', 'matches the emulator package', x.report);
+    }
     // same table as `python -m d11.nge_messages` (hash only, the texts stay with the firmware)
     const m = M.messageTable(chips);
     assert.strictEqual(m.count, 2548);
@@ -127,6 +130,36 @@ const EXPECT = {
       const b = M.modKdepr(Object.assign({}, chips, M.modProbe(chips).chips), tap.values, '7.07', lists).chips;
       for (const id of Object.keys(b)) assert.strictEqual(await M.sha256(a[id]), await M.sha256(b[id]), `order ${id}`);
       console.log('params + probe: order-independent');
+      // every mix of mods: each chip holds the changes of exactly the mods chosen,
+      // i.e. byte by byte the changes of every mod alone (checksums and filler aside)
+      const only = {
+        params: r.chips, probe: M.modProbe(chips).chips, live: M.modLive(chips, M.b64(P.bin.nsi_live)).chips,
+        baud: M.modBaud(chips, M.b64(P.bin.nsi_baud), false).chips,
+      };
+      const ids = M.MODS.map((m) => m.id);
+      assert.deepStrictEqual(ids, Object.keys(only));
+      let n = 0;
+      for (let mix = 1; mix < 16; mix++) {
+        const sel = ids.filter((_, i) => mix >> i & 1), out = {}, src = () => Object.assign({}, chips, out);
+        if (sel.includes('params')) Object.assign(out, M.modKdepr(src(), tap.values, '7.07', lists).chips);
+        if (sel.includes('probe')) Object.assign(out, M.modProbe(src()).chips);
+        if (sel.includes('live')) Object.assign(out, M.modLive(src(), M.b64(P.bin.nsi_live)).chips);
+        if (sel.includes('baud')) Object.assign(out, M.modBaud(src(), M.b64(P.bin.nsi_baud), sel.includes('live')).chips);
+        const need = new Set(sel.flatMap((s) => M.MODS.find((m) => m.id === s).chips['7.07']));
+        assert.deepStrictEqual(Object.keys(out).sort(), [...need].sort(), sel.join('+'));
+        for (const id of Object.keys(out)) {
+          const parts = sel.map((s) => only[s][id]).filter(Boolean);
+          let odd = 0;
+          for (let i = 0; i < out[id].length; i++) {
+            const o = chips[id][i], ch = parts.map((p) => p[i]).filter((v) => v !== o);
+            if (ch.length ? !ch.includes(out[id][i]) : out[id][i] !== o) odd++;
+          }
+          // header checksum (NSI), sum filler (NPP, NGE), hook 0x085A56 passed on by the baud mod
+          assert(odd <= (/^NSI/.test(id) ? 5 : 40), `${sel.join('+')} ${id}: ${odd} unexpected bytes`);
+        }
+        n++;
+      }
+      console.log('all', n, 'mixes of mods build and hold the changes of each mod');
     }
   }
 })().catch((e) => { console.error(e); process.exit(1); });

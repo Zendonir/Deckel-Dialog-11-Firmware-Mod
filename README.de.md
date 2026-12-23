@@ -39,12 +39,12 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
 | Live-Link: PC-Verbindung mit D11 Link, Version 0.14 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Zusatz zum Live-Link: Baudratenerweiterung, Version 0.1 (Beta) | NSI 7.07 | NSI-02 Chips A, B (zusammen mit dem Live-Link) | im Emulator geprüft |
-| Erweiterte Live-Kommunikation (NSI-Link, Protokoll V0.5 oder V0.4) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | ALPHA, Emulator |
+| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.2 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 
-Live-Link und NSI-Link nutzen dieselben zwei EPROMs: Es geht nur einer von beiden.
+Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
+dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
 
-Für die NSI 4.274B gibt es beide noch nicht. Ihre Firmware weicht stark ab
+Für die NSI 4.274B gibt es Live-Link und Baudratenerweiterung nicht. Ihre Firmware weicht stark ab
 (nur rund 21 % gleiche Bytes) und braucht eine eigene Portierung.
 
 ### Parameter-Hardcoding (KDEPR)
@@ -130,9 +130,6 @@ Für die NSI 4.274B gibt es beide noch nicht. Ihre Firmware weicht stark ab
 - Braucht das PC-Programm D11 Link (Windows). Download auf der
   Seite oder in `download/`, Oberfläche deutsch oder englisch. Mit einem Knopf
   sichert es alle Programme, Makros, Werkzeuge und Nullpunkte.
-- Zusatz Baudratenerweiterung: Auf Wunsch schaltet D11 Link die Verbindung auf
-  19200, 38400 oder 57600 Baud (`R BR <Rate>`). Ohne Wahl in D11 Link ändert sich
-  nichts. Etwa 5 Sekunden ohne gültiges Telegramm: zurück zur Rate aus KONFIG I/O.
 - Meldungen im Klartext: Die Seite erzeugt die Datei `messages.tsv` im Browser aus
   deinen NGE-EPROMs IC09P und IC10Q (7.07). Sie enthält Firmware-Text und ist
   deshalb nicht im Download; bitte nicht weitergeben.
@@ -145,8 +142,22 @@ Für die NSI 4.274B gibt es beide noch nicht. Ihre Firmware weicht stark ab
 - Noch nicht an der Maschine geprüft. Zuerst nur lesen, dann ein kleines
   Testprogramm senden, Nachladen zuletzt.
 
+### Baudratenerweiterung
+- 38400 und 57600 Baud stehen auf der Seite KONFIG I/O zur Wahl, je Gerät, auf
+  Kanal 1 und 2. Reihenfolge dort: … 4800, 38400, 9600, 19200, 57600. Die bisherigen
+  Raten bleiben. Kein Umbau an der Hardware, kein bestimmtes PC-Programm nötig.
+- Zusammen mit dem Live-Link kann D11 Link die Rate selbst anheben (`R BR <Rate>`).
+  Etwa 5 Sekunden ohne gültiges Telegramm: zurück zur Rate aus KONFIG I/O. Dafür
+  genügen die beiden NSI-EPROMs.
+- Behebt nebenbei einen Fehler der Original-Firmware: Beim Senden ohne LSV2 (KD7,
+  Auslesen) ging selten ein falsches Zeichen hinaus, bei schneller Leitung öfter.
+- Vor dem Rückbau auf Original-EPROMs in KONFIG I/O wieder höchstens 19200 wählen.
+- NSI: Code ab 0x9FA00, Einsprünge 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298 (mit
+  Live-Link auch 0x85A56), neue Prüfsumme im ROM-Kopf. NPP: nur die Tabellen und
+  Texte der Seite KONFIG I/O, die ROM-Summe bleibt gleich.
+- Noch nicht an der Maschine geprüft. 115200 Baud gehen nicht (Zeichenverlust im Emulator).
+
 Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
-`docs/NSI_BIDIRECTIONAL_LINK.md`, `docs/NSI_V04_V05_SPS_ABBILD.md` und
 `docs/PC_LIVE_LINK_PROTOCOL.md`.
 
 ## Sicherheit
@@ -157,8 +168,8 @@ Parameter sichern. Probieren nur mit fachkundiger Person und mit gesicherter Mas
 ## Entwicklung
 - `mods.js` – Kern (Erkennung, Patches, ZIP), läuft im Browser und in Node.
 - `i18n.js` – alle Texte der Seite auf Deutsch und Englisch.
-- `payloads.js` – erzeugt von `tools/build_payloads.py`: NSI-Hooks (eigener Code,
-  Quelle Commit `0a08355`), Live-Link-Code (`c499818`) und PC-Client zum NSI-Link.
+- `payloads.js` – erzeugt von `tools/build_payloads.py`: eigener Code von
+  Live-Link und Baudratenerweiterung.
 - Test gegen die geprüften Referenz-Builds (Firmware nötig, nicht im Repo):
   `D11_ZIP=EPROM_Original.zip D11_TAP=maschine.TAP node tests/test_mods.js`
 

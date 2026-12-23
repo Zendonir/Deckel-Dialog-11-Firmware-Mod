@@ -16,6 +16,11 @@
     '976a9405c6fcd75a7a9bc138e266bfb2df09abcb75beef7f5e5597a540163a46': { id: 'NPP_K', board: 'NPP-04 7.07', chip: 'K', ic: 'IC79', name: 'IC79K-44209-451-07.BIN', lane: 2 },
     '7b4d41edb306039ec2a7ffe36554f04356fa95ea718cbde8e867edac272ad507': { id: 'NPP_L', board: 'NPP-04 7.07', chip: 'L', ic: 'IC77', name: 'IC77L-44209-451-07.BIN', lane: 1 },
     'f2abbfd4e34385ec5c86534c313032ba0e7a67f17f5f2f2176b1f28cdba2768b': { id: 'NPP_M', board: 'NPP-04 7.07', chip: 'M', ic: 'IC80', name: 'IC80M-44209-451-07.BIN', lane: 0 },
+    // NPP-04 bank 0x080000..0x0FFFFF
+    '5728c73fde6671c3f1197a0ff49eeb409606ccb05e953a65cd4ffa90008f0ae0': { id: 'NPP_E', board: 'NPP-04 7.07', chip: 'E', ic: 'IC68', name: 'IC68E-44209-451-07.BIN', lane: 3 },
+    '769c68b700c392c81f78c1d2656a93a2bd09c794eeb5fc0f91ce296b04ba6d6a': { id: 'NPP_F', board: 'NPP-04 7.07', chip: 'F', ic: 'IC67', name: 'IC67F-44209-451-07.BIN', lane: 2 },
+    '26cad712711a9242ed83a54af87f4bb4a6430f2e0b02ab955874405eed4bbbe3': { id: 'NPP_G', board: 'NPP-04 7.07', chip: 'G', ic: 'IC65', name: 'IC65G-44209-451-07.BIN', lane: 1 },
+    '8cad5c894e449910aba07db07c422464e4a9223ddbec0f53fd79414fdd3ac73f': { id: 'NPP_H', board: 'NPP-04 7.07', chip: 'H', ic: 'IC66', name: 'IC66H-44209-451-07.BIN', lane: 0 },
     // V4.274B NPP bank 0x000000..0x07FFFF (16-chip set A..Q, socket names as in the dump set)
     'de4ae48d7c697409a001fed46867aca7762c1711620392758d95f95a54097892': { id: 'NPP4_A', board: 'NPP 4.274B', chip: 'A', ic: 'A', name: 'A.BIN', lane: 3 },
     '1ceeebdb479efd62f410f0bfd24dcb84f100c6872c87066add48aa39460ea823': { id: 'NPP4_B', board: 'NPP 4.274B', chip: 'B', ic: 'B', name: 'B.BIN', lane: 2 },
@@ -32,7 +37,7 @@
     '758a2fdf813853fe709007b8e6fcdbb0bb8043e7d530d09d6798a022369e3c47': { id: 'NSI_B', board: 'NSI-02 7.07', chip: 'B', ic: 'IC52', name: 'IC52B_44209-424-08.BIN' },
   };
   // other original 7.07 chips: recognised, not needed by any mod
-  const OTHER = { "0d776b0dd6cf1828a27d93823a35c46ff56bab6e8d94d1a7df936c0748cdd0a5": "NBP-02 IC10", "c3ffe70cecd9aa593b015b531b38917ece065f596da50eefc9a37358000c9cd6": "NGE-01 IC11N", "72a2fb7c34cd089641b16e48d5da55c062c12dae623169d183144d3696bed4ec": "NGE-01 IC12O", "d7ee04e2c3b8beea023c83009782d71ab2ba886c3213366d1554ee9d1567153d": "NGE-01 IC15I", "e8503bb5c6d978d6e8eae9fddc1d99660f78c8f2617cb0f890c2a820c996c330": "NGE-01 IC16K", "b38047130b88da1a70f47ae6462c1a960b66d4866a28ad00d180e49ea6bb58c3": "NGE-01 IC21C", "3a3923871761f893c6ca0c89c2fea281d49b43c9d69cad76b5d06dc5c25c6018": "NGE-01 IC22D", "40d1942f13e96bd2cb90962149fba2359f1c736d47acfb06a83afcceb0c8b382": "NGE-01 IC23A", "0156430a5e3bd5616831edd376297b360fd715d098640a142356a483c3b8f38d": "NGE-01 IC24B", "1b9027f2b49e437e2227ba7e11dfd65dbca38073c6d44ed82eda15812192e7ad": "NPC-01 ATAAW", "32bd01139cf9f83f7e04e1fd26eb0af1476c35bdb3f44fe56e96f0562d054fd3": "NPC-01 ATAAW", "7a7d5745211a96ab2a6ba50ee31c879d64ebacdb36b31e2822438b1aec1121f6": "NPC-01 IC12D12", "83fbe81f783ca67aa2fb386534c7112bce9e373c507e72044fb6bb7b0e18839d": "NPC-01 IC13D13", "26cad712711a9242ed83a54af87f4bb4a6430f2e0b02ab955874405eed4bbbe3": "NPP-04 IC65G", "8cad5c894e449910aba07db07c422464e4a9223ddbec0f53fd79414fdd3ac73f": "NPP-04 IC66H", "769c68b700c392c81f78c1d2656a93a2bd09c794eeb5fc0f91ce296b04ba6d6a": "NPP-04 IC67F", "5728c73fde6671c3f1197a0ff49eeb409606ccb05e953a65cd4ffa90008f0ae0": "NPP-04 IC68E", "77a96f4872b11465509fbc3f6f0dc7ec154e4713abe25a1a890eadb0a67dda53": "NPP-04 IC69C", "d2b7def959e3cbbb122de7c30d4b302f41f45f6460508494772adf3f354aeb10": "NPP-04 IC70A", "f58a359d4f2f42347348c83128e614a8fd1b2c34a06c257e572ac243e7d486c0": "NPP-04 IC71B", "3c3d81fb8932d20acdea66a347a5d9d278b251df8c11087f138fbb356d2cfc6c": "NPP-04 IC72D", "09f0b3a233435c6325c8e5f2d53d02fa99f2cf830fb33961bef4586456167221": "NRP-02 IC102A", "74751a69e7687b5dbec5ac9d892b72de8bbabd88a9014c4a4644597b666781ea": "NRP-02 IC103B", "514bc193e99e61f4341f5facdafd99bf23a34146deb3bb60174984a9fd6e0dd1": "NSI-02 IC53C", "a0c0ee79ec131cb5f6bc67959568a6149d93d112a1d6f47888fd700979e812fa": "NSI-02 IC54D", "c28f37db9407021237bced9048ec9c8218d380bbd13a3abc640129116b5a132c": "NGE 4.274B Chip A", "a7fd070c10c20b15f0e0d0850c79fb0b005b19d5f12db971628d7162ae430958": "NGE 4.274B Chip B", "53e67e2e7571cc0c673127d7c6c49eb414dde280cabd6bf0113aa54981feb4b8": "NGE 4.274B Chip C", "1abd99182ca37eb9fb21c40f31390a89603e71001ab611de85a5da086b06f789": "NGE 4.274B Chip D", "6aa9ab8e826c40b947cf19aec9284c93493181d1d041c2712bff828dbce58270": "NGE 4.274B Chip G", "77044e374745234863a603a711d4083a6483fce410411b9f9bb0c98c82371cbe": "NGE 4.274B Chip H", "2537c4594f49cf54bb12d4081ec324495579f94154522366cc48476fbd94ddfa": "NGE 4.274B Chip I", "98d72e5212ee0039a8a17891163233debf7a1143aa1d67b97a081f90c05698b4": "NGE 4.274B Chip K", "14e119fb045406415308b703d68cc7b978f68323386ed0fe51c91a725d31d62c": "NGE 4.274B Chip N", "f38eb113eacb725443d50adce2cfdb63a63fda40f287daf19be3f0ec7e3483b3": "NGE 4.274B Chip O", "5c6b2cfc41b14dc8d6a812d9ecba9aed24d2617f0b1dc263d9fe052ce25fb3b3": "NGE 4.274B Chip P", "f944ba4b57b56d59248b84916929cd3aacc38a218327c5a3fe6608dea3e116a3": "NGE 4.274B Chip Q", "d6de8978f0df8e7b60e88a996822635c24e0b323048eee06df8c077a22ea799c": "NPP 4.274B Chip E", "b639377a8b2899e12b37b945a627b17f84bb2bc544a8787ba55ff5586a1b1025": "NPP 4.274B Chip F", "aca4b1fd4b4fa41373fbf99c30164a6dcaee1772cb0af2e61163ac262594f099": "NPP 4.274B Chip G", "1e76c0a60dc0873d5edc6e4cd01fe7dcb62e172cd3b84537fe43a31a0385ed9e": "NPP 4.274B Chip H", "268f42c30169e0a3f5184327cb762428c2e12d2275057393a213e323a891160a": "NPP 4.274B Chip I", "772b469ec22941efdc3898945b57baa20fa804608384d3fc1ba021e4be9722dc": "NPP 4.274B Chip K", "4caa7fa6e488152e3cbe1e75c8064ddad572acdaa8333fd44d35a94f7ffcdc68": "NPP 4.274B Chip L", "287036643f379824f355be919e0b485428dfb9a76e44b43fe7f311cd728918b0": "NPP 4.274B Chip M", "b2cf9ae567020cbd1a44f3b8c5139a24801755231132f1bfb9923f198603f8ca": "NPP 4.274B Chip N", "a4de1f4560418504b7bd01f23bf7f1aa04b341ad56d2e02cbabf2a9401879cec": "NPP 4.274B Chip O", "eff6d66e52a20a9c07f4c52494a38bee43b3aad91f0ccaf87330f92c5962907e": "NPP 4.274B Chip P", "ebcae4ea1918f678e55e548d868fb874d38fd8b7c989c221705942fd3be2f197": "NPP 4.274B Chip Q", "0e7f8f4852469a561735c2a6184e567ffa189f6fb8acbcc9a43bd0924e99d783": "NRP 4.274B Chip A", "e1b5451009017d671245c59ccfc104a134b1e073e387a201a7f1e3587c2b6ecc": "NRP 4.274B Chip B", "2d98358675bec6949153664be93390db304a1565e370040c19051b5f26905c74": "NRP 4.274B Chip C", "9c26ebb2b59139e0ba3f93ab81170c0a2c0ba046020c8b9dc3ee77202d9a733a": "NRP 4.274B Chip D", "5d75f7b756e78e0959fdd471df20d6f0fb3007db3d551b51d7bd2167dd98c606": "NSI 4.274B Chip A", "e8bb86489b445dc38dde70175d93c0fbfbb9a4db2815634db300a4c2cd84ebd7": "NSI 4.274B Chip B", "bb3a2989bf116d91ce4350096a358c13ee317d1b9d42d1e52a5fd43dac89f990": "NSI 4.274B Chip C", "6863e60f416754041bf8e19f1360497d61af867e22fb2d5d85630e75af230987": "NSI 4.274B Chip D" };
+  const OTHER = { "0d776b0dd6cf1828a27d93823a35c46ff56bab6e8d94d1a7df936c0748cdd0a5": "NBP-02 IC10", "c3ffe70cecd9aa593b015b531b38917ece065f596da50eefc9a37358000c9cd6": "NGE-01 IC11N", "72a2fb7c34cd089641b16e48d5da55c062c12dae623169d183144d3696bed4ec": "NGE-01 IC12O", "d7ee04e2c3b8beea023c83009782d71ab2ba886c3213366d1554ee9d1567153d": "NGE-01 IC15I", "e8503bb5c6d978d6e8eae9fddc1d99660f78c8f2617cb0f890c2a820c996c330": "NGE-01 IC16K", "b38047130b88da1a70f47ae6462c1a960b66d4866a28ad00d180e49ea6bb58c3": "NGE-01 IC21C", "3a3923871761f893c6ca0c89c2fea281d49b43c9d69cad76b5d06dc5c25c6018": "NGE-01 IC22D", "40d1942f13e96bd2cb90962149fba2359f1c736d47acfb06a83afcceb0c8b382": "NGE-01 IC23A", "0156430a5e3bd5616831edd376297b360fd715d098640a142356a483c3b8f38d": "NGE-01 IC24B", "1b9027f2b49e437e2227ba7e11dfd65dbca38073c6d44ed82eda15812192e7ad": "NPC-01 ATAAW", "32bd01139cf9f83f7e04e1fd26eb0af1476c35bdb3f44fe56e96f0562d054fd3": "NPC-01 ATAAW", "7a7d5745211a96ab2a6ba50ee31c879d64ebacdb36b31e2822438b1aec1121f6": "NPC-01 IC12D12", "83fbe81f783ca67aa2fb386534c7112bce9e373c507e72044fb6bb7b0e18839d": "NPC-01 IC13D13", "77a96f4872b11465509fbc3f6f0dc7ec154e4713abe25a1a890eadb0a67dda53": "NPP-04 IC69C", "d2b7def959e3cbbb122de7c30d4b302f41f45f6460508494772adf3f354aeb10": "NPP-04 IC70A", "f58a359d4f2f42347348c83128e614a8fd1b2c34a06c257e572ac243e7d486c0": "NPP-04 IC71B", "3c3d81fb8932d20acdea66a347a5d9d278b251df8c11087f138fbb356d2cfc6c": "NPP-04 IC72D", "09f0b3a233435c6325c8e5f2d53d02fa99f2cf830fb33961bef4586456167221": "NRP-02 IC102A", "74751a69e7687b5dbec5ac9d892b72de8bbabd88a9014c4a4644597b666781ea": "NRP-02 IC103B", "514bc193e99e61f4341f5facdafd99bf23a34146deb3bb60174984a9fd6e0dd1": "NSI-02 IC53C", "a0c0ee79ec131cb5f6bc67959568a6149d93d112a1d6f47888fd700979e812fa": "NSI-02 IC54D", "c28f37db9407021237bced9048ec9c8218d380bbd13a3abc640129116b5a132c": "NGE 4.274B Chip A", "a7fd070c10c20b15f0e0d0850c79fb0b005b19d5f12db971628d7162ae430958": "NGE 4.274B Chip B", "53e67e2e7571cc0c673127d7c6c49eb414dde280cabd6bf0113aa54981feb4b8": "NGE 4.274B Chip C", "1abd99182ca37eb9fb21c40f31390a89603e71001ab611de85a5da086b06f789": "NGE 4.274B Chip D", "6aa9ab8e826c40b947cf19aec9284c93493181d1d041c2712bff828dbce58270": "NGE 4.274B Chip G", "77044e374745234863a603a711d4083a6483fce410411b9f9bb0c98c82371cbe": "NGE 4.274B Chip H", "2537c4594f49cf54bb12d4081ec324495579f94154522366cc48476fbd94ddfa": "NGE 4.274B Chip I", "98d72e5212ee0039a8a17891163233debf7a1143aa1d67b97a081f90c05698b4": "NGE 4.274B Chip K", "14e119fb045406415308b703d68cc7b978f68323386ed0fe51c91a725d31d62c": "NGE 4.274B Chip N", "f38eb113eacb725443d50adce2cfdb63a63fda40f287daf19be3f0ec7e3483b3": "NGE 4.274B Chip O", "5c6b2cfc41b14dc8d6a812d9ecba9aed24d2617f0b1dc263d9fe052ce25fb3b3": "NGE 4.274B Chip P", "f944ba4b57b56d59248b84916929cd3aacc38a218327c5a3fe6608dea3e116a3": "NGE 4.274B Chip Q", "d6de8978f0df8e7b60e88a996822635c24e0b323048eee06df8c077a22ea799c": "NPP 4.274B Chip E", "b639377a8b2899e12b37b945a627b17f84bb2bc544a8787ba55ff5586a1b1025": "NPP 4.274B Chip F", "aca4b1fd4b4fa41373fbf99c30164a6dcaee1772cb0af2e61163ac262594f099": "NPP 4.274B Chip G", "1e76c0a60dc0873d5edc6e4cd01fe7dcb62e172cd3b84537fe43a31a0385ed9e": "NPP 4.274B Chip H", "268f42c30169e0a3f5184327cb762428c2e12d2275057393a213e323a891160a": "NPP 4.274B Chip I", "772b469ec22941efdc3898945b57baa20fa804608384d3fc1ba021e4be9722dc": "NPP 4.274B Chip K", "4caa7fa6e488152e3cbe1e75c8064ddad572acdaa8333fd44d35a94f7ffcdc68": "NPP 4.274B Chip L", "287036643f379824f355be919e0b485428dfb9a76e44b43fe7f311cd728918b0": "NPP 4.274B Chip M", "b2cf9ae567020cbd1a44f3b8c5139a24801755231132f1bfb9923f198603f8ca": "NPP 4.274B Chip N", "a4de1f4560418504b7bd01f23bf7f1aa04b341ad56d2e02cbabf2a9401879cec": "NPP 4.274B Chip O", "eff6d66e52a20a9c07f4c52494a38bee43b3aad91f0ccaf87330f92c5962907e": "NPP 4.274B Chip P", "ebcae4ea1918f678e55e548d868fb874d38fd8b7c989c221705942fd3be2f197": "NPP 4.274B Chip Q", "0e7f8f4852469a561735c2a6184e567ffa189f6fb8acbcc9a43bd0924e99d783": "NRP 4.274B Chip A", "e1b5451009017d671245c59ccfc104a134b1e073e387a201a7f1e3587c2b6ecc": "NRP 4.274B Chip B", "2d98358675bec6949153664be93390db304a1565e370040c19051b5f26905c74": "NRP 4.274B Chip C", "9c26ebb2b59139e0ba3f93ab81170c0a2c0ba046020c8b9dc3ee77202d9a733a": "NRP 4.274B Chip D", "5d75f7b756e78e0959fdd471df20d6f0fb3007db3d551b51d7bd2167dd98c606": "NSI 4.274B Chip A", "e8bb86489b445dc38dde70175d93c0fbfbb9a4db2815634db300a4c2cd84ebd7": "NSI 4.274B Chip B", "bb3a2989bf116d91ce4350096a358c13ee317d1b9d42d1e52a5fd43dac89f990": "NSI 4.274B Chip C", "6863e60f416754041bf8e19f1360497d61af867e22fb2d5d85630e75af230987": "NSI 4.274B Chip D" };
   const BY_ID = {};
   for (const [h, k] of Object.entries(KNOWN)) BY_ID[k.id] = Object.assign({ sha256: h }, k);
 
@@ -472,29 +477,9 @@
     return { chips: out, report: { codeBytes: code.length, fillerBytes: fill, ngeCodeBytes: ncode.length, ngeFillerBytes: nfill } };
   }
 
-  // ---------------------------------------------------------------- mod: NSI link
-  const NSI_BASE = 0x80000, NSI_HOOK = 0x0858ea, NSI_START = 0x9d0b8;
-  const HOOK_OLD = [0x4e, 0xb9, 0x00, 0x09, 0x52, 0x98], HOOK_NEW = [0x4e, 0xb9, 0x00, 0x09, 0xd0, 0xb8];
-  function modNsi(chips, payload) {
-    const a = chips.NSI_A, b = chips.NSI_B, bank = new Uint8Array(0x20000);
-    for (let i = 0; i < 0x10000; i++) { bank[2 * i] = b[i]; bank[2 * i + 1] = a[i]; }
-    const rd32 = (o) => ((bank[o] << 24) | (bank[o + 1] << 16) | (bank[o + 2] << 8) | bank[o + 3]) >>> 0;
-    const start = rd32(12), end = rd32(16), stored = (bank[20] << 8) | bank[21];
-    if (start !== 0x80020 || end !== 0x9ffff || stored !== 0xd937) throw new Error(t('err.nsiHead'));
-    const at = NSI_HOOK - NSI_BASE, off = NSI_START - NSI_BASE;
-    for (let i = 0; i < 6; i++) if (bank[at + i] !== HOOK_OLD[i]) throw new Error(t('err.nsiHook'));
-    for (let i = 0; i < payload.length; i++) if (bank[off + i] !== 0xff) throw new Error(t('err.nsiSpace'));
-    bank.set(HOOK_NEW, at);
-    bank.set(payload, off);
-    const s = sum16(bank, start - NSI_BASE, end - NSI_BASE + 1);
-    bank[20] = s >> 8; bank[21] = s & 0xff;
-    const oa = new Uint8Array(0x10000), ob = new Uint8Array(0x10000);
-    for (let i = 0; i < 0x10000; i++) { ob[i] = bank[2 * i]; oa[i] = bank[2 * i + 1]; }
-    return { chips: { NSI_A: oa, NSI_B: ob }, report: { payloadBytes: payload.length, checksum: s.toString(16).toUpperCase().padStart(4, '0') } };
-  }
+  const NSI_BASE = 0x80000;
 
   // ---------------------------------------------------------------- mod: live link (D11 Link)
-  // Same two chips as the NSI link above, so only one of the two can be used.
   // Source: emulator/d11/nsi_livelink.s, builder nsi_livelink.py. The bytes
   // at the hooks are checked by CRC-32: no firmware bytes in this file.
   const LIVE = { code: 0x9f000, hooks: [               // [address, length, CRC-32, entry, opcode, rest]
@@ -527,17 +512,70 @@
   const modLive = (chips, payload) => nsiHooks(chips, payload, LIVE, (stored) => stored === 0xd937);
 
   // ---------------------------------------------------------------- mod: baud rate extension
-  // Add-on to the live link, applied to its result (the first hook is the
-  // live link's own jump). Source: emulator/d11/nsi_baud.s, builder nsi_baud.py.
+  // Works alone and on top of every other mod. NSI: the two rates themselves,
+  // and with the live link also switching by the PC (the first hook is then
+  // the live link's own jump). NPP: KONFIG I/O offers 38400 and 57600; the
+  // free places come from texts that exist twice, the ROM sum stays the same.
+  // Source: emulator/d11/nsi_baud.s, nsi_baud.py, npp_baud_patch.py.
+  const BAUD_TELE = { addr: 0x085a56, original: 0x3d51b7f8 };
   const BAUD = { code: 0x9fa00, hooks: [
     [0x085a56, 6, 0xdad922a1, 0x9fa00, '4ef9', ''],            // telegram check, passed on to the live link
     [0x085908, 6, 0xe0cfbff5, 0x9fb76, '4eb9', ''],            // idle listener
     [0x094f08, 6, 0x3495232a, 0x9fb64, '4eb9', ''],            // start
     [0x094ad4, 10, 0x7150e0e4, 0x9fbc0, '4ef9', '4e714e71'],   // port setup
-    [0x09441a, 10, 0x56d9150b, 0x9fcc2, '4ef9', '4e714e71'],   // 100 ms tick
-    [0x095298, 6, 0x9da3f6fd, 0x9fcde, '4ef9', ''],            // task switch
+    [0x09441a, 10, 0x56d9150b, 0x9fcde, '4ef9', '4e714e71'],   // 100 ms tick
+    [0x094e20, 8, 0x54e96cfb, 0x9fd7c, '4ef9', '4e71'],        // put into a send queue: store, then count
+    [0x095298, 6, 0x9da3f6fd, 0x9fcfa, '4ef9', ''],            // task switch
   ] };
-  const modBaud = (chips, payload) => nsiHooks(chips, payload, BAUD, (stored, sum) => stored === sum());
+  const BAUD_NPP = ['NPP_E', 'NPP_F', 'NPP_G', 'NPP_H'];
+  const BAUD_MENU = {                                          // offsets in bank 0x080000
+    patch: [                                                   // [offset, CRC-32, new bytes]
+      [0x008a08, 0x8da2625a, '006e'],
+      [0x008a70, 0xdfcb141f, '00088d37'],
+      [0x008b46, 0xfe7fe0aa, '00088cfb'],
+      [0x008bb6, 0xa0a119a4, '00088ce2'],
+      [0x008bde, 0x49c2bc91, '00088ce4'],
+      [0x008bca, 0x4eaf7888, '00088d0d'],
+      [0x008ad4, 0xea7ebce5, '00088d41'],
+      [0x008d0d, 0x0f29ab02, '312e3500'],
+      [0x008d25, 0x94d16506, '0000000000'],
+      [0x008d35, 0xc0175631, '353736303000'],
+      [0x008d41, 0xb7179505, '3338343030000000'],
+      [0x008730, 0x489d3cd4, '4e71'],
+      [0x0087c0, 0x51860d95, '4e71'],
+      [0x009d89, 0xdbb4a3a6, '0d'],
+    ],
+    dead: [0x8d25, 0x8d26, 0x8d27, 0x8d28, 0x8d29, 0x8d47, 0x8d48],    // unused bytes: raise the sum
+    padding: [0x8cde, 0x8cdf, 0x8d61, 0x8d62, 0x8d63],                 // 0xFF between functions: lower it
+  };
+  function modBaudMenu(chips) {
+    for (const id of BAUD_NPP) if (!chips[id]) throw new Error(t('err.baudChips'));
+    const bank = nppBank(chips, BAUD_NPP), target = sum16(bank, 0, NPP_BANK);
+    for (const [at, crc, bytes] of BAUD_MENU.patch) {
+      const b = unhex(bytes);
+      if (crc32(bank.subarray(at, at + b.length)) !== crc) throw new Error(t('err.baudMenu'));
+      bank.set(b, at);
+    }
+    for (const a of BAUD_MENU.padding) if (bank[a] !== 0xff) throw new Error(t('err.baudMenu'));
+    let need = (target - sum16(bank, 0, NPP_BANK)) & 0xffff;
+    if (need < 0x8000) {
+      for (const a of BAUD_MENU.dead) { const k = Math.min(need, 255 - bank[a]); bank[a] += k; need -= k; }
+    } else {
+      need = 0x10000 - need;
+      for (const a of BAUD_MENU.padding) { const k = Math.min(need, 255); bank[a] -= k; need -= k; }
+    }
+    if (sum16(bank, 0, NPP_BANK) !== target) throw new Error(t('err.compensate'));
+    return splitNpp(bank, BAUD_NPP);
+  }
+  // chips: originals, or the result of other mods; `live`: the live link is in it
+  function modBaud(chips, payload, live) {
+    const a = chips.NSI_A, b = chips.NSI_B, at = (BAUD_TELE.addr - NSI_BASE) / 2;
+    const now = crc32(Uint8Array.from([0, 1, 2].flatMap((i) => [b[at + i], a[at + i]])));
+    if (live ? now === BAUD_TELE.original : now !== BAUD_TELE.original) throw new Error(t('err.nsiHook'));
+    const mod = { code: BAUD.code, hooks: BAUD.hooks.filter((h) => live || h[0] !== BAUD_TELE.addr) };
+    const r = nsiHooks(chips, payload, mod, (stored, sum) => stored === sum());
+    return { chips: Object.assign(r.chips, modBaudMenu(chips)), report: r.report };
+  }
 
   // ---------------------------------------------------------------- mod catalogue
   const MODS = [
@@ -566,12 +604,11 @@
       get text() { return t('mod.live.text'); },
       get status() { return t('mod.live.status'); },
       chips: { '7.07': ['NSI_A', 'NSI_B'] },
-      excludes: ['nsi'],               // same chips
       download: {
-        href: 'download/D11-Link_0.16.0_Windows.zip', key: 'live.download', hint: 'live.downloadHint',
+        href: 'download/D11-Link_0.17.0_Windows.zip', key: 'live.download', hint: 'live.downloadHint',
         messages: true,
         // d11-live.exe inside the ZIP
-        sha256: '91a5aeac82e9b7000f026319885aca94dc66dfb5f58775b8b139c6e401ec8767',
+        sha256: 'ae00328d30c798bbce3ea08d3c22ce1e654dff6349d8f5469472193ed9e64948',
       },
       // PC program D11 Link in its demo mode
       shotsTitle: 'shots.live.title', shotsHint: 'shots.live.hint', photo: true,
@@ -580,25 +617,12 @@
     },
     {
       id: 'baud',
-      requires: ['live'],              // built on top of it
       get title() { return t('mod.baud.title'); },
       get text() { return t('mod.baud.text'); },
       get status() { return t('mod.baud.status'); },
-      chips: { '7.07': ['NSI_A', 'NSI_B'] },
-      shotsTitle: 'shots.live.title', shotsHint: 'shots.live.hint',
-      shots: [{ get src() { return 'img/live/' + (I18N && I18N.lang === 'en' ? 'en/' : '') + '10_speed.png'; }, key: 'shot.live.speed' }],
-    },
-    {
-      id: 'nsi',
-      excludes: ['live'],
-      get title() { return t('mod.nsi.title'); },
-      get text() { return t('mod.nsi.text'); },
-      get status() { return t('mod.nsi.status'); },
-      chips: { '7.07': ['NSI_A', 'NSI_B'] },
-      levels: [
-        { id: 'nsi_v05', get label() { return t('mod.nsi.v05'); } },
-        { id: 'nsi_v04', get label() { return t('mod.nsi.v04'); } },
-      ],
+      chips: { '7.07': ['NPP_E', 'NPP_F', 'NPP_G', 'NPP_H', 'NSI_A', 'NSI_B'] },
+      shots: [{ src: 'img/baud/01_konfig_io.png', key: 'shot.baud.menu' },
+        { get src() { return 'img/live/' + (I18N && I18N.lang === 'en' ? 'en/' : '') + '10_speed.png'; }, key: 'shot.live.speed' }],
     },
   ];
 
@@ -736,6 +760,6 @@
     return { data: out, copies: e.size / data.length, eprom: e };
   }
 
-  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modNsi, modLive, modBaud, messageTable, zipStore, unzip, encode, hex };
+  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, messageTable, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

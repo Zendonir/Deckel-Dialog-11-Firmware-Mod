@@ -3,7 +3,7 @@
   'use strict';
   const M = window.D11Mods, P = window.D11Payloads, I = window.D11I18n, t = I.t;
   const $ = (id) => document.getElementById(id);
-  const state = { selected: new Set(), level: { nsi: 'nsi_v05' }, target: 'auto', eprom: {}, chips: {}, params: null, paramsName: '', paramsBytes: null, paramsError: '', seenOther: [], notes: [], dl: null, shotsOpen: {} };
+  const state = { selected: new Set(), target: 'auto', eprom: {}, chips: {}, params: null, paramsName: '', paramsBytes: null, paramsError: '', seenOther: [], notes: [], dl: null, shotsOpen: {} };
   const modById = (id) => M.MODS.find((m) => m.id === id);
   const short = (n) => n.split('/').pop();
 
@@ -54,25 +54,10 @@
       const cb = card.querySelector('input');
       cb.checked = on;
       cb.addEventListener('change', () => {
-        const drop = (id) => { state.selected.delete(id); for (const x of M.MODS) if ((x.requires || []).includes(id)) state.selected.delete(x.id); };
-        if (cb.checked) {
-          for (const id of [...(m.requires || []), m.id]) { state.selected.add(id); for (const x of modById(id).excludes || []) drop(x); }
-        } else drop(m.id);
+        if (cb.checked) state.selected.add(m.id); else state.selected.delete(m.id);
         renderMods(); update();
       });
       const extra = card.querySelector('.extra');
-      if (on && m.levels) {
-        for (const l of m.levels) {
-          const r = document.createElement('label');
-          r.className = 'level';
-          r.innerHTML = `<input type="radio" name="lvl-${m.id}"> <span></span>`;
-          r.querySelector('span').textContent = l.label;
-          const ri = r.querySelector('input');
-          ri.checked = state.level[m.id] === l.id;
-          ri.addEventListener('change', () => { state.level[m.id] = l.id; });
-          extra.appendChild(r);
-        }
-      }
       if (on && m.needsParams) { extra.appendChild(paramsBox()); extra.appendChild(targetBox()); }
       if (m.download) card.appendChild(downloadBox(m.download));
       if (m.shots) card.appendChild(shotsBox(m));
@@ -265,7 +250,7 @@
         ul.appendChild(li);
       }
     }
-    if ((state.selected.has('nsi') || state.selected.has('live')) && state.seenOther.some((s) => /^NSI 4\.274B/.test(s)) && !(state.chips.NSI_A && state.chips.NSI_B))
+    if ((state.selected.has('live') || state.selected.has('baud')) && state.seenOther.some((s) => /^NSI 4\.274B/.test(s)) && !(state.chips.NSI_A && state.chips.NSI_B))
       problems.push(t('needs.nsi4274'));
     for (const p of problems) { const li = document.createElement('li'); li.className = 'bad'; li.textContent = p; ul.appendChild(li); }
     $('start').disabled = !ready;
@@ -329,9 +314,9 @@
   // One choice per image size: NPP chips 128 KiB (27C010), NSI chips 64 KiB (27C512).
   function epromGroups() {
     const g = [];
-    if (state.selected.has('params') || state.selected.has('probe')) g.push({ size: 0x20000, name: 'NPP' });
+    if (state.selected.has('params') || state.selected.has('probe') || state.selected.has('baud')) g.push({ size: 0x20000, name: 'NPP' });
     const small = [];
-    if (state.selected.has('nsi') || state.selected.has('live')) small.push('NSI');
+    if (state.selected.has('live') || state.selected.has('baud')) small.push('NSI');
     if (state.selected.has('probe')) small.push('NGE');
     if (small.length) g.push({ size: 0x10000, name: small.join('/') });
     return g;
@@ -411,24 +396,15 @@
         lines.push(t('readme.probe', m.title), t('readme.nsiInfo', r.report.payloadBytes, r.report.checksum, P.liveSource),
           t('readme.liveUse'), '');
         log(t('log.nsiDone', r.report.checksum));
-        if (state.selected.has('baud')) {
-          const b = modById('baud');
-          log(t('log.probe', b.title));
-          const x = M.modBaud(r.chips, M.b64(P.bin.nsi_baud));
-          Object.assign(out, x.chips);
-          lines.push(t('readme.probe', b.title), t('readme.nsiInfo', x.report.payloadBytes, x.report.checksum, P.baudSource),
-            t('readme.baudUse'), '');
-          log(t('log.nsiDone', x.report.checksum));
-        }
       }
-      if (state.selected.has('nsi')) {
-        const m = modById('nsi'), lvl = m.levels.find((l) => l.id === state.level.nsi);
-        log(t('log.nsi', m.title, lvl.label));
-        const r = M.modNsi(state.chips, M.b64(P.bin[lvl.id]));
+      if (state.selected.has('baud')) {
+        const m = modById('baud');
+        log(t('log.probe', m.title));
+        const r = M.modBaud(Object.assign({}, state.chips, out), M.b64(P.bin.nsi_baud), state.selected.has('live'));
         Object.assign(out, r.chips);
-        lines.push(t('readme.nsi', m.title, lvl.label), t('readme.nsiInfo', r.report.payloadBytes, r.report.checksum, P.source),
-          t('readme.client'), '');
-        for (const [n, txt] of Object.entries(P.client)) files.push({ name: n, data: new TextEncoder().encode(txt) });
+        lines.push(t('readme.probe', m.title), t('readme.nsiInfo', r.report.payloadBytes, r.report.checksum, P.baudSource), t('readme.baudUse'));
+        if (state.selected.has('live')) lines.push(t('readme.baudLive'));
+        lines.push('');
         log(t('log.nsiDone', r.report.checksum));
       }
       lines.push(t('readme.swap'));
