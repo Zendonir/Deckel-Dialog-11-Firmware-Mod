@@ -9,8 +9,8 @@ const M = require('../mods.js');
 const P = require('../payloads.js');
 
 const EXPECT = {
-  // live link V0.12, same as emulator/d11/nsi_livelink.py (emulator-verified)
-  nsi_live: { NSI_A: '0bf54ba9c6274636cf9abe97d044bf5a4b8dc08d0157058444f0fde5ff64a93b', NSI_B: 'e3a6d2addd9c998fd96bab8bd676f3fbc1a4092a9a5da69d23f82684494d8081' },
+  // live link V0.13, same as emulator/d11/nsi_livelink.py (emulator-verified)
+  nsi_live: { NSI_A: '9f14a4dcb3e4c93dc7d613f9f71de22a51c991e5d9cccf90dc27206ba49556c4', NSI_B: '799bceebdfee1588c97ca10c5a394395d8bfb7bd979263be155ccee0b7fa7b11' },
   nsi_v04: { NSI_A: '6e7a3b92eb0e8bf1b0e6c1663a496d17ed7a276e0dcac67cfe6621f5349fa1e3', NSI_B: '5a9e1a99431553f9a2e9543c3eae67f0ecff5224cdae991643a87cdce34ddc7d' },
   nsi_v05: { NSI_A: '66ed72afa2cb21834a16207689a4dd237bf47f51a01c0ad88416a18cc7db6502', NSI_B: '6832abfeba352eb2750a55ba0f1380fc2d6e9e2051e987c848300d99b975d8e5' },
   // emulator-verified build from FP2A00B1_7.06_4B092.TAP

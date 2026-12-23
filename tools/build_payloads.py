@@ -16,8 +16,8 @@ from pathlib import Path
 PINNED = '0a08355118853c31e46b031bdf49133c585f1014'
 HASH = {'nsi_v04': 'b73181a1bc7fdd4ca17f64aa22f4ad1a1a5ec1ae9df46898e86cdbd2ae00134f',
         'nsi_v05': 'c46c3436d704b79dc65357f0a63bcbb923c5893d0a73b0edd157c4989819239c',
-        'nsi_live': '7c8acedf36cdc61d351b8b2d0bc4defd77ebe71fb698448d74b88baf4cf44f7c'}
-LIVE_PINNED = 'c499818'          # live link mod V0.12
+        'nsi_live': 'e2a1af110cb983e011bb36035e4333850c230376c6db036783ccf636cc4b5267'}
+LIVE_PINNED = '66f2987'          # live link mod V0.13
 CLIENT = ['nsi_pc_poll', 'nsi_link', 'nsi_telemetry', 'nsi_log_events']
 
 def main():

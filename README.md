@@ -36,7 +36,7 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Parameter hardcoding | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
 | Parameter hardcoding | 4.274B | NPP chips A, B, C, D | statically: structure and ROM sums |
 | 3D probe: probing menu with zero, centre and rotation (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
-| Live link: PC connection with D11 Link, version 0.12 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Live link: PC connection with D11 Link, version 0.13 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Extended live communication (NSI link, protocol V0.5 or V0.4) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | ALPHA, emulator |
 
 Live link and NSI link use the same two EPROMs: only one of them can be selected.

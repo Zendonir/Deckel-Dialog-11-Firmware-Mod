@@ -499,10 +499,10 @@
   // at the hooks are checked by CRC-32: no firmware bytes in this file.
   const LIVE = { code: 0x9f000, hooks: [               // [address, length, CRC-32, entry, opcode, rest]
     [0x085a56, 6, 0x3d51b7f8, 0x9f000, '4ef9', ''],            // telegram check
-    [0x080d32, 6, 0x04da207e, 0x9f42e, '4ef9', ''],            // dispatcher idle
-    [0x086f70, 6, 0x3d919ea1, 0x9f490, '4eb9', ''],            // name check of a received file
-    [0x08f392, 10, 0x461106d2, 0x9f4d6, '4eb9', '60000012'],   // T NB
-    [0x083552, 6, 0xb9c0995a, 0x9f528, '4eb9', ''],            // T WA
+    [0x080d32, 6, 0x04da207e, 0x9f410, '4ef9', ''],            // dispatcher idle
+    [0x086f70, 6, 0x3d919ea1, 0x9f472, '4eb9', ''],            // name check of a received file
+    [0x08f392, 10, 0x461106d2, 0x9f4b8, '4eb9', '60000012'],   // T NB
+    [0x083552, 6, 0xb9c0995a, 0x9f50a, '4eb9', ''],            // T WA
   ] };
   function modLive(chips, payload) {
     const a = chips.NSI_A, b = chips.NSI_B, bank = new Uint8Array(0x20000);
