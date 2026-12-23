@@ -64,3 +64,4 @@ header h1 { padding-right: 90px; }
 .pcprog code { font-size: .75rem; overflow-wrap: anywhere; }
 .msgs { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--line); }
 .msgs button { padding: 8px 14px; }
+select { max-width: 100%; }

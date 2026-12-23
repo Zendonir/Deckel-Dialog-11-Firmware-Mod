@@ -38,7 +38,8 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
-| Live-Link: PC-Verbindung mit D11 Link, Version 0.13 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Live-Link: PC-Verbindung mit D11 Link, Version 0.14 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Zusatz zum Live-Link: Baudratenerweiterung, Version 0.1 (Beta) | NSI 7.07 | NSI-02 Chips A, B (zusammen mit dem Live-Link) | im Emulator geprüft |
 | Erweiterte Live-Kommunikation (NSI-Link, Protokoll V0.5 oder V0.4) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | ALPHA, Emulator |
 
 Live-Link und NSI-Link nutzen dieselben zwei EPROMs: Es geht nur einer von beiden.
@@ -129,6 +130,9 @@ Für die NSI 4.274B gibt es beide noch nicht. Ihre Firmware weicht stark ab
 - Braucht das PC-Programm D11 Link (Windows). Download auf der
   Seite oder in `download/`, Oberfläche deutsch oder englisch. Mit einem Knopf
   sichert es alle Programme, Makros, Werkzeuge und Nullpunkte.
+- Zusatz Baudratenerweiterung: Auf Wunsch schaltet D11 Link die Verbindung auf
+  19200, 38400 oder 57600 Baud (`R BR <Rate>`). Ohne Wahl in D11 Link ändert sich
+  nichts. Etwa 5 Sekunden ohne gültiges Telegramm: zurück zur Rate aus KONFIG I/O.
 - Meldungen im Klartext: Die Seite erzeugt die Datei `messages.tsv` im Browser aus
   deinen NGE-EPROMs IC09P und IC10Q (7.07). Sie enthält Firmware-Text und ist
   deshalb nicht im Download; bitte nicht weitergeben.

@@ -9,8 +9,10 @@ const M = require('../mods.js');
 const P = require('../payloads.js');
 
 const EXPECT = {
-  // live link V0.13, same as emulator/d11/nsi_livelink.py (emulator-verified)
-  nsi_live: { NSI_A: '9f14a4dcb3e4c93dc7d613f9f71de22a51c991e5d9cccf90dc27206ba49556c4', NSI_B: '799bceebdfee1588c97ca10c5a394395d8bfb7bd979263be155ccee0b7fa7b11' },
+  // live link V0.14, same as emulator/d11/nsi_livelink.py (emulator-verified)
+  nsi_live: { NSI_A: '01e096af23b77290d1dfd1f01b45b956d2978a0fa3376bcfea578d8781726ed6', NSI_B: '19dc5403ed552080887078d7de9bf14dfb8e561f36d613b854fbcc0f1b088409' },
+  // live link + baud rate extension V0.1, same as emulator/d11/nsi_baud.py
+  nsi_baud: { NSI_A: '07ae39776fa4edfbc1c150641d8f0d1df271983001ce317e72867027abbed3a9', NSI_B: '9ad83311e80d54a0d6e3c0ac46297b430774a7cc53cd438d2affab0ce48c34fe' },
   nsi_v04: { NSI_A: '6e7a3b92eb0e8bf1b0e6c1663a496d17ed7a276e0dcac67cfe6621f5349fa1e3', NSI_B: '5a9e1a99431553f9a2e9543c3eae67f0ecff5224cdae991643a87cdce34ddc7d' },
   nsi_v05: { NSI_A: '66ed72afa2cb21834a16207689a4dd237bf47f51a01c0ad88416a18cc7db6502', NSI_B: '6832abfeba352eb2750a55ba0f1380fc2d6e9e2051e987c848300d99b975d8e5' },
   // emulator-verified build from FP2A00B1_7.06_4B092.TAP
@@ -60,7 +62,7 @@ const EXPECT = {
   const z = M.zipStore([{ name: 'a.txt', data: new TextEncoder().encode('hallo') }]);
   const back = await M.unzip(z);
   assert.strictEqual(new TextDecoder().decode(back[0].data), 'hallo');
-  for (const k of ['nsi_v04', 'nsi_v05', 'nsi_live']) assert.strictEqual(await M.sha256(M.b64(P.bin[k])), P.sha256[k]);
+  for (const k of ['nsi_v04', 'nsi_v05', 'nsi_live', 'nsi_baud']) assert.strictEqual(await M.sha256(M.b64(P.bin[k])), P.sha256[k]);
   const img = new Uint8Array(0x20000); img[0] = 1; img[0x1ffff] = 2;
   const x = M.expandImage(img, '27C040');
   assert.strictEqual(x.copies, 4);
@@ -89,6 +91,11 @@ const EXPECT = {
     assert.throws(() => M.modLive(Object.assign({}, chips, r.chips), M.b64(P.bin.nsi_live)));
     assert.throws(() => M.modNsi(Object.assign({}, chips, r.chips), M.b64(P.bin.nsi_v05)));
     console.log('live link matches the machine test package', r.report);
+    const x = M.modBaud(r.chips, M.b64(P.bin.nsi_baud));
+    for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(x.chips[id]), EXPECT.nsi_baud[id], `baud ${id}`);
+    assert.throws(() => M.modBaud(chips, M.b64(P.bin.nsi_baud)));          // needs the live link
+    assert.throws(() => M.modBaud(x.chips, M.b64(P.bin.nsi_baud)));
+    console.log('baud rate extension matches the emulator package', x.report);
     // same table as `python -m d11.nge_messages` (hash only, the texts stay with the firmware)
     const m = M.messageTable(chips);
     assert.strictEqual(m.count, 2548);

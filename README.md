@@ -36,7 +36,8 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Parameter hardcoding | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
 | Parameter hardcoding | 4.274B | NPP chips A, B, C, D | statically: structure and ROM sums |
 | 3D probe: probing menu with zero, centre and rotation (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
-| Live link: PC connection with D11 Link, version 0.13 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Live link: PC connection with D11 Link, version 0.14 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Add-on to the live link: baud rate extension, version 0.1 (beta) | NSI 7.07 | NSI-02 chips A, B (together with the live link) | in the emulator |
 | Extended live communication (NSI link, protocol V0.5 or V0.4) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | ALPHA, emulator |
 
 Live link and NSI link use the same two EPROMs: only one of them can be selected.
@@ -124,6 +125,9 @@ Both do not exist for NSI 4.274B yet. Its firmware differs a lot (only about
 - Needs the PC program D11 Link (Windows). Download on the
   page or in `download/`, in English or German. One button backs up all programs,
   macros, tools and zero points.
+- Add-on baud rate extension: if you choose so, D11 Link switches the connection to
+  19200, 38400 or 57600 baud (`R BR <rate>`). Without a choice in D11 Link nothing
+  changes. About 5 seconds without a valid telegram: back to the rate of KONFIG I/O.
 - Messages as text: the page makes the file `messages.tsv` in the browser from your
   NGE EPROMs IC09P and IC10Q (7.07). It contains firmware text, so it is not in the
   download; please do not pass it on.

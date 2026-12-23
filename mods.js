@@ -500,29 +500,44 @@
   const LIVE = { code: 0x9f000, hooks: [               // [address, length, CRC-32, entry, opcode, rest]
     [0x085a56, 6, 0x3d51b7f8, 0x9f000, '4ef9', ''],            // telegram check
     [0x080d32, 6, 0x04da207e, 0x9f410, '4ef9', ''],            // dispatcher idle
-    [0x086f70, 6, 0x3d919ea1, 0x9f472, '4eb9', ''],            // name check of a received file
-    [0x08f392, 10, 0x461106d2, 0x9f4b8, '4eb9', '60000012'],   // T NB
-    [0x083552, 6, 0xb9c0995a, 0x9f50a, '4eb9', ''],            // T WA
+    [0x086f70, 6, 0x3d919ea1, 0x9f4f0, '4eb9', ''],            // name check of a received file
+    [0x08f392, 10, 0x461106d2, 0x9f536, '4eb9', '60000012'],   // T NB
+    [0x080d0e, 10, 0x8632d826, 0x9f4ba, '4ef9', '4e714e71'],   // job pending: device back
+    [0x083552, 6, 0xb9c0995a, 0x9f588, '4eb9', ''],            // T WA
   ] };
-  function modLive(chips, payload) {
+  function nsiHooks(chips, payload, mod, sumOk) {
     const a = chips.NSI_A, b = chips.NSI_B, bank = new Uint8Array(0x20000);
     for (let i = 0; i < 0x10000; i++) { bank[2 * i] = b[i]; bank[2 * i + 1] = a[i]; }
-    const start = rd32(bank, 12), end = rd32(bank, 16);
-    if (start !== 0x80020 || end !== 0x9ffff || ((bank[20] << 8) | bank[21]) !== 0xd937) throw new Error(t('err.nsiHead'));
-    const off = LIVE.code - NSI_BASE;
+    const start = rd32(bank, 12), end = rd32(bank, 16), sum = () => sum16(bank, start - NSI_BASE, end - NSI_BASE + 1);
+    if (start !== 0x80020 || end !== 0x9ffff || !sumOk((bank[20] << 8) | bank[21], sum)) throw new Error(t('err.nsiHead'));
+    const off = mod.code - NSI_BASE;
     for (let i = 0; i < payload.length; i++) if (bank[off + i] !== 0xff) throw new Error(t('err.nsiSpace'));
-    for (const [addr, len, crc, entry, op, rest] of LIVE.hooks) {
+    for (const [addr, len, crc, entry, op, rest] of mod.hooks) {
       const at = addr - NSI_BASE;
       if (crc32(bank.subarray(at, at + len)) !== crc) throw new Error(t('err.nsiHook'));
       bank.set(unhex(op + entry.toString(16).padStart(8, '0') + rest), at);
     }
     bank.set(payload, off);
-    const s = sum16(bank, start - NSI_BASE, end - NSI_BASE + 1);
+    const s = sum();
     bank[20] = s >> 8; bank[21] = s & 0xff;
     const oa = new Uint8Array(0x10000), ob = new Uint8Array(0x10000);
     for (let i = 0; i < 0x10000; i++) { ob[i] = bank[2 * i]; oa[i] = bank[2 * i + 1]; }
     return { chips: { NSI_A: oa, NSI_B: ob }, report: { payloadBytes: payload.length, checksum: s.toString(16).toUpperCase().padStart(4, '0') } };
   }
+  const modLive = (chips, payload) => nsiHooks(chips, payload, LIVE, (stored) => stored === 0xd937);
+
+  // ---------------------------------------------------------------- mod: baud rate extension
+  // Add-on to the live link, applied to its result (the first hook is the
+  // live link's own jump). Source: emulator/d11/nsi_baud.s, builder nsi_baud.py.
+  const BAUD = { code: 0x9fa00, hooks: [
+    [0x085a56, 6, 0xdad922a1, 0x9fa00, '4ef9', ''],            // telegram check, passed on to the live link
+    [0x085908, 6, 0xe0cfbff5, 0x9fb76, '4eb9', ''],            // idle listener
+    [0x094f08, 6, 0x3495232a, 0x9fb64, '4eb9', ''],            // start
+    [0x094ad4, 10, 0x7150e0e4, 0x9fbc0, '4ef9', '4e714e71'],   // port setup
+    [0x09441a, 10, 0x56d9150b, 0x9fcc2, '4ef9', '4e714e71'],   // 100 ms tick
+    [0x095298, 6, 0x9da3f6fd, 0x9fcde, '4ef9', ''],            // task switch
+  ] };
+  const modBaud = (chips, payload) => nsiHooks(chips, payload, BAUD, (stored, sum) => stored === sum());
 
   // ---------------------------------------------------------------- mod catalogue
   const MODS = [
@@ -553,15 +568,25 @@
       chips: { '7.07': ['NSI_A', 'NSI_B'] },
       excludes: ['nsi'],               // same chips
       download: {
-        href: 'download/D11-Link_0.14.0_Windows.zip', key: 'live.download', hint: 'live.downloadHint',
+        href: 'download/D11-Link_0.16.0_Windows.zip', key: 'live.download', hint: 'live.downloadHint',
         messages: true,
         // d11-live.exe inside the ZIP
-        sha256: '4c8a4d4f16c744d1fd10a44361258655a4812e4fcb5669073a762045d7395a5f',
+        sha256: '91a5aeac82e9b7000f026319885aca94dc66dfb5f58775b8b139c6e401ec8767',
       },
       // PC program D11 Link in its demo mode
       shotsTitle: 'shots.live.title', shotsHint: 'shots.live.hint', photo: true,
-      shots: ['01_live', '02_programs', '03_compare', '04_tools', '05_zeros', '06_backup', '07_preview', '08_history']
+      shots: ['01_live', '02_programs', '03_compare', '04_tools', '05_zeros', '06_backup', '07_preview', '08_history', '09_parameters']
         .map((n) => ({ get src() { return 'img/live/' + (I18N && I18N.lang === 'en' ? 'en/' : '') + n + '.png'; }, key: 'shot.live.' + n.slice(3) })),
+    },
+    {
+      id: 'baud',
+      requires: ['live'],              // built on top of it
+      get title() { return t('mod.baud.title'); },
+      get text() { return t('mod.baud.text'); },
+      get status() { return t('mod.baud.status'); },
+      chips: { '7.07': ['NSI_A', 'NSI_B'] },
+      shotsTitle: 'shots.live.title', shotsHint: 'shots.live.hint',
+      shots: [{ get src() { return 'img/live/' + (I18N && I18N.lang === 'en' ? 'en/' : '') + '10_speed.png'; }, key: 'shot.live.speed' }],
     },
     {
       id: 'nsi',
@@ -711,6 +736,6 @@
     return { data: out, copies: e.size / data.length, eprom: e };
   }
 
-  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modNsi, modLive, messageTable, zipStore, unzip, encode, hex };
+  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modNsi, modLive, modBaud, messageTable, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
