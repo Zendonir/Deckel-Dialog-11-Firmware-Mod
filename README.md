@@ -90,6 +90,14 @@ Both do not exist for NSI 4.274B yet. Its firmware differs a lot (only about
   G17 XY, G18 ZX (emulator: Preset W30, `G0 X10` ends at X 8.660 Y 5.000; with
   G18 at X 8.660 Z -5.000; Satzfahren as well). Jogging and the position display
   stay on the machine axes. The softkey shows the active W.
+- Null and Mitte with an active rotation: the zero point moves along the rotated
+  axis until the probed point lies on the rotated zero line. Both axes of the plane
+  change, and the display (machine axes) then usually does not show 0.000. The
+  softkey says "X Null Rot. XY" and so on.
+- Exact corner of a skewed part: 1. Rotation on one edge, 2. Null on that edge,
+  3. Null on the other edge. A zero probed before the rotation has to be probed again.
+- Between the points of a measurement move with the axis keys and keep the menu
+  open: "zurueck", Satzfahren or a mode change discards the measurement.
 - Rotation loeschen: `W0`. Points closer than 1 mm: "zu kurz", nothing is typed.
 - NPP: code in the key intake (0x1050A6 → 0x168000), checksum filler at
   0x16F000. NGE: the new softkey texts come from a hook on the text lookup of

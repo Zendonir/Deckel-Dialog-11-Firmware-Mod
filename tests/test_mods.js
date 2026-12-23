@@ -29,12 +29,12 @@ const EXPECT = {
   },
   // 3D probe menu mod alone, same as emulator/d11/npp_probe_patch.py (emulator-verified)
   probe: {
-    NPP_L: '25f5b97b6bac79f834cf38ceb502e2987e818d436817f1a6dd4416765cf4d0f6',
-    NPP_I: '7f006b06cfede4effbc15aaaa2d05396d4cc0607f8bb5696689773c2ae60b91b',
-    NPP_K: '643d5e3f7ceb7cc9aea0a92d0be45d16c909645bc710073046730dba9637b0d2',
-    NPP_M: 'de208c71265d2f25f4c84cbc54c0e5d861cfb3fffe03ec573cb2e2393e4ba5ca',
-    NGE_G: '65ddd220195f276ab173287eec47e359fb86ea21e9cc2c4bb11f76cefa9fbead',
-    NGE_H: '59f36b1859f6d45bd91a8927196ab132d6aad18b03aa7d35e18e87bb384c0c4b',
+    NPP_L: 'da37667efb17e0b14624ef2f8d8eac4fcf705a82900d99e893e5b8345945c68a',
+    NPP_I: '9b4a0666363dac807545ce9db9501962ca69d3469e59e387d7f0112a191a7668',
+    NPP_K: '822621de4934119af249eddf2556c29f1140b38d2eb2b31070a33c62205ec8a1',
+    NPP_M: 'e174dd9e671d03e5bfb0d491670b8be626de5dae2570a76ac5762e4be3f9072a',
+    NGE_G: '2bf8b02629050925c1847bfe808f0901d5982402b50f9c74ab834ac530ae2251',
+    NGE_H: 'c4f455e08a0f4d79c5a443ab093f9e9a6c944093eb923850ef941532c1c51786',
   },
 };
 

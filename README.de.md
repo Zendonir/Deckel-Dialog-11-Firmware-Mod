@@ -93,6 +93,15 @@ Für die NSI 4.274B gibt es beide noch nicht. Ihre Firmware weicht stark ab
   G17 XY, G18 ZX (Emulator: Preset W30, `G0 X10` endet bei X 8,660 Y 5,000; mit
   G18 bei X 8,660 Z −5,000; Satzfahren ebenso). Tippen und Positionsanzeige
   bleiben auf den Maschinenachsen. Der Softkey zeigt das aktive W.
+- Null und Mitte bei aktiver Rotation: Der Nullpunkt wandert entlang der gedrehten
+  Achse, bis der angetastete Punkt auf der gedrehten Nulllinie liegt. Dabei ändern
+  sich beide Achsen der Ebene, und die Anzeige (Maschinenachsen) steht danach meist
+  nicht auf 0.000. Der Softkey zeigt dann „X Null Rot. XY“ usw.
+- Genaue Ecke eines schief gespannten Teils: 1. Rotation an einer Kante, 2. Null an
+  dieser Kante, 3. Null an der anderen Kante. Ein vor der Rotation angetasteter
+  Nullpunkt muss danach neu angetastet werden.
+- Zwischen den Punkten einer Messung mit den Richtungstasten fahren und das Menü
+  offen lassen: „zurück“, Satzfahren oder ein BA-Wechsel verwirft die Messung.
 - Rotation löschen: `W0`. Punkte näher als 1 mm: „zu kurz“, es wird nichts getippt.
 - NPP: Code in der Tastenannahme (0x1050A6 → 0x168000), Prüfsummen-Füller ab
   0x16F000. NGE: die neuen Softkey-Texte kommen über einen Hook auf die
