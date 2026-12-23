@@ -37,7 +37,7 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Parameter hardcoding | 4.274B | NPP chips A, B, C, D | statically: structure and ROM sums |
 | 3D probe: probing menu with zero, centre and rotation (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
 | Live link: PC connection with D11 Link, version 0.14 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
-| Baud rate extension: 38400 and 57600 baud, version 0.2 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Baud rate extension: 38400 and 57600 baud, version 0.3 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
@@ -147,9 +147,13 @@ Live link and baud rate extension do not exist for NSI 4.274B. Its firmware diff
   NSI EPROMs are enough for that.
 - Also fixes an error of the original firmware: when sending without LSV2 (KD7,
   output), a wrong character went out now and then, more often on a fast line.
+- New in 0.3: at 57600 baud a transfer could break off with message 4119
+  “Kommunikation mit Bedienpult gestört” (seen in the emulator). The interrupt of the
+  serial port left too little time for the operator panel; plain characters now take a
+  short way. Please replace version 0.2.
 - Before going back to original EPROMs, choose 19200 or less in KONFIG I/O again.
-- NSI: code at 0x9FA00, hooks at 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298 (with the
-  live link also 0x85A56), new checksum in the ROM header. NPP: only the tables and
+- NSI: code at 0x9FA00, hooks at 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298, 0x925BA
+  (with the live link also 0x85A56), new checksum in the ROM header. NPP: only the tables and
   texts of the page KONFIG I/O, the ROM sum stays the same.
 - Not yet tested on the machine. 115200 baud is not possible (characters lost in the emulator).
 

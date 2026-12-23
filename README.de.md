@@ -39,7 +39,7 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
 | Live-Link: PC-Verbindung mit D11 Link, Version 0.14 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.2 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.3 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
@@ -152,9 +152,13 @@ Für die NSI 4.274B gibt es Live-Link und Baudratenerweiterung nicht. Ihre Firmw
   genügen die beiden NSI-EPROMs.
 - Behebt nebenbei einen Fehler der Original-Firmware: Beim Senden ohne LSV2 (KD7,
   Auslesen) ging selten ein falsches Zeichen hinaus, bei schneller Leitung öfter.
+- Neu in 0.3: Bei 57600 Baud konnte eine Übertragung mit Meldung 4119 „Kommunikation
+  mit Bedienpult gestört“ abbrechen (im Emulator gesehen). Der Interrupt der
+  Schnittstelle ließ dem Bedienpult zu wenig Zeit; gewöhnliche Zeichen nehmen jetzt
+  einen kurzen Weg. Version 0.2 bitte ersetzen.
 - Vor dem Rückbau auf Original-EPROMs in KONFIG I/O wieder höchstens 19200 wählen.
-- NSI: Code ab 0x9FA00, Einsprünge 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298 (mit
-  Live-Link auch 0x85A56), neue Prüfsumme im ROM-Kopf. NPP: nur die Tabellen und
+- NSI: Code ab 0x9FA00, Einsprünge 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298, 0x925BA
+  (mit Live-Link auch 0x85A56), neue Prüfsumme im ROM-Kopf. NPP: nur die Tabellen und
   Texte der Seite KONFIG I/O, die ROM-Summe bleibt gleich.
 - Noch nicht an der Maschine geprüft. 115200 Baud gehen nicht (Zeichenverlust im Emulator).
 

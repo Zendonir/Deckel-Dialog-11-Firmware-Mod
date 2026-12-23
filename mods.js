@@ -526,6 +526,7 @@
     [0x09441a, 10, 0x56d9150b, 0x9fcde, '4ef9', '4e714e71'],   // 100 ms tick
     [0x094e20, 8, 0x54e96cfb, 0x9fd7c, '4ef9', '4e71'],        // put into a send queue: store, then count
     [0x095298, 6, 0x9da3f6fd, 0x9fcfa, '4ef9', ''],            // task switch
+    [0x0925ba, 8, 0x1319e333, 0x9fdae, '4ef9', '4e71'],        // interrupt: short way for plain characters
   ] };
   const BAUD_NPP = ['NPP_E', 'NPP_F', 'NPP_G', 'NPP_H'];
   const BAUD_MENU = {                                          // offsets in bank 0x080000
@@ -607,10 +608,10 @@
       download: {
         hint: 'live.downloadHint', messages: true,
         files: [
-          { href: 'download/D11-Link_0.18.1_Setup.exe', key: 'live.setup', hint: 'live.setupHint',
-            sha256: '83d6a5e82b0d9890205a7594d8d5225fa660acecc68b730e9be31674a95064e4' },
-          { href: 'download/D11-Link_0.18.1_Windows.zip', key: 'live.download', hint: 'live.zipHint',
-            sha256: '36271c09468a297e5250aa068d15353d1d85c8bd37119084bbe3b2d2507c1990' },
+          { href: 'download/D11-Link_0.18.2_Setup.exe', key: 'live.setup', hint: 'live.setupHint',
+            sha256: '6bbfc9c771f9a7edf003ccfb50f385ae188e8512ce2a50cce17a4f4a98a71365' },
+          { href: 'download/D11-Link_0.18.2_Windows.zip', key: 'live.download', hint: 'live.zipHint',
+            sha256: '04fd40c604921cbc0347e9866f14b6e6004e3b206989d5051abcbb388a52d864' },
         ],
       },
       // PC program D11 Link in its demo mode
