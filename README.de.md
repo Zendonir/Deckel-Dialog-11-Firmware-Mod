@@ -170,6 +170,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
 
 | Version | Neu |
 |---|---|
+| 0.19.1 | **0.19.0 bitte ersetzen.** Wiedereinstieg: Werkzeugkorrektur `*n`, Drehzahl nach einem Werkzeugwechsel, G54 und Unterprogramme werden richtig behandelt oder abgelehnt. Gewindefräsen fährt nicht mehr unter die Gewindetiefe. Verlauf übersteht Ausschalten mitten im Programm. Werkzeuge mit Unternummer (`TT1*2`) |
 | 0.19.0 | Achsmonitor (Schleppabstand kalt und warm), Messprotokoll, Programme aus Bausteinen, Wiedereinstieg nach einem Abbruch, Werkzeuglänge und aktiven Nullpunkt übernehmen |
 | 0.18.8 | fragt auch beim Löschen nach, wenn die Steuerung die Anfrage verschluckt |
 | 0.18.7 | warnt, wenn das Senden abbrach und an der Steuerung vielleicht nur ein Teil steht |

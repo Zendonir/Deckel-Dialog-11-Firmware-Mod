@@ -164,6 +164,7 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
 
 | Version | New |
 |---|---|
+| 0.19.1 | **please replace 0.19.0.** Going on after an interruption: tool offsets `*n`, the speed after a tool change, G54 and subprograms are handled correctly or refused. Thread milling no longer moves below the thread depth. The history survives switching off in the middle of a program. Tools with a sub number (`TT1*2`) |
 | 0.19.0 | axis monitor (following error cold and warm), measuring record, programs from elements, going on after an interruption, taking over the tool length and the active zero point |
 | 0.18.8 | also asks again when the control loses a delete request |
 | 0.18.7 | warns when sending broke off and perhaps only a part is at the control |
