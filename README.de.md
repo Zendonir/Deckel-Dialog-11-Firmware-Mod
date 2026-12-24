@@ -38,7 +38,7 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
-| Live-Link: PC-Verbindung mit D11 Link, Version 0.14 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Live-Link: PC-Verbindung mit D11 Link, Version 0.15 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.3 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
@@ -137,8 +137,12 @@ Für die NSI 4.274B gibt es Live-Link und Baudratenerweiterung nicht. Ihre Firmw
 - Fällt der PC beim Nachladen aus, läuft das Programm bis zum Ende des geladenen
   Teils und hält dort an, wie mit der Original-Firmware (Meldung 8103, der
   programmierte Spindelzustand bleibt).
-- Code ab 0x9F000, Einsprünge 0x85A56, 0x80D32, 0x86F70, 0x8F392, 0x83552, neue
-  Prüfsumme im ROM-Kopf. Die beiden EPROM-Abbilder sind identisch mit dem geprüften
+- Seit 0.15 geht ein Start am Pult (Einlesen, Nachladen, Auslesen) nicht mehr
+  verloren, wenn der PC gerade fragt. Mit 0.14 kam das vor, vor allem über
+  19200 Baud; der Bediener musste abbrechen und neu starten.
+- Code ab 0x9F000, Einsprünge 0x85A56, 0x80D32, 0x80D0E, 0x86F70, 0x8F392, 0x83552,
+  seit 0.15 auch 0x80CB0, 0x80CD8, 0x94B36, 0x94B5E, 0x8EBA2, 0x8E4D4, 0x8EE58,
+  0x8F8E6, neue Prüfsumme im ROM-Kopf. Die beiden EPROM-Abbilder sind identisch mit dem geprüften
   Stand aus `emulator/d11/nsi_livelink.py`.
 - Noch nicht an der Maschine geprüft. Zuerst nur lesen, dann ein kleines
   Testprogramm senden, Nachladen zuletzt.

@@ -489,6 +489,14 @@
     [0x08f392, 10, 0x461106d2, 0x9f536, '4eb9', '60000012'],   // T NB
     [0x080d0e, 10, 0x8632d826, 0x9f4ba, '4ef9', '4e714e71'],   // job pending: device back
     [0x083552, 6, 0xb9c0995a, 0x9f588, '4eb9', ''],            // T WA
+    [0x080cb0, 6, 0x894d61ef, 0x9f6de, '4eb9', ''],            // queue emptied for a job: receiver too
+    [0x080cd8, 6, 0x28bd4665, 0x9f70c, '4eb9', ''],            // the same, other port
+    [0x094b36, 6, 0x894d61ef, 0x9f6de, '4eb9', ''],            // the same, port setup
+    [0x094b5e, 6, 0x28bd4665, 0x9f70c, '4eb9', ''],            // the same, other port
+    [0x08eba2, 6, 0xe0cfbff5, 0x9f73a, '4eb9', ''],            // start of the request lost: again
+    [0x08e4d4, 6, 0x18e8b9c7, 0x9f772, '4eb9', ''],            // answer to TDPP: skip a crossing question
+    [0x08ee58, 6, 0x18e8b9c7, 0x9f772, '4eb9', ''],            // the same, Nachladen
+    [0x08f8e6, 6, 0x18e8b9c7, 0x9f772, '4eb9', ''],            // the same, RDPP
   ] };
   function nsiHooks(chips, payload, mod, sumOk) {
     const a = chips.NSI_A, b = chips.NSI_B, bank = new Uint8Array(0x20000);
