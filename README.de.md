@@ -38,7 +38,7 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
-| Live-Link: PC-Verbindung mit D11 Link, Version 0.16 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Live-Link: PC-Verbindung mit D11 Link, Version 0.17 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.3 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
@@ -140,14 +140,18 @@ Für die NSI 4.274B gibt es Live-Link und Baudratenerweiterung nicht. Ihre Firmw
 - Seit 0.15 geht ein Start am Pult (Einlesen, Nachladen, Auslesen) nicht mehr
   verloren, wenn der PC gerade fragt. Mit 0.14 kam das vor, vor allem über
   19200 Baud; der Bediener musste abbrechen und neu starten.
-- Neu in 0.16: Wurde am Pult ein Auftrag genau in dem Moment gestartet, in dem eine
+- Behoben in 0.16: Wurde am Pult ein Auftrag genau in dem Moment gestartet, in dem eine
   Abfrage des PCs eintraf, konnte die NSI-Karte mit Meldung 4114 „Hardware-Fehler auf
   NSI“ stehen bleiben (sehr selten, im Emulator mit 0.15 gesehen; ältere Versionen haben
   dieselbe Schwachstelle). Danach bekam der PC keine Antwort mehr. 0.15 und älter
   bitte ersetzen.
+- Neu in 0.17: zwei Abfragen nur zum Lesen, der Schleppabstand der Achsen (jetzt und größter) und die
+  Softkey-Texte des 3D-Taster-Menüs. D11 Link 0.19 zeigt daraus Achsmonitor und Messprotokoll.
+  Behoben: Die Drehzahl S am PC stimmte nur, wenn S im ersten Satz des Programms steht; jetzt ist es
+  das S vom Bildschirm der Steuerung (Getriebestufe).
 - Code ab 0x9F000, Einsprünge 0x85A56, 0x80D32, 0x80D0E, 0x86F70, 0x8F392, 0x83552,
   seit 0.15 auch 0x80CB0, 0x80CD8, 0x94B36, 0x94B5E, 0x8EBA2, 0x8E4D4, 0x8EE58,
-  0x8F8E6, seit 0.16 auch 0x8EC98, 0x9279E, 0x935EA, neue Prüfsumme im ROM-Kopf. Die beiden EPROM-Abbilder sind identisch mit dem geprüften
+  0x8F8E6, seit 0.16 auch 0x8EC98, 0x9279E, 0x935EA, seit 0.17 auch 0x85914, 0x8E7E8, neue Prüfsumme im ROM-Kopf. Die beiden EPROM-Abbilder sind identisch mit dem geprüften
   Stand aus `emulator/d11/nsi_livelink.py`.
 - Noch nicht an der Maschine geprüft. Zuerst nur lesen, dann ein kleines
   Testprogramm senden, Nachladen zuletzt.

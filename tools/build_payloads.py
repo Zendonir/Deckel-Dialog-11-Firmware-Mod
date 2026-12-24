@@ -10,9 +10,9 @@ bytes are embedded.
 import argparse, base64, hashlib, json, re, subprocess
 from pathlib import Path
 
-HASH = {'nsi_live': 'dcb41bdd4e36f6b6cfe5d7f3f2f70504cdac12f2015389f8f3d6b718c3520e7c',
+HASH = {'nsi_live': '2cb9fbc73929a5762518d27b4942649ce059e15fa78409f8d3598a7b74da4c52',
         'nsi_baud': '115b3077caf684bc23c7d485a1a48d1564e4875a38ad2af008aa5c60915340d3'}
-LIVE_PINNED = '57af182'          # live link mod V0.16
+LIVE_PINNED = 'e51be59'          # live link mod V0.17
 BAUD_PINNED = '61d353a'          # baud rate extension V0.4
 
 def main():

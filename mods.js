@@ -484,22 +484,24 @@
   // at the hooks are checked by CRC-32: no firmware bytes in this file.
   const LIVE = { code: 0x9f000, hooks: [               // [address, length, CRC-32, entry, opcode, rest]
     [0x085a56, 6, 0x3d51b7f8, 0x9f000, '4ef9', ''],            // telegram check
-    [0x080d32, 6, 0x04da207e, 0x9f410, '4ef9', ''],            // dispatcher idle
-    [0x086f70, 6, 0x3d919ea1, 0x9f4f0, '4eb9', ''],            // name check of a received file
-    [0x08f392, 10, 0x461106d2, 0x9f536, '4eb9', '60000012'],   // T NB
-    [0x080d0e, 10, 0x8632d826, 0x9f4ba, '4ef9', '4e714e71'],   // job pending: device back
-    [0x083552, 6, 0xb9c0995a, 0x9f588, '4eb9', ''],            // T WA
-    [0x080cb0, 6, 0x894d61ef, 0x9f6dc, '4eb9', ''],            // queue emptied for a job: receiver too
-    [0x080cd8, 6, 0x28bd4665, 0x9f70a, '4eb9', ''],            // the same, other port
-    [0x094b36, 6, 0x894d61ef, 0x9f6dc, '4eb9', ''],            // the same, port setup
-    [0x094b5e, 6, 0x28bd4665, 0x9f70a, '4eb9', ''],            // the same, other port
-    [0x08eba2, 6, 0xe0cfbff5, 0x9f738, '4eb9', ''],            // start of the request lost: again
-    [0x08ec98, 6, 0xe0cfbff5, 0x9f738, '4eb9', ''],            // the same for answers
-    [0x09279e, 8, 0x6b146cd8, 0x9f770, '4eb9', '4e71'],        // transmitter off while a telegram comes in
-    [0x0935ea, 8, 0x6c79a8c1, 0x9f796, '4eb9', '4e71'],        // the same, other port
-    [0x08e4d4, 6, 0x18e8b9c7, 0x9f7bc, '4eb9', ''],            // answer to TDPP: skip a crossing question
-    [0x08ee58, 6, 0x18e8b9c7, 0x9f7bc, '4eb9', ''],            // the same, Nachladen
-    [0x08f8e6, 6, 0x18e8b9c7, 0x9f7bc, '4eb9', ''],            // the same, RDPP
+    [0x080d32, 6, 0x04da207e, 0x9f59e, '4ef9', ''],            // dispatcher idle
+    [0x086f70, 6, 0x3d919ea1, 0x9f67e, '4eb9', ''],            // name check of a received file
+    [0x08f392, 10, 0x461106d2, 0x9f6c4, '4eb9', '60000012'],   // T NB
+    [0x080d0e, 10, 0x8632d826, 0x9f648, '4ef9', '4e714e71'],   // job pending: device back
+    [0x083552, 6, 0xb9c0995a, 0x9f716, '4eb9', ''],            // T WA
+    [0x080cb0, 6, 0x894d61ef, 0x9f874, '4eb9', ''],            // queue emptied for a job: receiver too
+    [0x080cd8, 6, 0x28bd4665, 0x9f8a2, '4eb9', ''],            // the same, other port
+    [0x094b36, 6, 0x894d61ef, 0x9f874, '4eb9', ''],            // the same, port setup
+    [0x094b5e, 6, 0x28bd4665, 0x9f8a2, '4eb9', ''],            // the same, other port
+    [0x08eba2, 6, 0xe0cfbff5, 0x9f8d0, '4eb9', ''],            // start of the request lost: again
+    [0x08ec98, 6, 0xe0cfbff5, 0x9f8d0, '4eb9', ''],            // the same for answers
+    [0x09279e, 8, 0x6b146cd8, 0x9f908, '4eb9', '4e71'],        // transmitter off while a telegram comes in
+    [0x0935ea, 8, 0x6c79a8c1, 0x9f92e, '4eb9', '4e71'],        // the same, other port
+    [0x08e4d4, 6, 0x18e8b9c7, 0x9f954, '4eb9', ''],            // answer to TDPP: skip a crossing question
+    [0x08ee58, 6, 0x18e8b9c7, 0x9f954, '4eb9', ''],            // the same, Nachladen
+    [0x08f8e6, 6, 0x18e8b9c7, 0x9f954, '4eb9', ''],            // the same, RDPP
+    [0x085914, 6, 0x8706f465, 0x9f32c, '4eb9', ''],            // waiting for a character: following error (R AX)
+    [0x08e7e8, 6, 0x8706f465, 0x9f32c, '4eb9', ''],            // the same within a transmission
   ] };
   function nsiHooks(chips, payload, mod, sumOk) {
     const a = chips.NSI_A, b = chips.NSI_B, bank = new Uint8Array(0x20000);
@@ -619,10 +621,10 @@
       download: {
         hint: 'live.downloadHint', messages: true,
         files: [
-          { href: 'download/D11-Link_0.18.8_Setup.exe', key: 'live.setup', hint: 'live.setupHint',
-            sha256: '6af71e6f510107eaa53a797193ffb733c91d6ccbea3e01927cf5fc11cd6ba6b4' },
-          { href: 'download/D11-Link_0.18.8_Windows.zip', key: 'live.download', hint: 'live.zipHint',
-            sha256: 'b9fe5d7a739f9b87b787c39042d190399dfad7cebca7a280608b9b3778f94a33' },
+          { href: 'download/D11-Link_0.19.0_Setup.exe', key: 'live.setup', hint: 'live.setupHint',
+            sha256: '31b2474f4dfc97dd7f41e68caf5934d1d2b0b198a49bd724f71327d5330efa73' },
+          { href: 'download/D11-Link_0.19.0_Windows.zip', key: 'live.download', hint: 'live.zipHint',
+            sha256: '81e82dcee99375e79de3c13cf23bbf0b7673cb6222215c8980d16b917cee1a9e' },
         ],
       },
       // PC program D11 Link in its demo mode
