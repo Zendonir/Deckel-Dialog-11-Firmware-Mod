@@ -34,7 +34,7 @@ a { color: var(--accent); }
 code { font-size: .9em; }
 .mod { display: block; cursor: default; }
 .mod.on { border-color: var(--accent); }
-.mod .head { display: flex; gap: 12px; cursor: pointer; }
+.mod .head { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
 .mod .extra { margin-left: 28px; }
 .mod .extra:empty { display: none; }
 .level { display: block; margin-top: 8px; cursor: pointer; }
@@ -61,7 +61,13 @@ header h1 { padding-right: 90px; }
 .pcprog { margin-top: .8rem; }
 .pcprog a { display: inline-block; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 600; text-decoration: none; }
 .pcprog p { margin: .4rem 0; }
-.pcprog code { display: block; margin-bottom: .9rem; font-size: .75rem; overflow-wrap: anywhere; }
+.pcprog .files { display: flex; flex-wrap: wrap; gap: 8px; }
+.pcprog p { font-size: .85rem; }
+.pcprog summary { cursor: pointer; font-size: .85rem; color: var(--muted); }
+.pcprog code { display: block; margin: .4rem 0; font-size: .75rem; overflow-wrap: anywhere; }
 .msgs { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--line); }
 .msgs button { padding: 8px 14px; }
 select { max-width: 100%; }
+section > .hint { margin: 0 0 12px; }
+.pcprog { margin-left: 28px; }
+#eproms:not(:empty) { margin-bottom: 14px; }

@@ -39,7 +39,7 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
 | Live-Link: PC-Verbindung mit D11 Link, Version 0.17 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.3 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.4 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
@@ -156,6 +156,33 @@ Für die NSI 4.274B gibt es Live-Link und Baudratenerweiterung nicht. Ihre Firmw
 - Noch nicht an der Maschine geprüft. Zuerst nur lesen, dann ein kleines
   Testprogramm senden, Nachladen zuletzt.
 
+### D11 Link (PC-Programm)
+Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `d11-live.exe --demo`.
+
+- **Setup:** Startmenü und Browser-Verknüpfung, auf Wunsch als Windows-Dienst (startet mit
+  Windows, ohne Fenster und ohne Anmeldung) und mit den Daten einer bisherigen Version. Braucht
+  Administratorrechte. Unter Wine geprüft, an einem echten Windows-PC noch nicht.
+- **ZIP:** entpacken und `d11-live.exe` starten.
+- Nicht signiert: Windows kann beim ersten Start warnen; dann zuerst die Prüfsumme vergleichen.
+- Passt zu den Mods 0.14 bis 0.17; mit 0.13 ohne Maschinenparameter (KD7 bleibt dort stehen).
+  Achsmonitor und Einzelheiten zum 3D-Taster brauchen Mod 0.17. Maschinenparameter gehen auch mit
+  Original-EPROMs.
+
+| Version | Neu |
+|---|---|
+| 0.19.0 | Achsmonitor (Schleppabstand kalt und warm), Messprotokoll, Programme aus Bausteinen, Wiedereinstieg nach einem Abbruch, Werkzeuglänge und aktiven Nullpunkt übernehmen |
+| 0.18.8 | fragt auch beim Löschen nach, wenn die Steuerung die Anfrage verschluckt |
+| 0.18.7 | warnt, wenn das Senden abbrach und an der Steuerung vielleicht nur ein Teil steht |
+| 0.18.6 | Einlesen am Pult: weist auf Meldung 8202 hin, wenn es das Programm schon gibt |
+| 0.18.5 | bleibt bei erhöhter Baudrate, wenn an der Steuerung die DNC-Seite geöffnet wird |
+| 0.18.4 | fragt nach, wenn die Steuerung eine Anfrage verschluckt; wartende Aufträge bleiben stehen |
+| 0.18.3 | findet die Steuerung nach einem Abbruch schneller wieder |
+| 0.18.2 | abgebrochener Upload wird nicht mehr als halbes Programm gespeichert; Einstellungen überstehen einen Stromausfall |
+| 0.18 | Setup und Windows-Dienst |
+| 0.17 | 38400 und 57600 Baud als feste Rate |
+| 0.16 | hebt die Baudrate selbst an, mit Baudratentest |
+| 0.15 | Maschinenparameter im KD-Modus lesen und schreiben (KD7 „MP Transfer“) |
+
 ### Baudratenerweiterung
 - 38400 und 57600 Baud stehen auf der Seite KONFIG I/O zur Wahl, je Gerät, auf
   Kanal 1 und 2. Reihenfolge dort: … 4800, 38400, 9600, 19200, 57600. Die bisherigen
@@ -165,6 +192,9 @@ Für die NSI 4.274B gibt es Live-Link und Baudratenerweiterung nicht. Ihre Firmw
   genügen die beiden NSI-EPROMs.
 - Behebt nebenbei einen Fehler der Original-Firmware: Beim Senden ohne LSV2 (KD7,
   Auslesen) ging selten ein falsches Zeichen hinaus, bei schneller Leitung öfter.
+- Neu in 0.4: Riss bei erhöhter Rate die Leitung mitten in einer Übertragung ab, antwortete
+  die Steuerung danach auf jede Anfrage mit der Antwort auf die vorige. Bitte 0.2 und 0.3
+  ersetzen.
 - Neu in 0.3: Bei 57600 Baud konnte eine Übertragung mit Meldung 4119 „Kommunikation
   mit Bedienpult gestört“ abbrechen (im Emulator gesehen). Der Interrupt der
   Schnittstelle ließ dem Bedienpult zu wenig Zeit; gewöhnliche Zeichen nehmen jetzt

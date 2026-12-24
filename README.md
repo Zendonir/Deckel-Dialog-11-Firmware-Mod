@@ -150,6 +150,33 @@ Live link and baud rate extension do not exist for NSI 4.274B. Its firmware diff
 - Not yet tested on the machine. Read first, then send a small test program,
   drip feed last.
 
+### D11 Link (PC program)
+Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --demo`.
+
+- **Setup:** start menu and browser shortcut, as a Windows service if you like (starts with
+  Windows, no window, no user logged on), and with the data of a previous version. Needs
+  administrator rights. Tested under Wine, not yet on a real Windows PC.
+- **ZIP:** unpack and start `d11-live.exe`.
+- Not signed: Windows may warn at the first start; compare the checksum first.
+- Goes with the mods 0.14 to 0.17; with 0.13 without machine parameters (KD7 stops there). The axis
+  monitor and the 3D probe details need mod 0.17. Machine parameters also work with the original
+  EPROMs.
+
+| Version | New |
+|---|---|
+| 0.19.0 | axis monitor (following error cold and warm), measuring record, programs from elements, going on after an interruption, taking over the tool length and the active zero point |
+| 0.18.8 | also asks again when the control loses a delete request |
+| 0.18.7 | warns when sending broke off and perhaps only a part is at the control |
+| 0.18.6 | reading in at the panel: points to message 8202 when the program is already there |
+| 0.18.5 | stays at the raised baud rate when the DNC page is opened at the control |
+| 0.18.4 | asks again when the control loses a request; waiting jobs are kept |
+| 0.18.3 | finds the control again sooner after a break |
+| 0.18.2 | an upload that breaks off is no longer stored as half a program; settings survive a power failure |
+| 0.18 | setup and Windows service |
+| 0.17 | 38400 and 57600 baud as fixed rate |
+| 0.16 | raises the baud rate itself, with a baud rate test |
+| 0.15 | read and write machine parameters in KD mode (KD7 “MP Transfer”) |
+
 ### Baud rate extension
 - 38400 and 57600 baud can be chosen on the page KONFIG I/O, per device, on channel
   1 and 2. Order there: … 4800, 38400, 9600, 19200, 57600. The previous rates stay.

@@ -621,9 +621,9 @@
       download: {
         hint: 'live.downloadHint', messages: true,
         files: [
-          { href: 'download/D11-Link_0.19.0_Setup.exe', key: 'live.setup', hint: 'live.setupHint',
+          { href: 'download/D11-Link_0.19.0_Setup.exe', key: 'live.setup',
             sha256: '31b2474f4dfc97dd7f41e68caf5934d1d2b0b198a49bd724f71327d5330efa73' },
-          { href: 'download/D11-Link_0.19.0_Windows.zip', key: 'live.download', hint: 'live.zipHint',
+          { href: 'download/D11-Link_0.19.0_Windows.zip', key: 'live.download',
             sha256: '81e82dcee99375e79de3c13cf23bbf0b7673cb6222215c8980d16b917cee1a9e' },
         ],
       },

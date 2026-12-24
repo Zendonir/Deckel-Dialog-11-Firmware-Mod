@@ -50,7 +50,12 @@
       card.innerHTML = '<label class="head"><input type="checkbox"><div><div class="title"></div><div class="text"></div><div class="status"></div></div></label><div class="extra"></div>';
       card.querySelector('.title').textContent = m.title;
       card.querySelector('.text').textContent = m.text;
-      card.querySelector('.status').textContent = m.status;
+      card.querySelector('.status').textContent = m.status + ' · ';
+      const more = document.createElement('a');
+      more.href = `https://github.com/Zendonir/Deckel-Dialog-11-Firmware-Mod/blob/main/${I.lang === 'de' ? 'README.de.md' : 'README.md'}#${t('mod.' + m.id + '.anchor')}`;
+      more.target = '_blank'; more.rel = 'noopener';
+      more.textContent = t('mod.details');
+      card.querySelector('.status').append(more);
       const cb = card.querySelector('input');
       cb.checked = on;
       cb.addEventListener('change', () => {
@@ -59,13 +64,13 @@
       });
       const extra = card.querySelector('.extra');
       if (on && m.needsParams) { extra.appendChild(paramsBox()); extra.appendChild(targetBox()); }
-      if (m.download) card.appendChild(downloadBox(m.download));
+      if (m.download) card.appendChild(downloadBox(m.download, on));
       if (m.shots) card.appendChild(shotsBox(m));
       box.appendChild(card);
     }
   }
   // screenshots of what the mod shows (emulator), captions per language
-  function downloadBox(x) {
+  function downloadBox(x, on) {
     const d = document.createElement('div');
     d.className = 'pcprog';
     const note = (key) => {
@@ -74,16 +79,20 @@
       p.textContent = t(key);
       return p;
     };
+    const row = document.createElement('div'), sums = document.createElement('details'), head = document.createElement('summary');
+    row.className = 'files';
+    head.textContent = t('live.sums');
+    sums.append(head);
     for (const f of x.files) {
       const a = document.createElement('a');
       a.href = f.href; a.setAttribute('download', '');
       a.textContent = t(f.key);
       const h = document.createElement('code');
-      h.textContent = 'SHA-256: ' + f.sha256;
-      d.append(a, note(f.hint), h);
+      h.textContent = f.href.split('/').pop() + ': ' + f.sha256;
+      row.append(a); sums.append(h);
     }
-    d.append(note(x.hint));
-    if (x.messages) d.append(messagesBox());
+    d.append(row, note(x.hint), sums);
+    if (x.messages && on) d.append(messagesBox());
     return d;
   }
   // messages.tsv for D11 Link from the user's own NGE chips P and Q
