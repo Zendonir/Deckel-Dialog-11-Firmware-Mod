@@ -36,7 +36,7 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Parameter hardcoding | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
 | Parameter hardcoding | 4.274B | NPP chips A, B, C, D | statically: structure and ROM sums |
 | 3D probe: probing menu with zero, centre and rotation (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
-| Live link: PC connection with D11 Link, version 0.15 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Live link: PC connection with D11 Link, version 0.16 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Baud rate extension: 38400 and 57600 baud, version 0.4 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
@@ -135,9 +135,13 @@ Live link and baud rate extension do not exist for NSI 4.274B. Its firmware diff
 - Since 0.15 a job started at the panel (reading in, drip feed, reading out) is no
   longer lost when the PC is just asking. That happened with 0.14, above all beyond
   19200 baud; the operator had to cancel and start again.
+- New in 0.16: if a job was started at the panel at the very moment a question of the
+  PC was coming in, the NSI board could halt with message 4114 “Hardware-Fehler auf
+  NSI” (very rare, seen in the emulator with 0.15; the versions before have the same
+  weak spot). After that the PC got no answer any more. Please replace 0.15 and older.
 - Code at 0x9F000, hooks at 0x85A56, 0x80D32, 0x80D0E, 0x86F70, 0x8F392, 0x83552,
   since 0.15 also 0x80CB0, 0x80CD8, 0x94B36, 0x94B5E, 0x8EBA2, 0x8E4D4, 0x8EE58,
-  0x8F8E6, new checksum in the ROM header. The two EPROM images are identical to the verified
+  0x8F8E6, since 0.16 also 0x8EC98, 0x9279E, 0x935EA, new checksum in the ROM header. The two EPROM images are identical to the verified
   build of `emulator/d11/nsi_livelink.py`.
 - Not yet tested on the machine. Read first, then send a small test program,
   drip feed last.
