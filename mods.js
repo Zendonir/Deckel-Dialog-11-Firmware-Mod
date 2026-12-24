@@ -616,10 +616,10 @@
       download: {
         hint: 'live.downloadHint', messages: true,
         files: [
-          { href: 'download/D11-Link_0.18.4_Setup.exe', key: 'live.setup', hint: 'live.setupHint',
-            sha256: '84a5203b34c037eb17854a9dbc21ec1acdb38b232c14a8591ddd272b35c8f672' },
-          { href: 'download/D11-Link_0.18.4_Windows.zip', key: 'live.download', hint: 'live.zipHint',
-            sha256: '4e0f735c382cdc83e51e91e9baacdd47964eb8ca6fcbb4420e62969cd3c0e87b' },
+          { href: 'download/D11-Link_0.18.5_Setup.exe', key: 'live.setup', hint: 'live.setupHint',
+            sha256: 'cd5a92b9d4a3a3789c477ed73d7def4ff460c7679e1fbfcd115114634866975a' },
+          { href: 'download/D11-Link_0.18.5_Windows.zip', key: 'live.download', hint: 'live.zipHint',
+            sha256: '66ccafc3eb7db63e52017cf591ed680a8b84556001def03f1a750272444d181a' },
         ],
       },
       // PC program D11 Link in its demo mode
