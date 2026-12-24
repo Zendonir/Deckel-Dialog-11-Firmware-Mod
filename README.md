@@ -37,7 +37,7 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Parameter hardcoding | 4.274B | NPP chips A, B, C, D | statically: structure and ROM sums |
 | 3D probe: probing menu with zero, centre and rotation (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
 | Live link: PC connection with D11 Link, version 0.14 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
-| Baud rate extension: 38400 and 57600 baud, version 0.3 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Baud rate extension: 38400 and 57600 baud, version 0.4 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
@@ -147,6 +147,9 @@ Live link and baud rate extension do not exist for NSI 4.274B. Its firmware diff
   NSI EPROMs are enough for that.
 - Also fixes an error of the original firmware: when sending without LSV2 (KD7,
   output), a wrong character went out now and then, more often on a fast line.
+- New in 0.4: when the line broke in the middle of a transfer at a raised rate,
+  the control then answered every request with the answer to the one before.
+  Please replace 0.2 and 0.3.
 - New in 0.3: at 57600 baud a transfer could break off with message 4119
   “Kommunikation mit Bedienpult gestört” (seen in the emulator). The interrupt of the
   serial port left too little time for the operator panel; plain characters now take a

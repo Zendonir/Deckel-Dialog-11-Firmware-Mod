@@ -520,13 +520,13 @@
   const BAUD_TELE = { addr: 0x085a56, original: 0x3d51b7f8 };
   const BAUD = { code: 0x9fa00, hooks: [
     [0x085a56, 6, 0xdad922a1, 0x9fa00, '4ef9', ''],            // telegram check, passed on to the live link
-    [0x085908, 6, 0xe0cfbff5, 0x9fb76, '4eb9', ''],            // idle listener
-    [0x094f08, 6, 0x3495232a, 0x9fb64, '4eb9', ''],            // start
-    [0x094ad4, 10, 0x7150e0e4, 0x9fbc0, '4ef9', '4e714e71'],   // port setup
-    [0x09441a, 10, 0x56d9150b, 0x9fcde, '4ef9', '4e714e71'],   // 100 ms tick
-    [0x094e20, 8, 0x54e96cfb, 0x9fd7c, '4ef9', '4e71'],        // put into a send queue: store, then count
-    [0x095298, 6, 0x9da3f6fd, 0x9fcfa, '4ef9', ''],            // task switch
-    [0x0925ba, 8, 0x1319e333, 0x9fdae, '4ef9', '4e71'],        // interrupt: short way for plain characters
+    [0x085908, 6, 0xe0cfbff5, 0x9fb7e, '4eb9', ''],            // idle listener
+    [0x094f08, 6, 0x3495232a, 0x9fb6c, '4eb9', ''],            // start
+    [0x094ad4, 10, 0x7150e0e4, 0x9fbc8, '4ef9', '4e714e71'],   // port setup
+    [0x09441a, 10, 0x56d9150b, 0x9fce6, '4ef9', '4e714e71'],   // 100 ms tick
+    [0x094e20, 8, 0x54e96cfb, 0x9fd84, '4ef9', '4e71'],        // put into a send queue: store, then count
+    [0x095298, 6, 0x9da3f6fd, 0x9fd02, '4ef9', ''],            // task switch
+    [0x0925ba, 8, 0x1319e333, 0x9fdb6, '4ef9', '4e71'],        // interrupt: short way for plain characters
   ] };
   const BAUD_NPP = ['NPP_E', 'NPP_F', 'NPP_G', 'NPP_H'];
   const BAUD_MENU = {                                          // offsets in bank 0x080000
@@ -608,10 +608,10 @@
       download: {
         hint: 'live.downloadHint', messages: true,
         files: [
-          { href: 'download/D11-Link_0.18.2_Setup.exe', key: 'live.setup', hint: 'live.setupHint',
-            sha256: '6bbfc9c771f9a7edf003ccfb50f385ae188e8512ce2a50cce17a4f4a98a71365' },
-          { href: 'download/D11-Link_0.18.2_Windows.zip', key: 'live.download', hint: 'live.zipHint',
-            sha256: '04fd40c604921cbc0347e9866f14b6e6004e3b206989d5051abcbb388a52d864' },
+          { href: 'download/D11-Link_0.18.3_Setup.exe', key: 'live.setup', hint: 'live.setupHint',
+            sha256: '123c269a2e48efd7c6cfde3df69b7bfc86ac65bbf4d38cdf9aec3d6096193e90' },
+          { href: 'download/D11-Link_0.18.3_Windows.zip', key: 'live.download', hint: 'live.zipHint',
+            sha256: 'dfcab71b7b7c0769b295e184b1e4b860412f3b9dd92e4fa3d312416b68aa449b' },
         ],
       },
       // PC program D11 Link in its demo mode

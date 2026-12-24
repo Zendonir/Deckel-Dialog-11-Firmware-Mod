@@ -11,9 +11,9 @@ import argparse, base64, hashlib, json, re, subprocess
 from pathlib import Path
 
 HASH = {'nsi_live': '79c76fb424f7e197aad8b0600794475d69fb54c71d952811dedbbc49a5c00bbe',
-        'nsi_baud': '0cbcd51b80084e3ff7b347374213f9d4d61b72fd840418f647770d6e5527b64c'}
+        'nsi_baud': '115b3077caf684bc23c7d485a1a48d1564e4875a38ad2af008aa5c60915340d3'}
 LIVE_PINNED = 'a5014c9'          # live link mod V0.14
-BAUD_PINNED = '9e10d29'          # baud rate extension V0.3
+BAUD_PINNED = '61d353a'          # baud rate extension V0.4
 
 def main():
     p = argparse.ArgumentParser()
