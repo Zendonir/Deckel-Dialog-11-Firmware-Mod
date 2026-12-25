@@ -35,7 +35,7 @@
     'target.head': 'Ziel-Firmware:',
     'target.auto': 'automatisch ({0})',
     'target.unknown': 'noch unbekannt',
-    'needs.nsi4274': 'Live-Link und Baudrate gibt es nur für 7.07.',
+    'needs.only707': '3D-Taster, Live-Link und Baudrate gibt es nur für 7.07. Für 4.274B nur den Parameter-Mod wählen.',
 
     'params.upload': 'Parameterdatei hochladen',
     'params.uploadHint': 'TAP, PAR oder Textliste mit M-Nummern',
@@ -220,7 +220,7 @@
     'target.head': 'Target firmware:',
     'target.auto': 'automatic ({0})',
     'target.unknown': 'not known yet',
-    'needs.nsi4274': 'Live link and baud rate exist only for 7.07.',
+    'needs.only707': '3D probe, live link and baud rate exist only for 7.07. For 4.274B choose the parameter mod alone.',
 
     'params.upload': 'Upload parameter file',
     'params.uploadHint': 'TAP, PAR or text list with M numbers',

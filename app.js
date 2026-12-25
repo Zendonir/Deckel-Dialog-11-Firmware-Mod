@@ -275,8 +275,10 @@
         ul.appendChild(li);
       }
     }
-    if ((state.selected.has('live') || state.selected.has('baud')) && state.seenOther.some((s) => /^NSI 4\.274B/.test(s)) && !(state.chips.NSI_A && state.chips.NSI_B))
-      problems.push(t('needs.nsi4274'));
+    // All mods but the parameters are made for 7.07: never a package with both versions.
+    const others = [...state.selected].some((id) => id !== 'params');
+    const nsi4 = (state.selected.has('live') || state.selected.has('baud')) && state.seenOther.some((s) => /^NSI 4\.274B/.test(s)) && !(state.chips.NSI_A && state.chips.NSI_B);
+    if (others && (nsi4 || (state.selected.has('params') ? paramsVersion() : firmwareVersion()) === '4.274B')) { ready = false; problems.push(t('needs.only707')); }
     for (const p of problems) { const li = document.createElement('li'); li.className = 'bad'; li.textContent = p; ul.appendChild(li); }
     $('start').disabled = !ready;
     renderEproms();
