@@ -36,7 +36,7 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Mod | Firmware-Stand | Ändert | Prüfstand |
 |---|---|---|---|
 | Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
-| Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | statisch: Aufbau und ROM-Summen |
+| Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
 | Live-Link: PC-Verbindung mit D11 Link, Version 0.17 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.4 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
@@ -44,8 +44,8 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
 
-Für die NSI 4.274B gibt es Live-Link und Baudratenerweiterung nicht. Ihre Firmware weicht stark ab
-(nur rund 21 % gleiche Bytes) und braucht eine eigene Portierung.
+Für 4.274B gibt es Live-Link, Baudratenerweiterung und 3D-Taster nicht. Die Bytes weichen stark ab
+(NSI: nur rund 21 % gleich), das braucht eine eigene Portierung.
 
 ### Parameter-Hardcoding (KDEPR)
 - Die NPP liest beim Start mit **leerem CMOS** jeden fehlenden Maschinenparameter aus

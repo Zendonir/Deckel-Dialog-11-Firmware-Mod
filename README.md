@@ -34,7 +34,7 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Mod | Firmware | Changes | Checked |
 |---|---|---|---|
 | Parameter hardcoding | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
-| Parameter hardcoding | 4.274B | NPP chips A, B, C, D | statically: structure and ROM sums |
+| Parameter hardcoding | 4.274B | NPP chips A, B, C, D | in the emulator |
 | 3D probe: probing menu with zero, centre and rotation (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
 | Live link: PC connection with D11 Link, version 0.17 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Baud rate extension: 38400 and 57600 baud, version 0.4 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
@@ -42,8 +42,8 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
 
-Live link and baud rate extension do not exist for NSI 4.274B. Its firmware differs a lot (only about
-21 % identical bytes) and needs a separate port.
+Live link, baud rate extension and 3D probe do not exist for 4.274B. The bytes differ a lot (NSI: only
+about 21 % identical), so this needs a separate port.
 
 ### Parameter hardcoding (KDEPR)
 - At start-up with an **empty CMOS**, the NPP reads every missing machine parameter
