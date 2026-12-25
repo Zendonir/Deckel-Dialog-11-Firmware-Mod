@@ -170,6 +170,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
 
 | Version | Neu |
 |---|---|
+| 0.19.5 | Behebt Datenverlust mit Original-Firmware: Nullpunkte senden löschte den Nullpunktspeicher der Steuerung, ohne ihn neu schreiben zu können. Wird jetzt vorher abgewiesen. Mit 4.274B im Emulator geprüft |
 | 0.19.4 | Vorschau und Wiedereinstieg an der Originalfirmware im Emulator nachgemessen und berichtigt: Drehung und Ebenenwechsel, Spiegeln, `G59`, Kreise mit `R`, Zyklushöhen, gedrehter Grundnullpunkt. Warnt, wo die Steuerung anhalten würde. An der Maschine angehaltene Programme sind gegen Überschreiben und Löschen gesperrt. Nachladen: kürzere Pause, wiederholte Satznummern, Knopf zum Beenden |
 | 0.19.3 | Nachladen: Als Vorlauf zählt nur noch, was die Steuerung sicher abarbeiten kann. Ist die Maschine schneller als die Leitung, warnt D11 Link vorher; hat die Steuerung ohne Meldung angehalten, nennt es NC-Start. Wiedereinstieg: mit `G64` genaue Ecke an der Einstiegsstelle |
 | 0.19.2 | Schlichtgang und Gewinde aus Bausteinen laufen mit `G64` durch: kein Halt mitten an der fertigen Wand. Die Vorschau weist auf Programme mit vielen kurzen Sätzen ohne `G64` hin. Der Wiedereinstieg behält `G60`/`G64`. Verlauf und CSV: Zeiten aus dem Sommer waren im Winter eine Stunde falsch. Parametervergleich: Nummern, die auf mehreren Zeilen stehen, werden alle verglichen |
