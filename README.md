@@ -164,6 +164,7 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
 
 | Version | New |
 |---|---|
+| 0.19.4 | Preview and restart checked against the original firmware in the emulator and corrected: turned zero point with a change of plane, mirror, `G59`, arcs with `R`, levels of cycles, zero point turned at the machine. Warns where the control would stop. A program halted at the machine is protected against overwriting and deleting. Drip feed: shorter pause, repeating block numbers, button to end it |
 | 0.19.3 | Drip feed: the lead now counts only what the control can machine for certain. If the machine is faster than the line, D11 Link warns ahead; if the control stopped without a message, it points out NC start. Going on after an interruption: exact corner at the entry with `G64` |
 | 0.19.2 | Finishing passes and threads made from elements run through with `G64`: no stop in the middle of the finished wall. The preview points out programs of many short blocks without `G64`. Going on after an interruption keeps `G60`/`G64`. History and CSV: times of summer entries were one hour off in winter. Parameter comparison: numbers that stand on several lines are all compared |
 | 0.19.1 | **please replace 0.19.0.** Going on after an interruption: tool offsets `*n`, the speed after a tool change, G54 and subprograms are handled correctly or refused. Thread milling no longer moves below the thread depth. The history survives switching off in the middle of a program. Tools with a sub number (`TT1*2`) |
