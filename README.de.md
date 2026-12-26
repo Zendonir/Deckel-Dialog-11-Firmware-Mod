@@ -170,6 +170,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
 
 | Version | Neu |
 |---|---|
+| 0.19.7 | Lesen bei gestörter Leitung: Unvollständige Blöcke werden neu angefordert (4.274B wartete ohne Ende), eine von der Steuerung abgebrochene Ausgabe wird neu gelesen (Emulator) |
 | 0.19.6 | Übertragungen überstehen einzelne verlorene oder verfälschte Zeichen auf der Leitung: fehlende Pausen und wiederholte Quittungen ergänzt, für die Original-Firmware 7.07 und 4.274B und den Mod (Emulator). Eine nach einem Abbruch wartende Steuerung geht ohne Ausschalten wieder |
 | 0.19.5 | Behebt Datenverlust mit Original-Firmware: Nullpunkte senden löschte den Nullpunktspeicher der Steuerung, ohne ihn neu schreiben zu können. Wird jetzt vorher abgewiesen. Mit 4.274B im Emulator geprüft |
 | 0.19.4 | Vorschau und Wiedereinstieg an der Originalfirmware im Emulator nachgemessen und berichtigt: Drehung und Ebenenwechsel, Spiegeln, `G59`, Kreise mit `R`, Zyklushöhen, gedrehter Grundnullpunkt. Warnt, wo die Steuerung anhalten würde. An der Maschine angehaltene Programme sind gegen Überschreiben und Löschen gesperrt. Nachladen: kürzere Pause, wiederholte Satznummern, Knopf zum Beenden |
