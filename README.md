@@ -42,11 +42,12 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Baud rate extension: 38400 and 57600 baud, version 0.4 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Baud rate extension, version 0.4 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
 | More mods, version 0.1 (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver NGE only, calculating NPP only | tested in the emulator |
+| More mods, version 0.1 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver NGE only, calculating NPP only | tested in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
 
-All mods exist for 7.07 and 4.274B, "more mods" at present only for 7.07. The page recognises the version from your EPROMs.
+All mods exist for 7.07 and 4.274B. The page recognises the version from your EPROMs.
 Addresses named below are those of 7.07. The control does not report its free
 program memory with 4.274B: D11 Link cannot say beforehand there that a program is too large.
 
