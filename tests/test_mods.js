@@ -140,6 +140,15 @@ const EXPECT = {
       const b = M.modKdepr(Object.assign({}, chips, M.modProbe(chips).chips), tap.values, '7.07', lists).chips;
       for (const id of Object.keys(b)) assert.strictEqual(await M.sha256(a[id]), await M.sha256(b[id]), `order ${id}`);
       console.log('params + probe: order-independent');
+      // the two versions are independent: a mod needs only the chips of its version and refuses those of the other
+      const chipVersion = (id) => (/^(NPP|NSI|NGE)4_/.test(id) ? '4.274B' : '7.07');
+      for (const V of ['7.07', '4.274B']) {
+        const own = Object.fromEntries(Object.entries(chips).filter(([id]) => chipVersion(id) === V));
+        const build = (v) => [() => M.modKdepr(own, tap.values, v, lists), () => M.modProbe(own, v), () => M.modLive(own, v), () => M.modBaud(own, false, v)];
+        for (const f of build(V)) for (const id of Object.keys(f().chips)) assert.strictEqual(chipVersion(id), V);
+        for (const f of build(V === '7.07' ? '4.274B' : '7.07')) assert.throws(f);
+      }
+      console.log('7.07 and 4.274B: no mod touches or accepts chips of the other version');
       // every mix of mods: each chip holds the changes of exactly the mods chosen,
       // i.e. byte by byte the changes of every mod alone (checksums and filler aside)
       const got4 = {};
