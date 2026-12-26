@@ -37,8 +37,8 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Parameter hardcoding | 4.274B | NPP chips A, B, C, D | in the emulator |
 | 3D probe: probing menu with zero, centre and rotation (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
 | 3D probe (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
-| Live link: PC connection with D11 Link, version 0.17 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
-| Live link, version 0.17 (beta) | 4.274B | NSI chips A, B | in the emulator |
+| Live link: PC connection with D11 Link, version 0.18 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Live link, version 0.18 (beta) | 4.274B | NSI chips A, B | in the emulator |
 | Baud rate extension: 38400 and 57600 baud, version 0.4 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Baud rate extension, version 0.4 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
 
@@ -143,6 +143,13 @@ program memory with 4.274B: D11 Link cannot say beforehand there that a program 
   PC was coming in, the NSI board could halt with message 4114 “Hardware-Fehler auf
   NSI” (very rare, seen in the emulator with 0.15; the versions before have the same
   weak spot). After that the PC got no answer any more. Please replace 0.15 and older.
+- New in 0.18: a program that is halted at `M0` can no longer be deleted or overwritten from the PC
+  (up to 0.17 only D11 Link prevented that), and after a program was broken off at the control
+  sending and deleting work again at once. The mod also remembers the last message of the control, so
+  D11 Link (0.19.10) can tell when a program read in at the panel was not taken over (8202) or has a
+  wrong checksum (8102). On 4.274B the selected program can no longer be deleted or replaced from the
+  PC (as on 7.07): the next NC start would still have driven the old blocks. Select another program
+  first. Please replace 0.17 on 4.274B.
 - New in 0.17: two read-only questions, the following error of the axes (now and largest) and the
   softkey texts of the 3D probe menu. D11 Link 0.19 shows them as axis monitor and measuring record.
   Fixed: the speed S on the PC was only right with S in the first block of the program; now it is
@@ -162,12 +169,13 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
   administrator rights. Tested under Wine, not yet on a real Windows PC.
 - **ZIP:** unpack and start `d11-live.exe`.
 - Not signed: Windows may warn at the first start; compare the checksum first.
-- Goes with the mods 0.14 to 0.17; with 0.13 without machine parameters (KD7 stops there). The axis
-  monitor and the 3D probe details need mod 0.17. Machine parameters also work with the original
+- Goes with the mods 0.14 to 0.18; with 0.13 without machine parameters (KD7 stops there). The axis
+  monitor and the 3D probe details need mod 0.17 or later. Machine parameters also work with the original
   EPROMs.
 
 | Version | New |
 |---|---|
+| 0.19.10 | With live link 0.18: the log tells after reading in at the panel (DNC lokal) when the control did not take the program over (message 8202) or the checksum is wrong (8102). Delete messages at the control: 7.07 shows an old one again after each input, the log then names both possibilities. Clearer text when deleting is refused (emulator, 7.07 and 4.274B) |
 | 0.19.9 | Reading in with DNC lokal: note that message 8102 on the control means a damaged program (delete it there, transfer again) |
 | 0.19.8 | A lost end-of-transmission character is sent again: the control waited for it, and reading or sending broke off (emulator, 7.07 and 4.274B) |
 | 0.19.7 | Reading on a disturbed line: incomplete blocks are asked for again (4.274B waited for good), and an output that the control gives up is read again (emulator) |

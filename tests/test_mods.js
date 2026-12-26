@@ -9,8 +9,8 @@ const M = require('../mods.js');
 const P = require('../payloads.js');
 
 const EXPECT = {
-  // live link V0.17, same as emulator/d11/nsi_livelink.py (emulator-verified)
-  nsi_live: { NSI_A: '6b8af250adc60bade3f45652d4b22f8d2fafc4949a49fb52ff78e6c6b79ce61b', NSI_B: '914705cc93045534800cc3f2322bd1a7ed6fcf961f4e061d5567ce8c6865bba5' },
+  // live link V0.18, same as emulator/d11/nsi_livelink.py (emulator-verified)
+  nsi_live: { NSI_A: 'b2057ec47a489d34d62aa1936bec8bd3b2df5e88d20c2c22d015756440399b5c', NSI_B: 'c9fda2d29e59cf338f614390a7229b63ae74e80418459834d70da7fc5ff9eea7' },
   // baud rate extension V0.4, same as emulator/d11/nsi_baud.py: alone and on top of the live link
   baud_menu: {
     NPP_E: 'b112e6e0bb3055ce06ece136421104905a7462d172bd278ee04fb60bc64a81ea',
@@ -19,7 +19,7 @@ const EXPECT = {
     NPP_H: 'ec4b4661e35e34156a2fa482601a4725d15e57808395cbcc1a1f510fd3059f5d',
   },
   baud_alone: { NSI_A: 'd7287bb2f46d9d10635a00b2d3ff63de7afc4278f19384537c35421c6862f6c1', NSI_B: '96b644a00682c84fcdf632613e711c77a233c1636aca72a60b41601e928b9942' },
-  baud_live: { NSI_A: '57f1c659bc16e302dc19456f2340e0859c2250b9b96e38ed43b2a4815091cf79', NSI_B: 'f7524c089e65164e59c5393ea40a255c289c8f63b508ccb9daa38688dcdd4fb6' },
+  baud_live: { NSI_A: '5432a774fbeabe23a074ef4e1d2baaea309927bc3444720408f5ca3586588dbb', NSI_B: 'e0ca264bb04be41b460f72446fc14545371faa9a864e7650f4f022be2e80bbaa' },
   // emulator-verified build from FP2A00B1_7.06_4B092.TAP
   kdepr_4b092: {
     NPP_L: '5935eeb181abe144828dc00e4323f9e69d98e781c8584331efee824114a9ab75',

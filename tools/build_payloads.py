@@ -12,9 +12,9 @@ binutils; HASH4 pins the result). No original firmware bytes are embedded.
 import argparse, base64, hashlib, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
-HASH = {'nsi_live': '2cb9fbc73929a5762518d27b4942649ce059e15fa78409f8d3598a7b74da4c52',
+HASH = {'nsi_live': '9846b733854e6f80d9866725fa34d7520e799dc87cd410ae414882a8af728d19',
         'nsi_baud': '115b3077caf684bc23c7d485a1a48d1564e4875a38ad2af008aa5c60915340d3'}
-LIVE_PINNED = 'e51be59'          # live link mod V0.17
+LIVE_PINNED = '4cab12a'          # live link mod V0.18
 BAUD_PINNED = '61d353a'          # baud rate extension V0.4
 
 def main():

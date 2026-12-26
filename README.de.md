@@ -39,8 +39,8 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
 | 3D-Taster (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
-| Live-Link: PC-Verbindung mit D11 Link, Version 0.17 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Live-Link, Version 0.17 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
+| Live-Link: PC-Verbindung mit D11 Link, Version 0.18 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Live-Link, Version 0.18 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.4 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Baudratenerweiterung, Version 0.4 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
 
@@ -149,6 +149,13 @@ Programmspeicher nicht: D11 Link kann dort nicht vorab sagen, dass ein Programm 
   NSI“ stehen bleiben (sehr selten, im Emulator mit 0.15 gesehen; ältere Versionen haben
   dieselbe Schwachstelle). Danach bekam der PC keine Antwort mehr. 0.15 und älter
   bitte ersetzen.
+- Neu in 0.18: Ein bei `M0` angehaltenes Programm lässt sich vom PC weder löschen noch überschreiben
+  (bis 0.17 verhinderte das nur D11 Link), und nach einem Programmabbruch an der Steuerung gehen
+  Senden und Löschen sofort wieder. Der Mod merkt sich außerdem die letzte Meldung der Steuerung:
+  D11 Link (0.19.10) sagt damit, wenn ein am Pult eingelesenes Programm nicht übernommen wurde (8202)
+  oder die Prüfsumme nicht stimmt (8102). Auf 4.274B lässt sich das angewählte Programm vom PC nicht
+  mehr löschen oder ersetzen (wie auf 7.07): Der nächste NC-Start hätte noch die alten Sätze gefahren.
+  Vorher dort ein anderes Programm anwählen. Bitte 0.17 auf 4.274B ersetzen.
 - Neu in 0.17: zwei Abfragen nur zum Lesen, der Schleppabstand der Achsen (jetzt und größter) und die
   Softkey-Texte des 3D-Taster-Menüs. D11 Link 0.19 zeigt daraus Achsmonitor und Messprotokoll.
   Behoben: Die Drehzahl S am PC stimmte nur, wenn S im ersten Satz des Programms steht; jetzt ist es
@@ -168,12 +175,13 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
   Administratorrechte. Unter Wine geprüft, an einem echten Windows-PC noch nicht.
 - **ZIP:** entpacken und `d11-live.exe` starten.
 - Nicht signiert: Windows kann beim ersten Start warnen; dann zuerst die Prüfsumme vergleichen.
-- Passt zu den Mods 0.14 bis 0.17; mit 0.13 ohne Maschinenparameter (KD7 bleibt dort stehen).
-  Achsmonitor und Einzelheiten zum 3D-Taster brauchen Mod 0.17. Maschinenparameter gehen auch mit
+- Passt zu den Mods 0.14 bis 0.18; mit 0.13 ohne Maschinenparameter (KD7 bleibt dort stehen).
+  Achsmonitor und Einzelheiten zum 3D-Taster brauchen Mod 0.17 oder neuer. Maschinenparameter gehen auch mit
   Original-EPROMs.
 
 | Version | Neu |
 |---|---|
+| 0.19.10 | Mit Live-Link 0.18: Nach dem Einlesen am Pult (DNC lokal) steht im Protokoll, wenn die Steuerung das Programm nicht übernommen hat (Meldung 8202) oder die Prüfsumme falsch ist (8102). Meldungen am Pult löschen: 7.07 zeigt eine alte nach jedem Einlesen erneut, dann nennt das Protokoll beide Möglichkeiten. Klarerer Text, wenn Löschen abgelehnt wird (Emulator, 7.07 und 4.274B) |
 | 0.19.9 | Einlesen über DNC lokal: Hinweis, dass Meldung 8102 an der Steuerung ein fehlerhaftes Programm bedeutet (dort löschen, neu übertragen) |
 | 0.19.8 | Ein verlorenes Übertragungsende (EOT) wird noch einmal gesendet: Die Steuerung wartete darauf, Lesen oder Senden brach ab (Emulator, 7.07 und 4.274B) |
 | 0.19.7 | Lesen bei gestörter Leitung: Unvollständige Blöcke werden neu angefordert (4.274B wartete ohne Ende), eine von der Steuerung abgebrochene Ausgabe wird neu gelesen (Emulator) |
