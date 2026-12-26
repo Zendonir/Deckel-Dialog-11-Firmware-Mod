@@ -164,6 +164,7 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
 
 | Version | New |
 |---|---|
+| 0.19.6 | Transfers survive single lost or changed characters on the line: missing pauses and repeated acknowledgements added, for the original firmware 7.07 and 4.274B and for the mod (emulator). A control left waiting by an interrupted transfer works again without switching it off |
 | 0.19.5 | Fixes a data loss with the original firmware: sending zero points deleted the zero point memory of the control and could not write it again. Refused beforehand now. Checked with 4.274B in the emulator |
 | 0.19.4 | Preview and restart checked against the original firmware in the emulator and corrected: turned zero point with a change of plane, mirror, `G59`, arcs with `R`, levels of cycles, zero point turned at the machine. Warns where the control would stop. A program halted at the machine is protected against overwriting and deleting. Drip feed: shorter pause, repeating block numbers, button to end it |
 | 0.19.3 | Drip feed: the lead now counts only what the control can machine for certain. If the machine is faster than the line, D11 Link warns ahead; if the control stopped without a message, it points out NC start. Going on after an interruption: exact corner at the entry with `G64` |
