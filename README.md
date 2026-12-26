@@ -88,6 +88,8 @@ program memory with 4.274B: D11 Link cannot say beforehand there that a program 
 - Kreis: probe 3 points of a bore or boss. Both axes of the plane get their zero
   in the centre; the softkey shows the diameter through the probed points
   (stylus centre: add the stylus diameter for a bore).
+- New (2026-12-26): centre and diameter of the circle are rounded. Before, they were cut off:
+  the diameter was up to 0.005 mm too small, 0.002 mm on average.
 - Rotation: probe 2 points along an edge. Vertical spindle: edge in XY; horizontal
   spindle: edge in ZX (chosen from the larger of the Y and Z changes). The angle
   goes into the Preset as `W` (0.001 degree). The original firmware turns the

@@ -91,6 +91,8 @@ Programmspeicher nicht: D11 Link kann dort nicht vorab sagen, dass ein Programm 
   Ebene bekommen den Nullpunkt in der Mitte; der Softkey zeigt den Durchmesser
   durch die Antastpunkte (Tastermitte: bei einer Bohrung kommt der
   Tasterdurchmesser dazu).
+- Neu (2026-12-26): Mittelpunkt und Durchmesser des Kreises werden gerundet. Vorher wurde
+  abgeschnitten, der Durchmesser war dadurch bis 0,005 mm zu klein, im Mittel 0,002 mm.
 - Rotation: 2 Punkte entlang einer Kante antasten. Vertikalspindel: Kante in XY,
   Horizontalspindel: Kante in ZX (aus der größeren Änderung von Y und Z). Der
   Winkel geht als `W` in den Preset (0,001°). Die Original-Firmware dreht die
