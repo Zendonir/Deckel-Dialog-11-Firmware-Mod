@@ -164,6 +164,7 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
 
 | Version | New |
 |---|---|
+| 0.19.8 | A lost end-of-transmission character is sent again: the control waited for it, and reading or sending broke off (emulator, 7.07 and 4.274B) |
 | 0.19.7 | Reading on a disturbed line: incomplete blocks are asked for again (4.274B waited for good), and an output that the control gives up is read again (emulator) |
 | 0.19.6 | Transfers survive single lost or changed characters on the line: missing pauses and repeated acknowledgements added, for the original firmware 7.07 and 4.274B and for the mod (emulator). A control left waiting by an interrupted transfer works again without switching it off |
 | 0.19.5 | Fixes a data loss with the original firmware: sending zero points deleted the zero point memory of the control and could not write it again. Refused beforehand now. Checked with 4.274B in the emulator |

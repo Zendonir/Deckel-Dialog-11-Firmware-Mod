@@ -170,6 +170,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
 
 | Version | Neu |
 |---|---|
+| 0.19.8 | Ein verlorenes Übertragungsende (EOT) wird noch einmal gesendet: Die Steuerung wartete darauf, Lesen oder Senden brach ab (Emulator, 7.07 und 4.274B) |
 | 0.19.7 | Lesen bei gestörter Leitung: Unvollständige Blöcke werden neu angefordert (4.274B wartete ohne Ende), eine von der Steuerung abgebrochene Ausgabe wird neu gelesen (Emulator) |
 | 0.19.6 | Übertragungen überstehen einzelne verlorene oder verfälschte Zeichen auf der Leitung: fehlende Pausen und wiederholte Quittungen ergänzt, für die Original-Firmware 7.07 und 4.274B und den Mod (Emulator). Eine nach einem Abbruch wartende Steuerung geht ohne Ausschalten wieder |
 | 0.19.5 | Behebt Datenverlust mit Original-Firmware: Nullpunkte senden löschte den Nullpunktspeicher der Steuerung, ohne ihn neu schreiben zu können. Wird jetzt vorher abgewiesen. Mit 4.274B im Emulator geprüft |
