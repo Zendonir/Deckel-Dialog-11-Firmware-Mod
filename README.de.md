@@ -43,11 +43,12 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Live-Link, Version 0.18 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.4 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Baudratenerweiterung, Version 0.4 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
+| Weitere Mods, Version 0.1 (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
 
-Alle Mods gibt es für 7.07 und 4.274B. Die Seite erkennt den Stand an deinen EPROMs.
+Alle Mods gibt es für 7.07 und 4.274B, die weiteren Mods zurzeit nur für 7.07. Die Seite erkennt den Stand an deinen EPROMs.
 Die unten genannten Adressen gelten für 7.07. Mit 4.274B meldet die Steuerung ihren freien
 Programmspeicher nicht: D11 Link kann dort nicht vorab sagen, dass ein Programm zu groß ist.
 
@@ -230,6 +231,39 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
 
 Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/PC_LIVE_LINK_PROTOCOL.md`.
+
+### Weitere Mods
+Sieben kleine Mods, jeder einzeln wählbar und mit allen anderen mischbar. Sie laufen ohne PC.
+Seiten mit Anzeigen und Eingaben stehen im Info-Menü: Taste **Info**, dann blättert
+**Softkey 5** („Zusatz-anzeige“) von Seite zu Seite. **Softkey 8** ist die Funktion der Seite.
+Regeltoleranz, Endschalter und Verriegelungen werden von keinem dieser Mods geändert.
+
+- **Bildschirmschoner:** nach 10 Minuten ohne Taste, Bewegung, Meldung oder laufendes
+  Programm wird die Röhre dunkel. Ein kleiner Ausschnitt des Bildes wandert alle 15 s.
+  Jede Taste, jede Bewegung und jede Meldung holt das Bild zurück. Die Taste wirkt dabei
+  wie sonst auch.
+- **Fehlerschreiber:** zeichnet alle 20 ms Position und Schleppfehler auf. Bei den Meldungen
+  7101 bis 7106, 7205 und 7206 bleiben die 3 s davor und 1 s danach gespeichert, mit Programm
+  und Satz. Die Seite zeigt Tabelle und Kurve. Softkey 8 wechselt zwischen der Störung und den
+  laufenden Werten mit Spitzenwert.
+- **Meldungsspeicher:** die letzten 20 Meldungen mit Zeit seit dem Einschalten, Programm und Satz.
+  Eine wiederholte Meldung steht einmal da, mit Anzahl.
+- **Rechnen im Eingabefeld:** Rechnung eintippen, dann `=`. `X12.5+3/2=` wird zu `X14`.
+  Mit `+ - * /` und Klammern, Punkt vor Strich, Ergebnis mit 3 Nachkommastellen. Bei
+  Q-Parametern und ungültigen Rechnungen bleibt das `=` ein normales Zeichen.
+- **Fortschrittsanzeige:** eine Zeile im Programmlauf mit Anteil und Laufzeit. Beim ersten
+  Lauf folgt der Anteil der Stelle im Programmtext, ab dem zweiten der gemerkten Laufzeit,
+  dann auch mit Restzeit.
+- **Werkzeug-Standzeit:** zählt die Zeit im Vorschub (ohne Eilgang) je Werkzeug. Auf der Seite mit
+  Cursor auf/ab das Werkzeug wählen, Zahl und Enter setzen die Grenze in Minuten, Softkey 8
+  setzt die Zeit nach dem Wechsel auf 0.
+- **Programm am Pult erzeugen:** erst im Editor ein Programm öffnen, bis „N10“ in der
+  Eingabezeile steht. Dann Info, Softkey 5, Form mit Cursor links/rechts wählen, Maße eingeben,
+  Softkey 8. Die Steuerung schreibt die Sätze wie getippt; jede Taste hält das an. Mit „M30 am
+  Ende = 0“ lassen sich mehrere Formen hintereinander schreiben. Vor dem ersten Lauf wie
+  jedes neue Programm im Test und in der Luft prüfen.
+
+Der Bildschirmschoner braucht 2 EPROMs, das Rechnen 4, alle anderen dieselben 6.
 
 ## Sicherheit
 Experimentell, nicht an der Maschine geprüft. Original-EPROMs aufbewahren und

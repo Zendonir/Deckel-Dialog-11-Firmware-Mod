@@ -41,11 +41,12 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Live link, version 0.18 (beta) | 4.274B | NSI chips A, B | in the emulator |
 | Baud rate extension: 38400 and 57600 baud, version 0.4 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Baud rate extension, version 0.4 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
+| More mods, version 0.1 (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver NGE only, calculating NPP only | tested in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
 
-All mods exist for 7.07 and 4.274B. The page recognises the version from your EPROMs.
+All mods exist for 7.07 and 4.274B, "more mods" at present only for 7.07. The page recognises the version from your EPROMs.
 Addresses named below are those of 7.07. The control does not report its free
 program memory with 4.274B: D11 Link cannot say beforehand there that a program is too large.
 
@@ -224,6 +225,38 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
 
 Analysis and evidence: repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/PC_LIVE_LINK_PROTOCOL.md`.
+
+### More mods
+Seven small mods, each can be chosen alone and mixed with all others. They work without a PC.
+Pages with displays and inputs are in the Info menu: key **Info**, then **softkey 5**
+("Zusatz-anzeige") goes from page to page. **Softkey 8** is the function of the page. The texts
+on the control are German. None of these mods changes the following error limit, limit switches
+or interlocks.
+
+- **Screen saver:** after 10 minutes without a key, movement, message or running program the
+  tube goes dark. A small part of the picture wanders every 15 s. Any key, movement or message
+  brings the picture back. The key also does what it always does.
+- **Fault recorder:** records position and following error every 20 ms. With messages 7101 to
+  7106, 7205 and 7206 the 3 s before and 1 s after stay stored, with program and block. The page
+  shows a table and a curve. Softkey 8 changes between the fault and the running values with peak.
+- **Message log:** the last 20 messages with the time since power-on, program and block. A repeated
+  message is listed once, with the count.
+- **Calculate in the input field:** type the sum, then `=`. `X12.5+3/2=` becomes `X14`.
+  With `+ - * /` and brackets, result with 3 decimals. With Q parameters and invalid sums the
+  `=` stays an ordinary character.
+- **Progress display:** one line while a program runs, with share and running time. In the first run
+  the share follows the place in the program text, from the second on the remembered running time,
+  then also with the time left.
+- **Tool life:** counts the time at feed (without rapid) for each tool. On the page, cursor up/down
+  chooses the tool, a number and Enter set the limit in minutes, softkey 8 sets the time to 0
+  after a change.
+- **Create a program at the control:** first open a program in the editor until "N10" is in the
+  input line. Then Info, softkey 5, choose the form with cursor left/right, enter the dimensions,
+  softkey 8. The control writes the blocks as if typed; any key stops it. With "M30 am Ende = 0"
+  several forms can be written one after the other. Before the first run check it like any new
+  program, in test mode and in the air.
+
+The screen saver needs 2 EPROMs, calculating 4, all others the same 6.
 
 ## Safety
 Experimental, not tested on a machine. Keep the original EPROMs and back up the

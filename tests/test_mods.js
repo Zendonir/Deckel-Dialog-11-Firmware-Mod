@@ -124,6 +124,47 @@ const EXPECT = {
     assert.throws(() => M.modProbe(Object.assign({}, chips, r.chips)));
     console.log('probe matches the Python build', r.report);
   }
+  // additional mods: every selection, alone and on top of the others
+  for (const V of ['7.07', '4.274B']) {
+    if (!M.SETS[V].extra) { console.log(V, 'additional mods: not there yet'); continue; }
+    const x = M.SETS[V].extra, [G, H] = M.SETS[V].nge, K = M.SETS[V].kdepr;
+    const flat = (c) => { const nge = new Uint8Array(0x20000), npp = new Uint8Array(0x80000);
+      for (let i = 0; i < 0x10000; i++) { nge[2 * i] = c[H][i]; nge[2 * i + 1] = c[G][i]; }
+      K.forEach((id, k) => { for (let i = 0; i < 0x20000; i++) npp[4 * i + 3 - k] = c[id][i]; });
+      return { nge, npp }; };
+    const sum = (b, lo, hi) => { let s = 0; for (let i = lo; i < hi; i++) s = (s + b[i]) & 0xffff; return s; };
+    const probe = M.modProbe(chips, V).chips;
+    for (const [name, base] of [['original', {}], ['3D probe', probe]]) {
+      const src = Object.assign({}, chips, base), before = flat(src);
+      for (let mix = 1; mix < 1 << M.EXTRA.length; mix++) {
+        const sel = M.EXTRA.filter((_, i) => mix >> i & 1), r = M.modExtra(src, sel, V), now = flat(Object.assign({}, src, r.chips));
+        const need = new Set(sel.flatMap((id) => M.MODS.find((m) => m.id === id).chips[V]));
+        assert.deepStrictEqual(Object.keys(r.chips).sort(), [...need].sort(), sel.join('+'));
+        for (const c of ['nge', 'npp']) {
+          const used = need.has(c === 'nge' ? G : K[0]), names = used ? [c + '_base', ...sel.flatMap((id) => x.mods[id][c])] : [];
+          const ok = new Uint8Array(before[c].length);                       // places that may change
+          if (used) {
+            for (const [at, , b] of x[c].hooks) ok.fill(1, at, at + b.length / 2);
+            ok.fill(1, ...x[c].filler);
+            for (const n of names) { const code = M.b64(x.code[n].bin); ok.fill(1, x.code[n].at, x.code[n].at + code.length);
+              assert.ok(Buffer.from(code).equals(Buffer.from(now[c].subarray(x.code[n].at, x.code[n].at + code.length)))); }
+          }
+          for (let i = 0; i < ok.length; i++) if (!ok[i] && now[c][i] !== before[c][i]) assert.fail(`${sel} ${c} ${i.toString(16)}`);
+        }
+        assert.strictEqual(sum(now.nge, ...x.nge.sum), (now.nge[0x14] << 8) | now.nge[0x15]);
+        assert.strictEqual(sum(now.npp, 0, 0x80000), sum(before.npp, 0, 0x80000));
+        if (mix % 32 === 1) {
+          assert.throws(() => M.modExtra(Object.assign({}, src, r.chips), sel, V));     // twice
+          if (name === 'original' && r.chips[K[0]] && r.chips[G]) {                    // before or after the 3D probe mod
+            const a = M.modProbe(Object.assign({}, chips, r.chips), V).chips, b = M.modExtra(Object.assign({}, chips, probe), sel, V).chips;
+            for (const id of Object.keys(b)) assert.ok(Buffer.from(a[id]).equals(Buffer.from(b[id])), id);
+          }
+        }
+      }
+      console.log(V, 'additional mods on', name + ':', (1 << M.EXTRA.length) - 1, 'selections');
+    }
+    assert.throws(() => M.modExtra({}, ['saver'], V));
+  }
   if (process.env.D11_TAP) {
     const tap = M.parseTap(new Uint8Array(fs.readFileSync(process.env.D11_TAP)));
     for (const [key, lists] of [['kdepr_4b092_full', tap.lists]]) {
@@ -157,7 +198,7 @@ const EXPECT = {
         params: M.modKdepr(chips, tap.values, V, lists).chips, probe: M.modProbe(chips, V).chips, live: M.modLive(chips, V).chips,
         baud: M.modBaud(chips, false, V).chips,
       };
-      const ids = M.MODS.map((m) => m.id);
+      const ids = M.MODS.filter((m) => !m.extra).map((m) => m.id);
       assert.deepStrictEqual(ids, Object.keys(only));
       let n = 0;
       for (let mix = 1; mix < 16; mix++) {

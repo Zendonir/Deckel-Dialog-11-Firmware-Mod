@@ -496,6 +496,52 @@
     return { chips: out, report: { codeBytes: code.length, fillerBytes: fill, ngeCodeBytes: ncode.length, ngeFillerBytes: nfill } };
   }
 
+  // ---------------------------------------------------------------- additional mods (modules)
+  // Every module has a fixed place in the blank part of the ROM and a header.
+  // One small base per card looks which modules are there and calls them, so
+  // each can be chosen alone or with any other. `ids`: all chosen ones at once.
+  // Source: emulator/d11/extra/, tables: emulator/d11/extra_mods.py.
+  const EXTRA = ['saver', 'fault', 'msgs', 'calc', 'prog', 'life', 'form'];
+  function extraChips(v, ids) {
+    const m = ids.map((id) => v.extra.mods[id]);
+    return [].concat(m.some((x) => x.npp.length || x.page) ? v.kdepr : [], m.some((x) => x.nge.length) ? v.nge : []);
+  }
+  function modExtra(chips, ids, version) {
+    const v = SETS[version || V707], x = v.extra, need = extraChips(v, ids), [G, H] = v.nge, report = { modules: 0, bytes: 0 };
+    for (const id of need) if (!chips[id]) throw new Error(t('err.extraChips'));
+    const put = (bank, card, names, sum, target) => {
+      blankOrThrow(bank, [card.filler]);
+      for (const n of names) {
+        const c = x.code[n], code = b64(c.bin);
+        blankOrThrow(bank, [[c.at, c.at + code.length]]);
+        bank.set(code, c.at); report.modules++; report.bytes += code.length;
+      }
+      for (const [at, crc, bytes] of card.hooks) {
+        const b = unhex(bytes);
+        if (crc32(bank.subarray(at, at + b.length)) !== crc) throw new Error(t('err.extraHook'));
+        bank.set(b, at);
+      }
+      lowerFiller(bank, card.filler[0], (sum() - target) & 0xffff);
+      if (sum() !== target) throw new Error(t('err.compensate'));
+    };
+    const list = (k) => ids.flatMap((id) => x.mods[id][k]), out = {};
+    if (need.includes(G)) {
+      const nb = new Uint8Array(0x20000), g = chips[G], h = chips[H], n = x.nge, sum = () => sum16(nb, n.sum[0], n.sum[1]);
+      for (let i = 0; i < 0x10000; i++) { nb[2 * i] = h[i]; nb[2 * i + 1] = g[i]; }
+      const target = (nb[n.sumAt] << 8) | nb[n.sumAt + 1];
+      if (rd32(nb, 12) !== n.head || sum() !== target) throw new Error(t('err.extraHook'));
+      put(nb, n, ['nge_base'].concat(list('nge')), sum, target);
+      out[H] = new Uint8Array(0x10000); out[G] = new Uint8Array(0x10000);
+      for (let i = 0; i < 0x10000; i++) { out[H][i] = nb[2 * i]; out[G][i] = nb[2 * i + 1]; }
+    }
+    if (need.includes(v.kdepr[0])) {
+      const bank = nppBank(chips, v.kdepr), sum = () => sum16(bank, 0, NPP_BANK);
+      put(bank, x.npp, ['npp_base'].concat(list('npp')), sum, sum());
+      Object.assign(out, splitNpp(bank, v.kdepr));
+    }
+    return { chips: out, report };
+  }
+
   const NSI_BASE = 0x80000;
 
   // ---------------------------------------------------------------- mod: live link (D11 Link)
@@ -627,7 +673,7 @@
     [V707]: {
       kdepr: KDEPR_BANKS[V707].chips, nsi: ['NSI_A', 'NSI_B'], nge: ['NGE_G', 'NGE_H'], texts: ['NGE_P', 'NGE_Q'], baudNpp: BAUD_NPP,
       probe: PROBE, label: PROBE_NGE, live: Object.assign({ sum: 0xd937, bin: PAY.bin.nsi_live }, LIVE),
-      baud: Object.assign({ bin: PAY.bin.nsi_baud }, BAUD), tele: BAUD_TELE, menu: BAUD_MENU,
+      baud: Object.assign({ bin: PAY.bin.nsi_baud }, BAUD), tele: BAUD_TELE, menu: BAUD_MENU, extra: PAY.extra,
     },
     [V4274]: Object.assign({
       kdepr: KDEPR_BANKS[V4274].chips, nsi: ['NSI4_A', 'NSI4_B'], nge: ['NGE4_G', 'NGE4_H'], texts: ['NGE4_P', 'NGE4_Q'],
@@ -636,6 +682,7 @@
   };
 
   // ---------------------------------------------------------------- mod catalogue
+  const SHOTS = { saver: ['saver'], fault: ['fault'], msgs: ['msgs'], calc: ['calc'], prog: ['prog_line', 'prog_page'], life: ['life_page', 'life_warn'], form: ['form_page', 'form_editor'] };
   const chipsOf = (f) => Object.fromEntries(Object.entries(SETS).map(([v, x]) => [v, f(x)]));
   const MODS = [
     {
@@ -686,7 +733,14 @@
       shots: [{ src: 'img/baud/01_konfig_io.png', key: 'shot.baud.menu' },
         { get src() { return 'img/live/' + (I18N && I18N.lang === 'en' ? 'en/' : '') + '10_speed.png'; }, key: 'shot.live.speed' }],
     },
-  ];
+  ].concat(EXTRA.map((id) => ({
+    id, extra: true,
+    get title() { return t('mod.' + id + '.title'); },
+    get text() { return t('mod.' + id + '.text'); },
+    get status() { return t('mod.' + id + '.status'); },
+    chips: Object.fromEntries(Object.entries(SETS).filter(([, v]) => v.extra).map(([k, v]) => [k, extraChips(v, [id])])),
+    shots: SHOTS[id].map((n) => ({ src: 'img/extra/' + n + '.png', key: 'shot.extra.' + n })),
+  })));
 
   // ---------------------------------------------------------------- message texts for D11 Link
   // The NGE turns an internal message code into text with a table in chips
@@ -829,6 +883,6 @@
     return { data: out, copies: e.size / data.length, eprom: e };
   }
 
-  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, SETS, textChips, messageTable, zipStore, unzip, encode, hex };
+  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, modExtra, EXTRA, SETS, textChips, messageTable, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
