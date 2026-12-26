@@ -26,6 +26,17 @@
     '1ceeebdb479efd62f410f0bfd24dcb84f100c6872c87066add48aa39460ea823': { id: 'NPP4_B', board: 'NPP 4.274B', chip: 'B', ic: 'B', name: 'B.BIN', lane: 2 },
     '9e0145164dab684568122dbf7af2c2c7c943543d08079dca4dd7a2c19820004b': { id: 'NPP4_C', board: 'NPP 4.274B', chip: 'C', ic: 'C', name: 'C.BIN', lane: 1 },
     '8127cdaad552c08028aa272c7ce578c874ca84cd9bf77cd65b93ff25a3dc1d2c': { id: 'NPP4_D', board: 'NPP 4.274B', chip: 'D', ic: 'D', name: 'D.BIN', lane: 0 },
+    // V4.274B: NPP bank 0x180000..0x1FFFFF, NSI, NGE banks 0x100000 (G, H) and 0x180000 (P, Q: message texts, only read)
+    'b2cf9ae567020cbd1a44f3b8c5139a24801755231132f1bfb9923f198603f8ca': { id: 'NPP4_N', board: 'NPP 4.274B', chip: 'N', ic: 'N', name: 'N.BIN', lane: 3 },
+    'a4de1f4560418504b7bd01f23bf7f1aa04b341ad56d2e02cbabf2a9401879cec': { id: 'NPP4_O', board: 'NPP 4.274B', chip: 'O', ic: 'O', name: 'O.BIN', lane: 2 },
+    'eff6d66e52a20a9c07f4c52494a38bee43b3aad91f0ccaf87330f92c5962907e': { id: 'NPP4_P', board: 'NPP 4.274B', chip: 'P', ic: 'P', name: 'P.BIN', lane: 1 },
+    'ebcae4ea1918f678e55e548d868fb874d38fd8b7c989c221705942fd3be2f197': { id: 'NPP4_Q', board: 'NPP 4.274B', chip: 'Q', ic: 'Q', name: 'Q.BIN', lane: 0 },
+    '5d75f7b756e78e0959fdd471df20d6f0fb3007db3d551b51d7bd2167dd98c606': { id: 'NSI4_A', board: 'NSI 4.274B', chip: 'A', ic: 'A', name: 'A.BIN' },
+    'e8bb86489b445dc38dde70175d93c0fbfbb9a4db2815634db300a4c2cd84ebd7': { id: 'NSI4_B', board: 'NSI 4.274B', chip: 'B', ic: 'B', name: 'B.BIN' },
+    '6aa9ab8e826c40b947cf19aec9284c93493181d1d041c2712bff828dbce58270': { id: 'NGE4_G', board: 'NGE 4.274B', chip: 'G', ic: 'G', name: 'G.BIN' },
+    '77044e374745234863a603a711d4083a6483fce410411b9f9bb0c98c82371cbe': { id: 'NGE4_H', board: 'NGE 4.274B', chip: 'H', ic: 'H', name: 'H.BIN' },
+    '5c6b2cfc41b14dc8d6a812d9ecba9aed24d2617f0b1dc263d9fe052ce25fb3b3': { id: 'NGE4_P', board: 'NGE 4.274B', chip: 'P', ic: 'P', name: 'P.BIN' },
+    'f944ba4b57b56d59248b84916929cd3aacc38a218327c5a3fe6608dea3e116a3': { id: 'NGE4_Q', board: 'NGE 4.274B', chip: 'Q', ic: 'Q', name: 'Q.BIN' },
     // NSI-02 bank 0x80000..0x9FFFF: IC52B = even bytes, IC51A = odd bytes
     // NGE-01 bank 0x100000..0x11FFFF: IC18H = even bytes, IC17G = odd bytes
     'ebfddb58e2d759d14051ea261b31d044b6a96faffc4c66e930fee0e4d74ff891': { id: 'NGE_G', board: 'NGE-01 7.07', chip: 'G', ic: 'IC17', name: 'IC17G-44209-464-07.BIN' },
@@ -37,7 +48,10 @@
     '758a2fdf813853fe709007b8e6fcdbb0bb8043e7d530d09d6798a022369e3c47': { id: 'NSI_B', board: 'NSI-02 7.07', chip: 'B', ic: 'IC52', name: 'IC52B_44209-424-08.BIN' },
   };
   // other original 7.07 chips: recognised, not needed by any mod
-  const OTHER = { "0d776b0dd6cf1828a27d93823a35c46ff56bab6e8d94d1a7df936c0748cdd0a5": "NBP-02 IC10", "c3ffe70cecd9aa593b015b531b38917ece065f596da50eefc9a37358000c9cd6": "NGE-01 IC11N", "72a2fb7c34cd089641b16e48d5da55c062c12dae623169d183144d3696bed4ec": "NGE-01 IC12O", "d7ee04e2c3b8beea023c83009782d71ab2ba886c3213366d1554ee9d1567153d": "NGE-01 IC15I", "e8503bb5c6d978d6e8eae9fddc1d99660f78c8f2617cb0f890c2a820c996c330": "NGE-01 IC16K", "b38047130b88da1a70f47ae6462c1a960b66d4866a28ad00d180e49ea6bb58c3": "NGE-01 IC21C", "3a3923871761f893c6ca0c89c2fea281d49b43c9d69cad76b5d06dc5c25c6018": "NGE-01 IC22D", "40d1942f13e96bd2cb90962149fba2359f1c736d47acfb06a83afcceb0c8b382": "NGE-01 IC23A", "0156430a5e3bd5616831edd376297b360fd715d098640a142356a483c3b8f38d": "NGE-01 IC24B", "1b9027f2b49e437e2227ba7e11dfd65dbca38073c6d44ed82eda15812192e7ad": "NPC-01 ATAAW", "32bd01139cf9f83f7e04e1fd26eb0af1476c35bdb3f44fe56e96f0562d054fd3": "NPC-01 ATAAW", "7a7d5745211a96ab2a6ba50ee31c879d64ebacdb36b31e2822438b1aec1121f6": "NPC-01 IC12D12", "83fbe81f783ca67aa2fb386534c7112bce9e373c507e72044fb6bb7b0e18839d": "NPC-01 IC13D13", "77a96f4872b11465509fbc3f6f0dc7ec154e4713abe25a1a890eadb0a67dda53": "NPP-04 IC69C", "d2b7def959e3cbbb122de7c30d4b302f41f45f6460508494772adf3f354aeb10": "NPP-04 IC70A", "f58a359d4f2f42347348c83128e614a8fd1b2c34a06c257e572ac243e7d486c0": "NPP-04 IC71B", "3c3d81fb8932d20acdea66a347a5d9d278b251df8c11087f138fbb356d2cfc6c": "NPP-04 IC72D", "09f0b3a233435c6325c8e5f2d53d02fa99f2cf830fb33961bef4586456167221": "NRP-02 IC102A", "74751a69e7687b5dbec5ac9d892b72de8bbabd88a9014c4a4644597b666781ea": "NRP-02 IC103B", "514bc193e99e61f4341f5facdafd99bf23a34146deb3bb60174984a9fd6e0dd1": "NSI-02 IC53C", "a0c0ee79ec131cb5f6bc67959568a6149d93d112a1d6f47888fd700979e812fa": "NSI-02 IC54D", "c28f37db9407021237bced9048ec9c8218d380bbd13a3abc640129116b5a132c": "NGE 4.274B Chip A", "a7fd070c10c20b15f0e0d0850c79fb0b005b19d5f12db971628d7162ae430958": "NGE 4.274B Chip B", "53e67e2e7571cc0c673127d7c6c49eb414dde280cabd6bf0113aa54981feb4b8": "NGE 4.274B Chip C", "1abd99182ca37eb9fb21c40f31390a89603e71001ab611de85a5da086b06f789": "NGE 4.274B Chip D", "6aa9ab8e826c40b947cf19aec9284c93493181d1d041c2712bff828dbce58270": "NGE 4.274B Chip G", "77044e374745234863a603a711d4083a6483fce410411b9f9bb0c98c82371cbe": "NGE 4.274B Chip H", "2537c4594f49cf54bb12d4081ec324495579f94154522366cc48476fbd94ddfa": "NGE 4.274B Chip I", "98d72e5212ee0039a8a17891163233debf7a1143aa1d67b97a081f90c05698b4": "NGE 4.274B Chip K", "14e119fb045406415308b703d68cc7b978f68323386ed0fe51c91a725d31d62c": "NGE 4.274B Chip N", "f38eb113eacb725443d50adce2cfdb63a63fda40f287daf19be3f0ec7e3483b3": "NGE 4.274B Chip O", "5c6b2cfc41b14dc8d6a812d9ecba9aed24d2617f0b1dc263d9fe052ce25fb3b3": "NGE 4.274B Chip P", "f944ba4b57b56d59248b84916929cd3aacc38a218327c5a3fe6608dea3e116a3": "NGE 4.274B Chip Q", "d6de8978f0df8e7b60e88a996822635c24e0b323048eee06df8c077a22ea799c": "NPP 4.274B Chip E", "b639377a8b2899e12b37b945a627b17f84bb2bc544a8787ba55ff5586a1b1025": "NPP 4.274B Chip F", "aca4b1fd4b4fa41373fbf99c30164a6dcaee1772cb0af2e61163ac262594f099": "NPP 4.274B Chip G", "1e76c0a60dc0873d5edc6e4cd01fe7dcb62e172cd3b84537fe43a31a0385ed9e": "NPP 4.274B Chip H", "268f42c30169e0a3f5184327cb762428c2e12d2275057393a213e323a891160a": "NPP 4.274B Chip I", "772b469ec22941efdc3898945b57baa20fa804608384d3fc1ba021e4be9722dc": "NPP 4.274B Chip K", "4caa7fa6e488152e3cbe1e75c8064ddad572acdaa8333fd44d35a94f7ffcdc68": "NPP 4.274B Chip L", "287036643f379824f355be919e0b485428dfb9a76e44b43fe7f311cd728918b0": "NPP 4.274B Chip M", "b2cf9ae567020cbd1a44f3b8c5139a24801755231132f1bfb9923f198603f8ca": "NPP 4.274B Chip N", "a4de1f4560418504b7bd01f23bf7f1aa04b341ad56d2e02cbabf2a9401879cec": "NPP 4.274B Chip O", "eff6d66e52a20a9c07f4c52494a38bee43b3aad91f0ccaf87330f92c5962907e": "NPP 4.274B Chip P", "ebcae4ea1918f678e55e548d868fb874d38fd8b7c989c221705942fd3be2f197": "NPP 4.274B Chip Q", "0e7f8f4852469a561735c2a6184e567ffa189f6fb8acbcc9a43bd0924e99d783": "NRP 4.274B Chip A", "e1b5451009017d671245c59ccfc104a134b1e073e387a201a7f1e3587c2b6ecc": "NRP 4.274B Chip B", "2d98358675bec6949153664be93390db304a1565e370040c19051b5f26905c74": "NRP 4.274B Chip C", "9c26ebb2b59139e0ba3f93ab81170c0a2c0ba046020c8b9dc3ee77202d9a733a": "NRP 4.274B Chip D", "5d75f7b756e78e0959fdd471df20d6f0fb3007db3d551b51d7bd2167dd98c606": "NSI 4.274B Chip A", "e8bb86489b445dc38dde70175d93c0fbfbb9a4db2815634db300a4c2cd84ebd7": "NSI 4.274B Chip B", "bb3a2989bf116d91ce4350096a358c13ee317d1b9d42d1e52a5fd43dac89f990": "NSI 4.274B Chip C", "6863e60f416754041bf8e19f1360497d61af867e22fb2d5d85630e75af230987": "NSI 4.274B Chip D" };
+  const OTHER = { "6f30980984b7aa9c14fe2c6b6456b8da7f810a79eea29ffafcb193f773de8bd0": "NBP 4.274B", "6fa96e76da50d501b6ec05c3348060fac03771ccd3472fd57bdfd7e5722812a8": "NPC 4.274B Chip D12", "9d3676f906dfc65aec9692e5a67afe6c40279e57330e90429ff44db2a9ea3db8": "NPC 4.274B Chip D13", "0d776b0dd6cf1828a27d93823a35c46ff56bab6e8d94d1a7df936c0748cdd0a5": "NBP-02 IC10", "c3ffe70cecd9aa593b015b531b38917ece065f596da50eefc9a37358000c9cd6": "NGE-01 IC11N", "72a2fb7c34cd089641b16e48d5da55c062c12dae623169d183144d3696bed4ec": "NGE-01 IC12O", "d7ee04e2c3b8beea023c83009782d71ab2ba886c3213366d1554ee9d1567153d": "NGE-01 IC15I", "e8503bb5c6d978d6e8eae9fddc1d99660f78c8f2617cb0f890c2a820c996c330": "NGE-01 IC16K", "b38047130b88da1a70f47ae6462c1a960b66d4866a28ad00d180e49ea6bb58c3": "NGE-01 IC21C", "3a3923871761f893c6ca0c89c2fea281d49b43c9d69cad76b5d06dc5c25c6018": "NGE-01 IC22D", "40d1942f13e96bd2cb90962149fba2359f1c736d47acfb06a83afcceb0c8b382": "NGE-01 IC23A", "0156430a5e3bd5616831edd376297b360fd715d098640a142356a483c3b8f38d": "NGE-01 IC24B", "1b9027f2b49e437e2227ba7e11dfd65dbca38073c6d44ed82eda15812192e7ad": "NPC-01 ATAAW", "32bd01139cf9f83f7e04e1fd26eb0af1476c35bdb3f44fe56e96f0562d054fd3": "NPC-01 ATAAW", "7a7d5745211a96ab2a6ba50ee31c879d64ebacdb36b31e2822438b1aec1121f6": "NPC-01 IC12D12", "83fbe81f783ca67aa2fb386534c7112bce9e373c507e72044fb6bb7b0e18839d": "NPC-01 IC13D13", "77a96f4872b11465509fbc3f6f0dc7ec154e4713abe25a1a890eadb0a67dda53": "NPP-04 IC69C", "d2b7def959e3cbbb122de7c30d4b302f41f45f6460508494772adf3f354aeb10": "NPP-04 IC70A", "f58a359d4f2f42347348c83128e614a8fd1b2c34a06c257e572ac243e7d486c0": "NPP-04 IC71B", "3c3d81fb8932d20acdea66a347a5d9d278b251df8c11087f138fbb356d2cfc6c": "NPP-04 IC72D", "09f0b3a233435c6325c8e5f2d53d02fa99f2cf830fb33961bef4586456167221": "NRP-02 IC102A", "74751a69e7687b5dbec5ac9d892b72de8bbabd88a9014c4a4644597b666781ea": "NRP-02 IC103B", "514bc193e99e61f4341f5facdafd99bf23a34146deb3bb60174984a9fd6e0dd1": "NSI-02 IC53C", "a0c0ee79ec131cb5f6bc67959568a6149d93d112a1d6f47888fd700979e812fa": "NSI-02 IC54D", "c28f37db9407021237bced9048ec9c8218d380bbd13a3abc640129116b5a132c": "NGE 4.274B Chip A", "a7fd070c10c20b15f0e0d0850c79fb0b005b19d5f12db971628d7162ae430958": "NGE 4.274B Chip B", "53e67e2e7571cc0c673127d7c6c49eb414dde280cabd6bf0113aa54981feb4b8": "NGE 4.274B Chip C", "1abd99182ca37eb9fb21c40f31390a89603e71001ab611de85a5da086b06f789": "NGE 4.274B Chip D", "2537c4594f49cf54bb12d4081ec324495579f94154522366cc48476fbd94ddfa": "NGE 4.274B Chip I", "98d72e5212ee0039a8a17891163233debf7a1143aa1d67b97a081f90c05698b4": "NGE 4.274B Chip K", "14e119fb045406415308b703d68cc7b978f68323386ed0fe51c91a725d31d62c": "NGE 4.274B Chip N", "f38eb113eacb725443d50adce2cfdb63a63fda40f287daf19be3f0ec7e3483b3": "NGE 4.274B Chip O", "d6de8978f0df8e7b60e88a996822635c24e0b323048eee06df8c077a22ea799c": "NPP 4.274B Chip E", "b639377a8b2899e12b37b945a627b17f84bb2bc544a8787ba55ff5586a1b1025": "NPP 4.274B Chip F", "aca4b1fd4b4fa41373fbf99c30164a6dcaee1772cb0af2e61163ac262594f099": "NPP 4.274B Chip G", "1e76c0a60dc0873d5edc6e4cd01fe7dcb62e172cd3b84537fe43a31a0385ed9e": "NPP 4.274B Chip H", "268f42c30169e0a3f5184327cb762428c2e12d2275057393a213e323a891160a": "NPP 4.274B Chip I", "772b469ec22941efdc3898945b57baa20fa804608384d3fc1ba021e4be9722dc": "NPP 4.274B Chip K", "4caa7fa6e488152e3cbe1e75c8064ddad572acdaa8333fd44d35a94f7ffcdc68": "NPP 4.274B Chip L", "287036643f379824f355be919e0b485428dfb9a76e44b43fe7f311cd728918b0": "NPP 4.274B Chip M", "0e7f8f4852469a561735c2a6184e567ffa189f6fb8acbcc9a43bd0924e99d783": "NRP 4.274B Chip A", "e1b5451009017d671245c59ccfc104a134b1e073e387a201a7f1e3587c2b6ecc": "NRP 4.274B Chip B", "2d98358675bec6949153664be93390db304a1565e370040c19051b5f26905c74": "NRP 4.274B Chip C", "9c26ebb2b59139e0ba3f93ab81170c0a2c0ba046020c8b9dc3ee77202d9a733a": "NRP 4.274B Chip D", "bb3a2989bf116d91ce4350096a358c13ee317d1b9d42d1e52a5fd43dac89f990": "NSI 4.274B Chip C", "6863e60f416754041bf8e19f1360497d61af867e22fb2d5d85630e75af230987": "NSI 4.274B Chip D" };
+  // The two versions side by side: same jobs, other chips. Every mod below is
+  // one function with the numbers of the version (`SETS`).
+  const V707 = '7.07', V4274 = '4.274B';
   const BY_ID = {};
   for (const [h, k] of Object.entries(KNOWN)) BY_ID[k.id] = Object.assign({ sha256: h }, k);
 
@@ -96,8 +110,9 @@
   const NPP_BANK = 0x80000;
   const FILLER = [0x7f000, 0x80000];          // bank-relative tail of a 0xFF run
   const KDEPR_BANKS = {
-    '7.07':   { base: 0x100000, chips: ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M'] },
-    '4.274B': { base: 0x000000, chips: ['NPP4_A', 'NPP4_B', 'NPP4_C', 'NPP4_D'] },
+    '7.07':   { base: 0x100000, chips: ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M'], room: 0x7f000 },
+    // 0x7E000..0x7EFFF: 3D probe
+    '4.274B': { base: 0x000000, chips: ['NPP4_A', 'NPP4_B', 'NPP4_C', 'NPP4_D'], room: 0x7e000 },
   };
 
   function nppBank(chips, ids) {
@@ -195,10 +210,10 @@
   }
   // Rebuilt blocks go into the 0xFF run that ends with FILLER, from 0x70000
   // at the earliest (7.07: 0x70000, as verified in the emulator; 4.274B: 0x7BA50).
-  function relocate(bank, base, head, grown) {
-    let lo = FILLER[0];
+  function relocate(bank, base, head, grown, room) {
+    let lo = room;
     while (lo > 0 && bank[lo - 1] === 0xff) lo--;
-    const RELOC = [Math.max(0x70000, ((lo + 0xf) & ~0xf) + 0x10), FILLER[0]];
+    const RELOC = [Math.max(0x70000, ((lo + 0xf) & ~0xf) + 0x10), room];
     let at = RELOC[0];
     const moved = [];
     for (let e = head + 0x1c; rd32(bank, e + 0x14) === 0x4e494cff; e += 0x18) {
@@ -288,7 +303,7 @@
       if (diff) { bank.set(val, p + 4); rep.changed++; } else rep.same++;
     }
     if (rep.errors.length) throw new Error(t('err.values', rep.errors.join('\n')));
-    if (Object.keys(grown).length) { rep.grown = relocate(bank, cfg.base, found.head, grown); rep.changed += rep.grown.length; }
+    if (Object.keys(grown).length) { rep.grown = relocate(bank, cfg.base, found.head, grown, cfg.room); rep.changed += rep.grown.length; }
     let need = (sum16(bank, 0, NPP_BANK) - target) & 0xffff, q = FILLER[0];
     while (need) { const k = Math.min(need, 0xff); bank[q++] = 0xff - k; need -= k; }
     if (sum16(bank, 0, NPP_BANK) !== target) throw new Error(t('err.compensate'));
@@ -296,7 +311,7 @@
     return { chips: splitNpp(bank, cfg.chips), report: rep };
   }
 
-  // ---------------------------------------------------------------- mod: 3D probe menu (7.07)
+  // ---------------------------------------------------------------- mod: 3D probe menu
   // Manual main menu (BA 1): softkey 4 "Antasten 3D-Taster" opens a softkey
   // line X/Y/Z Null, X/Y/Z Rotation, Nullpunkt Loeschen, zurueck.
   // NPP: hook in the key intake 0x1050A6; code 0x168000, filler 0x16F000 (bank
@@ -305,7 +320,8 @@
   // NGE: the labels come from a hook on the text lookup call 0x10530C of the
   // softkey bar; code 0x118000, filler 0x11C000 (bank 0x100000, chips G/H).
   // Source: Deckel-Dialog-11-Reverse-Engineering emulator/d11/npp_probe_menu.s,
-  // nge_probe_text.s, builder npp_probe_patch.py (emulator-verified).
+  // nge_probe_text.s, builders npp_probe_patch.py (7.07, numbers above) and
+  // v4274_mods.py (4.274B, numbers in payloads.js).
   const PROBE = { hook: 0x050a6, code: 0x68000, filler: [0x6f000, 0x70000],
     old: '4a1466064a2c0001670e', jump: '4ef9001680004e714e71',
     bin: '0c793d7b0047c0006700001c41f90047c000702b429851c8fffc6100024433fc' +
@@ -442,38 +458,40 @@
   function blankOrThrow(bank, areas) {
     for (const [lo, hi] of areas) for (let p = lo; p < hi; p++) if (bank[p] !== 0xff) throw new Error(t('err.filler'));
   }
-  function modProbe(chips) {
-    const ids = KDEPR_BANKS['7.07'].chips;
-    for (const id of ids.concat(['NGE_G', 'NGE_H'])) if (!chips[id]) throw new Error(t('err.probeChips'));
+  const is = (now, x) => (x.old ? hex(now) === x.old : crc32(now) === x.crc);
+  const own = (x) => (/^[0-9a-f]+$/.test(x) ? unhex(x) : b64(x));
+  function modProbe(chips, version) {
+    const v = SETS[version || V707], { probe, label } = v, ids = v.kdepr, [G, H] = v.nge;
+    for (const id of ids.concat(v.nge)) if (!chips[id]) throw new Error(t('err.probeChips'));
     // NPP
     const bank = nppBank(chips, ids), target = sum16(bank, 0, NPP_BANK);
-    const cur = hex(bank.subarray(PROBE.hook, PROBE.hook + 10));
-    if (cur === PROBE.jump) throw new Error(t('err.probeTwice'));
-    if (cur !== PROBE.old) throw new Error(t('err.probeHook'));
-    const code = unhex(PROBE.bin);
-    blankOrThrow(bank, [[PROBE.code, PROBE.code + code.length], PROBE.filler]);
-    bank.set(code, PROBE.code);
-    bank.set(unhex(PROBE.jump), PROBE.hook);
-    const fill = lowerFiller(bank, PROBE.filler[0], (sum16(bank, 0, NPP_BANK) - target) & 0xffff);
+    const cur = bank.slice(probe.hook, probe.hook + 10);
+    if (hex(cur) === probe.jump) throw new Error(t('err.probeTwice'));
+    if (!is(cur, probe)) throw new Error(t('err.probeHook'));
+    const code = own(probe.bin);
+    blankOrThrow(bank, [[probe.code, probe.code + code.length], probe.filler]);
+    bank.set(code, probe.code);
+    bank.set(unhex(probe.jump), probe.hook);
+    const fill = lowerFiller(bank, probe.filler[0], (sum16(bank, 0, NPP_BANK) - target) & 0xffff);
     if (sum16(bank, 0, NPP_BANK) !== target) throw new Error(t('err.compensate'));
     // NGE: H even, G odd
-    const g = chips.NGE_G, h = chips.NGE_H, nb = new Uint8Array(0x20000);
+    const g = chips[G], h = chips[H], nb = new Uint8Array(0x20000);
     for (let i = 0; i < 0x10000; i++) { nb[2 * i] = h[i]; nb[2 * i + 1] = g[i]; }
-    const nsum = () => sum16(nb, PROBE_NGE.sum[0], PROBE_NGE.sum[1]);
-    const ntarget = (nb[PROBE_NGE.sumAt] << 8) | nb[PROBE_NGE.sumAt + 1];
-    if (rd32(nb, 12) !== PROBE_NGE.head || nsum() !== ntarget) throw new Error(t('err.probeNge'));
-    const call = hex(nb.subarray(PROBE_NGE.call, PROBE_NGE.call + 6));
-    if (call === PROBE_NGE.jump) throw new Error(t('err.probeTwice'));
-    if (call !== PROBE_NGE.old) throw new Error(t('err.probeNge'));
-    const ncode = unhex(PROBE_NGE.bin);
-    blankOrThrow(nb, [[PROBE_NGE.code, PROBE_NGE.code + ncode.length], PROBE_NGE.filler]);
-    nb.set(ncode, PROBE_NGE.code);
-    nb.set(unhex(PROBE_NGE.jump), PROBE_NGE.call);
-    const nfill = lowerFiller(nb, PROBE_NGE.filler[0], (nsum() - ntarget) & 0xffff);
+    const nsum = () => sum16(nb, label.sum[0], label.sum[1]);
+    const ntarget = (nb[label.sumAt] << 8) | nb[label.sumAt + 1];
+    if (rd32(nb, 12) !== label.head || nsum() !== ntarget) throw new Error(t('err.probeNge'));
+    const call = nb.slice(label.call, label.call + 6);
+    if (hex(call) === label.jump) throw new Error(t('err.probeTwice'));
+    if (!is(call, label)) throw new Error(t('err.probeNge'));
+    const ncode = own(label.bin);
+    blankOrThrow(nb, [[label.code, label.code + ncode.length], label.filler]);
+    nb.set(ncode, label.code);
+    nb.set(unhex(label.jump), label.call);
+    const nfill = lowerFiller(nb, label.filler[0], (nsum() - ntarget) & 0xffff);
     if (nsum() !== ntarget) throw new Error(t('err.compensate'));
     const out = splitNpp(bank, ids);
-    out.NGE_H = new Uint8Array(0x10000); out.NGE_G = new Uint8Array(0x10000);
-    for (let i = 0; i < 0x10000; i++) { out.NGE_H[i] = nb[2 * i]; out.NGE_G[i] = nb[2 * i + 1]; }
+    out[H] = new Uint8Array(0x10000); out[G] = new Uint8Array(0x10000);
+    for (let i = 0; i < 0x10000; i++) { out[H][i] = nb[2 * i]; out[G][i] = nb[2 * i + 1]; }
     return { chips: out, report: { codeBytes: code.length, fillerBytes: fill, ngeCodeBytes: ncode.length, ngeFillerBytes: nfill } };
   }
 
@@ -503,8 +521,8 @@
     [0x085914, 6, 0x8706f465, 0x9f32c, '4eb9', ''],            // waiting for a character: following error (R AX)
     [0x08e7e8, 6, 0x8706f465, 0x9f32c, '4eb9', ''],            // the same within a transmission
   ] };
-  function nsiHooks(chips, payload, mod, sumOk) {
-    const a = chips.NSI_A, b = chips.NSI_B, bank = new Uint8Array(0x20000);
+  function nsiHooks(chips, payload, mod, sumOk, [A, B]) {
+    const a = chips[A], b = chips[B], bank = new Uint8Array(0x20000);
     for (let i = 0; i < 0x10000; i++) { bank[2 * i] = b[i]; bank[2 * i + 1] = a[i]; }
     const start = rd32(bank, 12), end = rd32(bank, 16), sum = () => sum16(bank, start - NSI_BASE, end - NSI_BASE + 1);
     if (start !== 0x80020 || end !== 0x9ffff || !sumOk((bank[20] << 8) | bank[21], sum)) throw new Error(t('err.nsiHead'));
@@ -520,9 +538,13 @@
     bank[20] = s >> 8; bank[21] = s & 0xff;
     const oa = new Uint8Array(0x10000), ob = new Uint8Array(0x10000);
     for (let i = 0; i < 0x10000; i++) { ob[i] = bank[2 * i]; oa[i] = bank[2 * i + 1]; }
-    return { chips: { NSI_A: oa, NSI_B: ob }, report: { payloadBytes: payload.length, checksum: s.toString(16).toUpperCase().padStart(4, '0') } };
+    return { chips: { [A]: oa, [B]: ob }, report: { payloadBytes: payload.length, checksum: s.toString(16).toUpperCase().padStart(4, '0') } };
   }
-  const modLive = (chips, payload) => nsiHooks(chips, payload, LIVE, (stored) => stored === 0xd937);
+  // `sum`: the checksum of the original: only on an unchanged NSI
+  function modLive(chips, version) {
+    const v = SETS[version || V707];
+    return nsiHooks(chips, b64(v.live.bin), v.live, (stored) => stored === v.live.sum, v.nsi);
+  }
 
   // ---------------------------------------------------------------- mod: baud rate extension
   // Works alone and on top of every other mod. NSI: the two rates themselves,
@@ -562,43 +584,65 @@
     dead: [0x8d25, 0x8d26, 0x8d27, 0x8d28, 0x8d29, 0x8d47, 0x8d48],    // unused bytes: raise the sum
     padding: [0x8cde, 0x8cdf, 0x8d61, 0x8d62, 0x8d63],                 // 0xFF between functions: lower it
   };
-  function modBaudMenu(chips) {
-    for (const id of BAUD_NPP) if (!chips[id]) throw new Error(t('err.baudChips'));
-    const bank = nppBank(chips, BAUD_NPP), target = sum16(bank, 0, NPP_BANK);
-    for (const [at, crc, bytes] of BAUD_MENU.patch) {
+  function modBaudMenu(chips, version) {
+    const v = SETS[version], menu = v.menu, ids = v.baudNpp;
+    for (const id of ids) if (!chips[id]) throw new Error(t('err.baudChips'));
+    const bank = nppBank(chips, ids), target = sum16(bank, 0, NPP_BANK);
+    for (const [at, crc, bytes] of menu.patch) {
       const b = unhex(bytes);
       if (crc32(bank.subarray(at, at + b.length)) !== crc) throw new Error(t('err.baudMenu'));
       bank.set(b, at);
     }
-    for (const a of BAUD_MENU.padding) if (bank[a] !== 0xff) throw new Error(t('err.baudMenu'));
+    if (menu.filler) {                                          // blank tail of the bank: only lowers the sum
+      blankOrThrow(bank, [menu.filler]);
+      lowerFiller(bank, menu.filler[0], (sum16(bank, 0, NPP_BANK) - target) & 0xffff);
+      if (sum16(bank, 0, NPP_BANK) !== target) throw new Error(t('err.compensate'));
+      return splitNpp(bank, ids);
+    }
+    for (const a of menu.padding) if (bank[a] !== 0xff) throw new Error(t('err.baudMenu'));
     let need = (target - sum16(bank, 0, NPP_BANK)) & 0xffff;
     if (need < 0x8000) {
-      for (const a of BAUD_MENU.dead) { const k = Math.min(need, 255 - bank[a]); bank[a] += k; need -= k; }
+      for (const a of menu.dead) { const k = Math.min(need, 255 - bank[a]); bank[a] += k; need -= k; }
     } else {
       need = 0x10000 - need;
-      for (const a of BAUD_MENU.padding) { const k = Math.min(need, 255); bank[a] -= k; need -= k; }
+      for (const a of menu.padding) { const k = Math.min(need, 255); bank[a] -= k; need -= k; }
     }
     if (sum16(bank, 0, NPP_BANK) !== target) throw new Error(t('err.compensate'));
-    return splitNpp(bank, BAUD_NPP);
+    return splitNpp(bank, ids);
   }
   // chips: originals, or the result of other mods; `live`: the live link is in it
-  function modBaud(chips, payload, live) {
-    const a = chips.NSI_A, b = chips.NSI_B, at = (BAUD_TELE.addr - NSI_BASE) / 2;
+  function modBaud(chips, live, version) {
+    const v = SETS[version || V707], [a, b] = v.nsi.map((id) => chips[id]), { baud, tele } = v, at = (tele.addr - NSI_BASE) / 2;
     const now = crc32(Uint8Array.from([0, 1, 2].flatMap((i) => [b[at + i], a[at + i]])));
-    if (live ? now === BAUD_TELE.original : now !== BAUD_TELE.original) throw new Error(t('err.nsiHook'));
-    const mod = { code: BAUD.code, hooks: BAUD.hooks.filter((h) => live || h[0] !== BAUD_TELE.addr) };
-    const r = nsiHooks(chips, payload, mod, (stored, sum) => stored === sum());
-    return { chips: Object.assign(r.chips, modBaudMenu(chips)), report: r.report };
+    if (live ? now === tele.original : now !== tele.original) throw new Error(t('err.nsiHook'));
+    const mod = { code: baud.code, hooks: baud.hooks.filter((h) => live || h[0] !== tele.addr) };
+    const r = nsiHooks(chips, b64(baud.bin), mod, (stored, sum) => stored === sum(), v.nsi);
+    return { chips: Object.assign(r.chips, modBaudMenu(chips, version || V707)), report: r.report };
   }
 
+  // ---------------------------------------------------------------- numbers of the two versions
+  const PAY = root.D11Payloads || (typeof require === 'function' ? require('./payloads.js') : null);
+  const SETS = {
+    [V707]: {
+      kdepr: KDEPR_BANKS[V707].chips, nsi: ['NSI_A', 'NSI_B'], nge: ['NGE_G', 'NGE_H'], texts: ['NGE_P', 'NGE_Q'], baudNpp: BAUD_NPP,
+      probe: PROBE, label: PROBE_NGE, live: Object.assign({ sum: 0xd937, bin: PAY.bin.nsi_live }, LIVE),
+      baud: Object.assign({ bin: PAY.bin.nsi_baud }, BAUD), tele: BAUD_TELE, menu: BAUD_MENU,
+    },
+    [V4274]: Object.assign({
+      kdepr: KDEPR_BANKS[V4274].chips, nsi: ['NSI4_A', 'NSI4_B'], nge: ['NGE4_G', 'NGE4_H'], texts: ['NGE4_P', 'NGE4_Q'],
+      baudNpp: ['NPP4_N', 'NPP4_O', 'NPP4_P', 'NPP4_Q'],
+    }, PAY.v4274),
+  };
+
   // ---------------------------------------------------------------- mod catalogue
+  const chipsOf = (f) => Object.fromEntries(Object.entries(SETS).map(([v, x]) => [v, f(x)]));
   const MODS = [
     {
       id: 'params',
       get title() { return t('mod.params.title'); },
       get text() { return t('mod.params.text'); },
       get status() { return t('mod.params.status'); },
-      chips: { '7.07': ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M'], '4.274B': ['NPP4_A', 'NPP4_B', 'NPP4_C', 'NPP4_D'] },
+      chips: chipsOf((v) => v.kdepr),
       needsParams: true,
     },
     {
@@ -606,7 +650,7 @@
       get title() { return t('mod.probe.title'); },
       get text() { return t('mod.probe.text'); },
       get status() { return t('mod.probe.status'); },
-      chips: { '7.07': ['NPP_I', 'NPP_K', 'NPP_L', 'NPP_M', 'NGE_G', 'NGE_H'] },
+      chips: chipsOf((v) => v.kdepr.concat(v.nge)),
       // emulator screenshots (owner machine data, after the reference travel)
       shots: ['01_main', '02_menu', '03_null', '04_mitte_p2', '05_mitte', '06_kreis_p3',
         '07_kreis', '08_rot_xy', '09_rot_zx', '10_zu_kurz', '11_prog_g17', '12_prog_g18']
@@ -617,7 +661,7 @@
       get title() { return t('mod.live.title'); },
       get text() { return t('mod.live.text'); },
       get status() { return t('mod.live.status'); },
-      chips: { '7.07': ['NSI_A', 'NSI_B'] },
+      chips: chipsOf((v) => v.nsi),
       download: {
         hint: 'live.downloadHint', messages: true,
         files: [
@@ -637,7 +681,7 @@
       get title() { return t('mod.baud.title'); },
       get text() { return t('mod.baud.text'); },
       get status() { return t('mod.baud.status'); },
-      chips: { '7.07': ['NPP_E', 'NPP_F', 'NPP_G', 'NPP_H', 'NSI_A', 'NSI_B'] },
+      chips: chipsOf((v) => v.baudNpp.concat(v.nsi)),
       shots: [{ src: 'img/baud/01_konfig_io.png', key: 'shot.baud.menu' },
         { get src() { return 'img/live/' + (I18N && I18N.lang === 'en' ? 'en/' : '') + '10_speed.png'; }, key: 'shot.live.speed' }],
     },
@@ -649,12 +693,17 @@
   // text pieces) -> piece (length, characters). Output: one line per code,
   // `hex code TAB text`, the file messages.tsv of D11 Link. Made in the
   // browser from the user's own chips; the texts are not part of this site.
+  // the pair that is there: [P, Q] of one version, else null
+  function textChips(chips) {
+    const v = Object.values(SETS).find((x) => x.texts.every((id) => chips[id]));
+    return v ? v.texts : null;
+  }
   function messageTable(chips) {
-    const p = chips.NGE_P, q = chips.NGE_Q;
+    const [p, q] = (textChips(chips) || []).map((id) => chips[id]);
     if (!p || !q) throw new Error(t('err.msgChips'));
     const b = new Uint8Array(0x20000);
     for (let i = 0; i < 0x10000; i++) { b[2 * i] = q[i]; b[2 * i + 1] = p[i]; }
-    const base = 0x26, count = 2561, w = (a) => (b[a] << 8) | b[a + 1];
+    const base = 0x26, w = (a) => (b[a] << 8) | b[a + 1], count = w(0x24);   // 2561 codes in 7.07, 2488 in 4.274B
     const lines = [];
     for (let code = 0; code < count; code++) {
       const e = base + w(base + 2 * code), n = w(e);
@@ -779,6 +828,6 @@
     return { data: out, copies: e.size / data.length, eprom: e };
   }
 
-  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, messageTable, zipStore, unzip, encode, hex };
+  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, SETS, textChips, messageTable, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

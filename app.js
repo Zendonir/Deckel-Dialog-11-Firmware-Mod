@@ -7,32 +7,28 @@
   const modById = (id) => M.MODS.find((m) => m.id === id);
   const short = (n) => n.split('/').pop();
 
-  // ------------------------------------------------------------ version for the parameter mod
-  // The machine values are the same for every firmware version (same M numbers),
-  // so the target follows the uploaded firmware, not the header of the
-  // parameter file. Order: own choice, KDEPR chips, any NPP chip of one
-  // version, then the parameter file as a last hint.
+  // ------------------------------------------------------------ firmware version
+  // Every mod exists for both versions; the page takes the one of the uploaded
+  // chips. Only if chips of both are there the user is asked (`targetBox`).
   function firmwareVersion() {
-    const kd = M.kdeprVersion(state.chips);
-    if (kd) return kd;
     const seen = new Set();
     for (const id of Object.keys(state.chips)) {
-      if (/^NPP4_/.test(id)) seen.add('4.274B'); else if (/^NPP_/.test(id)) seen.add('7.07');
+      seen.add(/^(NPP|NSI|NGE)4_/.test(id) ? '4.274B' : '7.07');
     }
     for (const s of state.seenOther) {
-      if (/^NPP 4\.274B/.test(s)) seen.add('4.274B'); else if (/^NPP-04 /.test(s)) seen.add('7.07');
+      seen.add(/ 4\.274B/.test(s) ? '4.274B' : '7.07');
     }
     return seen.size === 1 ? [...seen][0] : null;
   }
-  function paramsVersion() {
+  function targetVersion() {
     if (state.target !== 'auto') return state.target;
-    return firmwareVersion() || (state.params && state.params.version) || null;
+    return firmwareVersion() || (state.selected.has('params') && state.params && state.params.version) || null;
   }
   function neededChips() {
     const out = [];
     for (const id of state.selected) {
       const m = modById(id);
-      const v = id === 'params' ? paramsVersion() : '7.07';
+      const v = targetVersion();
       if (v && m.chips[v]) out.push({ mod: m, version: v, ids: m.chips[v] });
       else out.push({ mod: m, version: null, choices: m.chips });
     }
@@ -63,7 +59,7 @@
         renderMods(); update();
       });
       const extra = card.querySelector('.extra');
-      if (on && m.needsParams) { extra.appendChild(paramsBox()); extra.appendChild(targetBox()); }
+      if (on && m.needsParams) { extra.appendChild(paramsBox()); }
       if (m.download) card.appendChild(downloadBox(m.download, on));
       if (m.shots) card.appendChild(shotsBox(m));
       box.appendChild(card);
@@ -95,6 +91,10 @@
     if (x.messages && on) d.append(messagesBox());
     return d;
   }
+  function missingTexts() {
+    const ids = M.SETS[targetVersion() || '7.07'].texts, k = ids.map((id) => M.BY_ID[id]);
+    return k.filter((x) => !state.chips[x.id]).map((x) => (x.ic === x.chip ? x.board + ' ' + x.chip : x.ic + x.chip));
+  }
   // messages.tsv for D11 Link from the user's own NGE chips P and Q
   function messagesBox() {
     const d = document.createElement('div');
@@ -102,13 +102,13 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = t('live.messages');
-    b.disabled = !(state.chips.NGE_P && state.chips.NGE_Q);
+    b.disabled = !M.textChips(state.chips);
     const p = document.createElement('p');
     p.className = 'muted';
     p.textContent = t('live.messagesHint');
     const s = document.createElement('p');
     s.className = 'pstatus' + (b.disabled ? '' : ' ok');
-    s.textContent = b.disabled ? t('live.messagesMissing', ['P', 'Q'].filter((c) => !state.chips['NGE_' + c]).map((c) => M.BY_ID['NGE_' + c].ic + c).join(', ')) : t('live.messagesReady');
+    s.textContent = b.disabled ? t('live.messagesMissing', missingTexts().join(', ')) : t('live.messagesReady');
     b.addEventListener('click', () => {
       try {
         const r = M.messageTable(state.chips), a = document.createElement('a');
@@ -199,15 +199,15 @@
     head.className = 'muted';
     head.textContent = t('target.head');
     d.appendChild(head);
-    const v = paramsVersion();
-    for (const [id, label] of [['auto', t('target.auto', v || t('target.unknown'))], ['7.07', '7.07 (NPP-04: I, K, L, M)'], ['4.274B', '4.274B (NPP: A, B, C, D)']]) {
+    const v = targetVersion();
+    for (const [id, label] of [['auto', t('target.auto', v || t('target.unknown'))], ['7.07', '7.07'], ['4.274B', '4.274B']]) {
       const r = document.createElement('label');
       r.className = 'level';
       r.innerHTML = '<input type="radio" name="target"> <span></span>';
       r.querySelector('span').textContent = label;
       const ri = r.querySelector('input');
       ri.checked = state.target === id;
-      ri.addEventListener('change', () => { state.target = id; renderMods(); update(); });
+      ri.addEventListener('change', () => { state.target = id; update(); });
       d.appendChild(r);
     }
     return d;
@@ -222,7 +222,7 @@
 
   // ------------------------------------------------------------ step 2: firmware
   // What the package depends on; another choice afterwards takes the old download away.
-  const choice = () => JSON.stringify([[...state.selected].sort(), paramsVersion(), state.selected.has('params') && state.paramsRev, state.eprom]);
+  const choice = () => JSON.stringify([[...state.selected].sort(), targetVersion(), state.selected.has('params') && state.paramsRev, state.eprom]);
   function dropOld() { if (state.dl && state.dl.choice !== choice()) { state.dl = null; $('download').hidden = true; $('log').hidden = true; } }
   function update() {
     dropOld();
@@ -268,18 +268,18 @@
     }
     if (state.selected.has('params')) {
       if (!state.params) { ready = false; problems.push(t('needs.noParams')); }
-      const pv = state.params && state.params.version, tv = paramsVersion();
+      const pv = state.params && state.params.version, tv = targetVersion();
       if (pv && tv && pv !== tv) {
         const li = document.createElement('li');
         li.textContent = t('needs.otherVersion', pv, tv);
         ul.appendChild(li);
       }
     }
-    // All mods but the parameters are made for 7.07: never a package with both versions.
-    const others = [...state.selected].some((id) => id !== 'params');
-    const nsi4 = (state.selected.has('live') || state.selected.has('baud')) && state.seenOther.some((s) => /^NSI 4\.274B/.test(s)) && !(state.chips.NSI_A && state.chips.NSI_B);
-    if (others && (nsi4 || (state.selected.has('params') ? paramsVersion() : firmwareVersion()) === '4.274B')) { ready = false; problems.push(t('needs.only707')); }
     for (const p of problems) { const li = document.createElement('li'); li.className = 'bad'; li.textContent = p; ul.appendChild(li); }
+    // only when the chips do not say it themselves
+    const tbox = $('target');
+    tbox.innerHTML = '';
+    if (state.selected.size && (state.target !== 'auto' || (anyFirmware && !firmwareVersion()))) tbox.appendChild(targetBox());
     $('start').disabled = !ready;
     renderEproms();
   }
@@ -390,11 +390,11 @@
     $('log').textContent = ''; $('download').hidden = true; state.dl = null; $('start').disabled = true;
     const chosen = choice();
     try {
-      const out = {}, files = [], lines = [];
+      const out = {}, files = [], lines = [], version = targetVersion();
       lines.push(t('readme.head'), t('readme.created', new Date().toLocaleString(I.lang === 'de' ? 'de-DE' : 'en-GB')), '',
         t('readme.warn'), '');
       if (state.selected.has('params')) {
-        const v = paramsVersion(), m = modById('params');
+        const v = version, m = modById('params');
         log(t('log.params', m.title, v));
         const r = M.modKdepr(state.chips, state.params.values, v, state.params.lists), k = r.report;
         Object.assign(out, r.chips);
@@ -405,13 +405,13 @@
           t('readme.noRoom', k.noRoom.map((x) => 'M' + x).join(', ') || '–'),
           t('readme.notIn', k.notInTap.map((x) => 'M' + x).join(', ') || '–'),
           t('readme.sum'), t('readme.behaviour'),
-          v === '4.274B' ? t('readme.v4274') : t('readme.v707'), '');
+          version === '4.274B' ? t('readme.v4274') : t('readme.v707'), '');
         log(t('log.paramsDone', k.changed));
       }
       if (state.selected.has('probe')) {
         const m = modById('probe');
         log(t('log.probe', m.title));
-        const r = M.modProbe(Object.assign({}, state.chips, out));
+        const r = M.modProbe(Object.assign({}, state.chips, out), version);
         Object.assign(out, r.chips);
         lines.push(t('readme.probe', m.title), t('readme.probeUse'), '');
         log(t('log.probeDone', r.report.codeBytes, r.report.ngeCodeBytes));
@@ -419,7 +419,7 @@
       if (state.selected.has('live')) {
         const m = modById('live');
         log(t('log.probe', m.title));
-        const r = M.modLive(state.chips, M.b64(P.bin.nsi_live));
+        const r = M.modLive(state.chips, version);
         Object.assign(out, r.chips);
         lines.push(t('readme.probe', m.title), t('readme.nsiInfo', r.report.payloadBytes, r.report.checksum, P.liveSource),
           t('readme.liveUse'), '');
@@ -428,7 +428,7 @@
       if (state.selected.has('baud')) {
         const m = modById('baud');
         log(t('log.probe', m.title));
-        const r = M.modBaud(Object.assign({}, state.chips, out), M.b64(P.bin.nsi_baud), state.selected.has('live'));
+        const r = M.modBaud(Object.assign({}, state.chips, out), state.selected.has('live'), version);
         Object.assign(out, r.chips);
         lines.push(t('readme.probe', m.title), t('readme.nsiInfo', r.report.payloadBytes, r.report.checksum, P.baudSource), t('readme.baudUse'));
         if (state.selected.has('live')) lines.push(t('readme.baudLive'));

@@ -93,19 +93,18 @@ const EXPECT = {
     const k = M.KNOWN[await M.sha256(f.data)];
     if (k && !chips[k.id]) chips[k.id] = f.data;
   }
-  assert.strictEqual(Object.keys(chips).length, 18, 'not all known chips found');
+  assert.strictEqual(Object.keys(chips).length, 28, 'not all known chips found');
   {
-    const r = M.modLive(chips, M.b64(P.bin.nsi_live));
+    const r = M.modLive(chips);
     for (const id of ['NSI_A', 'NSI_B']) assert.strictEqual(await M.sha256(r.chips[id]), EXPECT.nsi_live[id], `live ${id}`);
-    assert.throws(() => M.modLive(Object.assign({}, chips, r.chips), M.b64(P.bin.nsi_live)));
+    assert.throws(() => M.modLive(Object.assign({}, chips, r.chips)));
     console.log('live link matches the machine test package', r.report);
-    const baud = M.b64(P.bin.nsi_baud);
     for (const [live, src, want] of [[false, chips, EXPECT.baud_alone], [true, Object.assign({}, chips, r.chips), EXPECT.baud_live]]) {
-      const x = M.modBaud(src, baud, live), got = {};
+      const x = M.modBaud(src, live), got = {};
       for (const id of Object.keys(x.chips)) got[id] = await M.sha256(x.chips[id]);
       assert.deepStrictEqual(got, Object.assign({}, want, EXPECT.baud_menu));
-      assert.throws(() => M.modBaud(src, baud, !live));
-      assert.throws(() => M.modBaud(Object.assign({}, src, x.chips), baud, live));
+      assert.throws(() => M.modBaud(src, !live));
+      assert.throws(() => M.modBaud(Object.assign({}, src, x.chips), live));
       console.log('baud rate extension', live ? 'on the live link' : 'alone', 'matches the emulator package', x.report);
     }
     // same table as `python -m d11.nge_messages` (hash only, the texts stay with the firmware)
@@ -115,6 +114,8 @@ const EXPECT = {
     assert.throws(() => M.messageTable({ NGE_P: chips.NGE_P }));
     assert.throws(() => M.messageTable({ NGE_P: chips.NGE_Q, NGE_Q: chips.NGE_P }));
     console.log('message table', m.count, 'texts');
+    const m4 = M.messageTable({ NGE4_P: chips.NGE4_P, NGE4_Q: chips.NGE4_Q });
+    console.log('message table 4.274B', m4.count, 'texts');
   }
   {
     const r = M.modProbe(chips), got = {};
@@ -141,20 +142,27 @@ const EXPECT = {
       console.log('params + probe: order-independent');
       // every mix of mods: each chip holds the changes of exactly the mods chosen,
       // i.e. byte by byte the changes of every mod alone (checksums and filler aside)
+      const got4 = {};
+      for (const V of ['7.07', '4.274B']) {
       const only = {
-        params: r.chips, probe: M.modProbe(chips).chips, live: M.modLive(chips, M.b64(P.bin.nsi_live)).chips,
-        baud: M.modBaud(chips, M.b64(P.bin.nsi_baud), false).chips,
+        params: M.modKdepr(chips, tap.values, V, lists).chips, probe: M.modProbe(chips, V).chips, live: M.modLive(chips, V).chips,
+        baud: M.modBaud(chips, false, V).chips,
       };
       const ids = M.MODS.map((m) => m.id);
       assert.deepStrictEqual(ids, Object.keys(only));
       let n = 0;
       for (let mix = 1; mix < 16; mix++) {
         const sel = ids.filter((_, i) => mix >> i & 1), out = {}, src = () => Object.assign({}, chips, out);
-        if (sel.includes('params')) Object.assign(out, M.modKdepr(src(), tap.values, '7.07', lists).chips);
-        if (sel.includes('probe')) Object.assign(out, M.modProbe(src()).chips);
-        if (sel.includes('live')) Object.assign(out, M.modLive(src(), M.b64(P.bin.nsi_live)).chips);
-        if (sel.includes('baud')) Object.assign(out, M.modBaud(src(), M.b64(P.bin.nsi_baud), sel.includes('live')).chips);
-        const need = new Set(sel.flatMap((s) => M.MODS.find((m) => m.id === s).chips['7.07']));
+        if (sel.includes('params')) Object.assign(out, M.modKdepr(src(), tap.values, V, lists).chips);
+        if (sel.includes('probe')) Object.assign(out, M.modProbe(src(), V).chips);
+        if (sel.includes('live')) Object.assign(out, M.modLive(src(), V).chips);
+        if (sel.includes('baud')) Object.assign(out, M.modBaud(src(), sel.includes('live'), V).chips);
+        if (V === '4.274B' && !sel.includes('params')) {
+          const h = {};
+          for (const id of Object.keys(out)) h[id] = await M.sha256(out[id]);
+          got4[sel.join('+')] = h;
+        }
+        const need = new Set(sel.flatMap((s) => M.MODS.find((m) => m.id === s).chips[V]));
         assert.deepStrictEqual(Object.keys(out).sort(), [...need].sort(), sel.join('+'));
         for (const id of Object.keys(out)) {
           const parts = sel.map((s) => only[s][id]).filter(Boolean);
@@ -168,7 +176,10 @@ const EXPECT = {
         }
         n++;
       }
-      console.log('all', n, 'mixes of mods build and hold the changes of each mod');
+      console.log(V + ': all', n, 'mixes of mods build and hold the changes of each mod');
+      }
+      // the same bytes as `python -m d11.v4274_mods` (emulator-verified)
+      if (process.env.D11_V4274) assert.deepStrictEqual(got4, JSON.parse(fs.readFileSync(process.env.D11_V4274)));
     }
   }
 })().catch((e) => { console.error(e); process.exit(1); });

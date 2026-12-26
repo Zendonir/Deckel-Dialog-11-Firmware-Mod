@@ -38,14 +38,18 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
+| 3D-Taster (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
 | Live-Link: PC-Verbindung mit D11 Link, Version 0.17 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Live-Link, Version 0.17 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.4 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Baudratenerweiterung, Version 0.4 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
 
-Für 4.274B gibt es Live-Link, Baudratenerweiterung und 3D-Taster nicht. Die Bytes weichen stark ab
-(NSI: nur rund 21 % gleich), das braucht eine eigene Portierung.
+Alle Mods gibt es für 7.07 und 4.274B. Die Seite erkennt den Stand an deinen EPROMs.
+Die unten genannten Adressen gelten für 7.07. Mit 4.274B meldet die Steuerung ihren freien
+Programmspeicher nicht: D11 Link kann dort nicht vorab sagen, dass ein Programm zu groß ist.
 
 ### Parameter-Hardcoding (KDEPR)
 - Die NPP liest beim Start mit **leerem CMOS** jeden fehlenden Maschinenparameter aus
@@ -132,7 +136,7 @@ Für 4.274B gibt es Live-Link, Baudratenerweiterung und 3D-Taster nicht. Die Byt
   ohne Installation, Oberfläche deutsch oder englisch. Mit einem Knopf
   sichert es alle Programme, Makros, Werkzeuge und Nullpunkte.
 - Meldungen im Klartext: Die Seite erzeugt die Datei `messages.tsv` im Browser aus
-  deinen NGE-EPROMs IC09P und IC10Q (7.07). Sie enthält Firmware-Text und ist
+  deinen NGE-EPROMs P und Q (7.07: IC09P, IC10Q). Sie enthält Firmware-Text und ist
   deshalb nicht im Download; bitte nicht weitergeben.
 - Fällt der PC beim Nachladen aus, läuft das Programm bis zum Ende des geladenen
   Teils und hält dort an, wie mit der Original-Firmware (Meldung 8103, der
