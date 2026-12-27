@@ -241,8 +241,9 @@ Regeltoleranz, Endschalter und Verriegelungen werden von keinem dieser Mods geä
 
 - **Bildschirmschoner:** nach 10 Minuten ohne Taste, Bewegung, Meldung oder laufendes
   Programm wird die Röhre dunkel. Ein kleiner Ausschnitt des Bildes wandert alle 15 s.
-  Jede Taste, jede Bewegung und jede Meldung holt das Bild zurück. Die Taste wirkt dabei
-  wie sonst auch.
+  Taste, Maschinentaste, Bewegung oder Meldung holt das Bild zurück. Die Taste wirkt dabei
+  wie sonst auch; zum Wecken am besten einen Softkey nehmen. Auf 7.07 wecken Tasten nicht,
+  die im gewählten Bild ohnehin nichts bewirken.
 - **Fehlerschreiber:** zeichnet alle 20 ms Position und Schleppfehler auf. Bei den Meldungen
   7101 bis 7106, 7205 und 7206 bleiben die 3 s davor und 1 s danach gespeichert, mit Programm
   und Satz. Die Seite zeigt Tabelle und Kurve. Softkey 8 wechselt zwischen der Störung und den
@@ -255,7 +256,7 @@ Regeltoleranz, Endschalter und Verriegelungen werden von keinem dieser Mods geä
 - **Fortschrittsanzeige:** eine Zeile im Programmlauf mit Anteil und Laufzeit. Beim ersten
   Lauf folgt der Anteil der Stelle im Programmtext, ab dem zweiten der gemerkten Laufzeit,
   dann auch mit Restzeit.
-- **Werkzeug-Standzeit:** zählt die Zeit im Vorschub (ohne Eilgang) je Werkzeug. Auf der Seite mit
+- **Werkzeug-Standzeit:** zählt die Zeit im Vorschub (ohne Eilgang und ohne „Test komplett“) je Werkzeug. Auf der Seite mit
   Cursor auf/ab das Werkzeug wählen, Zahl und Enter setzen die Grenze in Minuten, Softkey 8
   setzt die Zeit nach dem Wechsel auf 0.
 - **Programm am Pult erzeugen:** erst im Editor ein Programm öffnen, bis „N10“ in der

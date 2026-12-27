@@ -235,8 +235,9 @@ on the control are German. None of these mods changes the following error limit,
 or interlocks.
 
 - **Screen saver:** after 10 minutes without a key, movement, message or running program the
-  tube goes dark. A small part of the picture wanders every 15 s. Any key, movement or message
-  brings the picture back. The key also does what it always does.
+  tube goes dark. A small part of the picture wanders every 15 s. A key, machine key, movement
+  or message brings the picture back. The key also does what it always does; a softkey is the best
+  one to wake it. On 7.07, keys that do nothing in the chosen picture do not wake it.
 - **Fault recorder:** records position and following error every 20 ms. With messages 7101 to
   7106, 7205 and 7206 the 3 s before and 1 s after stay stored, with program and block. The page
   shows a table and a curve. Softkey 8 changes between the fault and the running values with peak.
@@ -248,7 +249,7 @@ or interlocks.
 - **Progress display:** one line while a program runs, with share and running time. In the first run
   the share follows the place in the program text, from the second on the remembered running time,
   then also with the time left.
-- **Tool life:** counts the time at feed (without rapid) for each tool. On the page, cursor up/down
+- **Tool life:** counts the time at feed (without rapid and "Test komplett") for each tool. On the page, cursor up/down
   chooses the tool, a number and Enter set the limit in minutes, softkey 8 sets the time to 0
   after a change.
 - **Create a program at the control:** first open a program in the editor until "N10" is in the

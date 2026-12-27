@@ -180,7 +180,7 @@
     'err.nsiSpace': 'NSI-Erweiterungsbereich belegt',
     // additional mods
     'mod.saver.title': 'Bildschirmschoner (Beta)',
-    'mod.saver.text': 'Nach 10 Minuten ohne Taste, Bewegung oder Meldung wird die Bildröhre dunkel; nur ein kleines Fenster wandert. Jede Taste und jede Meldung holt das Bild zurück.',
+    'mod.saver.text': 'Nach 10 Minuten ohne Taste, Bewegung oder Meldung wird die Bildröhre dunkel; nur ein kleines Fenster wandert. Ein Softkey, eine Maschinentaste oder eine Meldung holt das Bild zurück.',
     'mod.saver.status': 'Version 0.1 · 2 EPROMs · nur im Emulator geprüft',
     'mod.fault.title': 'Fehlerschreiber (Beta)',
     'mod.fault.text': 'Zeichnet Position und Schleppfehler der Achsen laufend auf. Bei „Regeltoleranz überschritten“ und Antriebsmeldungen bleiben die letzten Sekunden als Tabelle und Kurve gespeichert, auch nach dem Ausschalten.',
@@ -412,7 +412,7 @@
     'err.nsiSpace': 'NSI extension area in use',
     // additional mods
     'mod.saver.title': 'Screen saver (beta)',
-    'mod.saver.text': 'After 10 minutes without a key, movement or message the tube goes dark; only a small window wanders. Any key and any message brings the picture back.',
+    'mod.saver.text': 'After 10 minutes without a key, movement or message the tube goes dark; only a small window wanders. A softkey, a machine key or a message brings the picture back.',
     'mod.saver.status': 'Version 0.1 · 2 EPROMs · tested in the emulator only',
     'mod.fault.title': 'Fault recorder (beta)',
     'mod.fault.text': 'Records position and following error of the axes all the time. With "Regeltoleranz überschritten" (following error too large) and drive messages the last seconds stay stored as table and curve, also after power-off.',
