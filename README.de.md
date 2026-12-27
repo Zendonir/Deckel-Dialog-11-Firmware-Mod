@@ -256,7 +256,7 @@ Regeltoleranz, Endschalter und Verriegelungen werden von keinem dieser Mods geä
 - **Fortschrittsanzeige:** eine Zeile im Programmlauf mit Anteil und Laufzeit. Beim ersten
   Lauf folgt der Anteil der Stelle im Programmtext, ab dem zweiten der gemerkten Laufzeit,
   dann auch mit Restzeit.
-- **Werkzeug-Standzeit:** zählt die Zeit im Vorschub (ohne Eilgang und ohne „Test komplett“) je Werkzeug. Auf der Seite mit
+- **Werkzeug-Standzeit:** zählt die Zeit im Vorschub (nur im Programmlauf: ohne Eilgang, „Test komplett“ und Handeingabe) je Werkzeug. Auf der Seite mit
   Cursor auf/ab das Werkzeug wählen, Zahl und Enter setzen die Grenze in Minuten, Softkey 8
   setzt die Zeit nach dem Wechsel auf 0.
 - **Programm am Pult erzeugen:** erst im Editor ein Programm öffnen, bis „N10“ in der

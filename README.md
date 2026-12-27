@@ -249,7 +249,7 @@ or interlocks.
 - **Progress display:** one line while a program runs, with share and running time. In the first run
   the share follows the place in the program text, from the second on the remembered running time,
   then also with the time left.
-- **Tool life:** counts the time at feed (without rapid and "Test komplett") for each tool. On the page, cursor up/down
+- **Tool life:** counts the time at feed (program run only: without rapid, "Test komplett" and manual input) for each tool. On the page, cursor up/down
   chooses the tool, a number and Enter set the limit in minutes, softkey 8 sets the time to 0
   after a change.
 - **Create a program at the control:** first open a program in the editor until "N10" is in the
