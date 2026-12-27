@@ -37,8 +37,8 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Parameter hardcoding | 4.274B | NPP chips A, B, C, D | in the emulator |
 | 3D probe: probing menu with zero, centre and rotation (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
 | 3D probe (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
-| Live link: PC connection with D11 Link, version 0.18 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
-| Live link, version 0.18 (beta) | 4.274B | NSI chips A, B | in the emulator |
+| Live link: PC connection with D11 Link, version 0.19 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Live link, version 0.19 (beta) | 4.274B | NSI chips A, B | in the emulator |
 | Baud rate extension: 38400 and 57600 baud, version 0.4 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Baud rate extension, version 0.4 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
 | More mods, version 0.1 (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver NGE only, calculating NPP only | tested in the emulator |
@@ -147,6 +147,8 @@ program memory with 4.274B: D11 Link cannot say beforehand there that a program 
   PC was coming in, the NSI board could halt with message 4114 “Hardware-Fehler auf
   NSI” (very rare, seen in the emulator with 0.15; the versions before have the same
   weak spot). After that the PC got no answer any more. Please replace 0.15 and older.
+- Fixed in 0.19: depending on what happened to be in the RAM at power-on, there could be no connection
+  until a job was started once at the control (e.g. "DNC extern").
 - New in 0.18: a program that is halted at `M0` can no longer be deleted or overwritten from the PC
   (up to 0.17 only D11 Link prevented that), and after a program was broken off at the control
   sending and deleting work again at once. The mod also remembers the last message of the control, so
@@ -173,7 +175,7 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
   administrator rights. Tested under Wine, not yet on a real Windows PC.
 - **ZIP:** unpack and start `d11-live.exe`.
 - Not signed: Windows may warn at the first start; compare the checksum first.
-- Goes with the mods 0.14 to 0.18; with 0.13 without machine parameters (KD7 stops there). The axis
+- Goes with the mods 0.14 to 0.19; with 0.13 without machine parameters (KD7 stops there). The axis
   monitor and the 3D probe details need mod 0.17 or later. Machine parameters also work with the original
   EPROMs.
 

@@ -39,8 +39,8 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
 | 3D-Taster (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
-| Live-Link: PC-Verbindung mit D11 Link, Version 0.18 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Live-Link, Version 0.18 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
+| Live-Link: PC-Verbindung mit D11 Link, Version 0.19 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Live-Link, Version 0.19 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.4 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Baudratenerweiterung, Version 0.4 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
 | Weitere Mods, Version 0.1 (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
@@ -153,6 +153,8 @@ Programmspeicher nicht: D11 Link kann dort nicht vorab sagen, dass ein Programm 
   NSI“ stehen bleiben (sehr selten, im Emulator mit 0.15 gesehen; ältere Versionen haben
   dieselbe Schwachstelle). Danach bekam der PC keine Antwort mehr. 0.15 und älter
   bitte ersetzen.
+- Behoben in 0.19: Je nach zufälligem RAM-Inhalt beim Einschalten konnte die Verbindung ausbleiben, bis
+  an der Steuerung einmal ein Auftrag lief (z. B. „DNC extern“).
 - Neu in 0.18: Ein bei `M0` angehaltenes Programm lässt sich vom PC weder löschen noch überschreiben
   (bis 0.17 verhinderte das nur D11 Link), und nach einem Programmabbruch an der Steuerung gehen
   Senden und Löschen sofort wieder. Der Mod merkt sich außerdem die letzte Meldung der Steuerung:
@@ -179,7 +181,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
   Administratorrechte. Unter Wine geprüft, an einem echten Windows-PC noch nicht.
 - **ZIP:** entpacken und `d11-live.exe` starten.
 - Nicht signiert: Windows kann beim ersten Start warnen; dann zuerst die Prüfsumme vergleichen.
-- Passt zu den Mods 0.14 bis 0.18; mit 0.13 ohne Maschinenparameter (KD7 bleibt dort stehen).
+- Passt zu den Mods 0.14 bis 0.19; mit 0.13 ohne Maschinenparameter (KD7 bleibt dort stehen).
   Achsmonitor und Einzelheiten zum 3D-Taster brauchen Mod 0.17 oder neuer. Maschinenparameter gehen auch mit
   Original-EPROMs.
 

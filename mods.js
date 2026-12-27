@@ -550,21 +550,21 @@
   const LIVE = { code: 0x9f000, hooks: [               // [address, length, CRC-32, entry, opcode, rest]
     [0x085a56, 6, 0x3d51b7f8, 0x9f000, '4ef9', ''],            // telegram check
     [0x080d32, 6, 0x04da207e, 0x9f612, '4ef9', ''],            // dispatcher idle
-    [0x086f70, 6, 0x3d919ea1, 0x9f6f2, '4eb9', ''],            // name check of a received file
-    [0x08f392, 10, 0x461106d2, 0x9f738, '4eb9', '60000012'],   // T NB
-    [0x080d0e, 10, 0x8632d826, 0x9f6bc, '4ef9', '4e714e71'],   // job pending: device back
-    [0x083552, 6, 0xb9c0995a, 0x9f78a, '4eb9', ''],            // T WA
-    [0x080cb0, 6, 0x894d61ef, 0x9f8ec, '4eb9', ''],            // queue emptied for a job: receiver too
-    [0x080cd8, 6, 0x28bd4665, 0x9f91a, '4eb9', ''],            // the same, other port
-    [0x094b36, 6, 0x894d61ef, 0x9f8ec, '4eb9', ''],            // the same, port setup
-    [0x094b5e, 6, 0x28bd4665, 0x9f91a, '4eb9', ''],            // the same, other port
-    [0x08eba2, 6, 0xe0cfbff5, 0x9f948, '4eb9', ''],            // start of the request lost: again
-    [0x08ec98, 6, 0xe0cfbff5, 0x9f948, '4eb9', ''],            // the same for answers
-    [0x09279e, 8, 0x6b146cd8, 0x9f980, '4eb9', '4e71'],        // transmitter off while a telegram comes in
-    [0x0935ea, 8, 0x6c79a8c1, 0x9f9a6, '4eb9', '4e71'],        // the same, other port
-    [0x08e4d4, 6, 0x18e8b9c7, 0x9f9cc, '4eb9', ''],            // answer to TDPP: skip a crossing question
-    [0x08ee58, 6, 0x18e8b9c7, 0x9f9cc, '4eb9', ''],            // the same, Nachladen
-    [0x08f8e6, 6, 0x18e8b9c7, 0x9f9cc, '4eb9', ''],            // the same, RDPP
+    [0x086f70, 6, 0x3d919ea1, 0x9f6f4, '4eb9', ''],            // name check of a received file
+    [0x08f392, 10, 0x461106d2, 0x9f73a, '4eb9', '60000012'],   // T NB
+    [0x080d0e, 10, 0x8632d826, 0x9f6be, '4ef9', '4e714e71'],   // job pending: device back
+    [0x083552, 6, 0xb9c0995a, 0x9f78c, '4eb9', ''],            // T WA
+    [0x080cb0, 6, 0x894d61ef, 0x9f8ee, '4eb9', ''],            // queue emptied for a job: receiver too
+    [0x080cd8, 6, 0x28bd4665, 0x9f91c, '4eb9', ''],            // the same, other port
+    [0x094b36, 6, 0x894d61ef, 0x9f8ee, '4eb9', ''],            // the same, port setup
+    [0x094b5e, 6, 0x28bd4665, 0x9f91c, '4eb9', ''],            // the same, other port
+    [0x08eba2, 6, 0xe0cfbff5, 0x9f94a, '4eb9', ''],            // start of the request lost: again
+    [0x08ec98, 6, 0xe0cfbff5, 0x9f94a, '4eb9', ''],            // the same for answers
+    [0x09279e, 8, 0x6b146cd8, 0x9f982, '4eb9', '4e71'],        // transmitter off while a telegram comes in
+    [0x0935ea, 8, 0x6c79a8c1, 0x9f9a8, '4eb9', '4e71'],        // the same, other port
+    [0x08e4d4, 6, 0x18e8b9c7, 0x9f9ce, '4eb9', ''],            // answer to TDPP: skip a crossing question
+    [0x08ee58, 6, 0x18e8b9c7, 0x9f9ce, '4eb9', ''],            // the same, Nachladen
+    [0x08f8e6, 6, 0x18e8b9c7, 0x9f9ce, '4eb9', ''],            // the same, RDPP
     [0x085914, 6, 0x8706f465, 0x9f324, '4eb9', ''],            // waiting for a character: following error (R AX)
     [0x08e7e8, 6, 0x8706f465, 0x9f324, '4eb9', ''],            // the same within a transmission
   ] };
