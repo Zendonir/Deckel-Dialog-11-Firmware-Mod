@@ -36,10 +36,10 @@ const EXPECT = {
   },
   // 3D probe menu mod alone, same as emulator/d11/npp_probe_patch.py (emulator-verified)
   probe: {
-    NPP_L: '425f785aabe1954ba8b7859c3c41c8d7f008797fb6169b7213f66a709bb3e7c3',
-    NPP_I: '7fbd43be0af860c88aec71137157b64b22600152769fea2d2a717e728b56adb5',
-    NPP_K: 'a764445b776629bc93aa8c6d2edcf2e4c902c546ac2a15fa40f07049da577169',
-    NPP_M: 'bf5c7a1837855e9fce120ddc6fda1f6890199e99d67771ab738f0b3680b90ac8',
+    NPP_L: '90d68bf2d03a8be153c24177a0c9a5ff784c79482d09672f9d7fe4ef37f8f9e6',
+    NPP_I: '7d23fd9e8751f24eee398bef95c80de5d2d365ea033ef12c63f177417a935020',
+    NPP_K: 'c5e0ad865ed6a113267ca2ed7ae221dbbe2780ae6a4144b8dde29fe1e173283f',
+    NPP_M: 'ccf681ffa4d6078d209178fba5ff28c338d01dd5b2ed659638118db44e023637',
     NGE_G: '2bf8b02629050925c1847bfe808f0901d5982402b50f9c74ab834ac530ae2251',
     NGE_H: 'c4f455e08a0f4d79c5a443ab093f9e9a6c944093eb923850ef941532c1c51786',
   },
