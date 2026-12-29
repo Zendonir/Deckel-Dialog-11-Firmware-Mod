@@ -85,6 +85,15 @@ const EXPECT = {
     assert.throws(() => M.parseParams(enc(good.slice(0, 1800))), /MPG04/);
     assert.strictEqual(Object.keys(M.parseParams(enc(line.join('\n'))).values).length, 200);
   }
+  // versions: complete, same number of mods as on the version page, live link says the same itself
+  for (const [V, x] of Object.entries(M.VERSIONS)) {
+    assert.deepStrictEqual(Object.keys(x).sort(), M.MODS.map((m) => m.id).sort());
+    assert.deepStrictEqual(Object.keys(x).sort(), Object.keys(M.NAMES).sort());
+    for (const v of Object.values(x)) { const [a, b] = v.split('.').map(Number); assert(a < 4 && b < 64 && `${a}.${b}` === v, v); }
+    const live = Buffer.from(M.b64(M.SETS[V].live.bin)).toString('latin1'), page = Buffer.from(M.b64(M.SETS[V].extra.code.nge_vers.bin)).toString('latin1');
+    assert(live.includes(`MOD=${x.live} `) || live.includes(`MOD=${x.live}\0`), 'live link: version text');
+    assert(page.endsWith(Object.values(M.NAMES).join('\0') + '\0') || page.endsWith(Object.values(M.NAMES).join('\0') + '\0\0'), 'version page: names');
+  }
   console.log('firmware-free checks OK');
 
   if (!process.env.D11_ZIP) { console.log('D11_ZIP not set: firmware checks skipped'); return; }
@@ -123,6 +132,46 @@ const EXPECT = {
     assert.deepStrictEqual(got, EXPECT.probe);
     assert.throws(() => M.modProbe(Object.assign({}, chips, r.chips)));
     console.log('probe matches the Python build', r.report);
+  }
+  // versions: a mod whose contents change needs a new number. Contents = the changed EPROMs of the mod alone.
+  if (process.env.D11_TAP && /4B092/.test(process.env.D11_TAP)) {
+    const tap = M.parseTap(new Uint8Array(fs.readFileSync(process.env.D11_TAP)));
+    const crc = (list) => { let c = 0xffffffff; for (const u of list) for (const b of u) { c ^= b; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; } return ((c ^ 0xffffffff) >>> 0).toString(16); };
+    const now = {}, all = M.MODS.map((m) => m.id);
+    for (const V of Object.keys(M.VERSIONS)) for (const id of all) {
+      const r = id === 'params' ? M.modKdepr(chips, tap.values, V, tap.lists) : id === 'probe' ? M.modProbe(chips, V) : id === 'live' ? M.modLive(chips, V) : id === 'baud' ? M.modBaud(chips, false, V) : M.modExtra(chips, [id], V);
+      now[`${V} ${id}`] = [M.VERSIONS[V][id], crc(Object.keys(r.chips).sort().map((k) => r.chips[k]).concat(id === 'vers' ? [M.b64(M.SETS[V].extra.nsi.bin)] : []))].join(' ');
+    }
+    const file = require('path').join(__dirname, 'versions.json');
+    if (process.env.D11_SETVERSIONS) fs.writeFileSync(file, JSON.stringify(now, null, 1) + '\n');
+    assert.deepStrictEqual(now, JSON.parse(fs.readFileSync(file)), 'contents and version numbers: new contents need a new number');
+    console.log('versions of', Object.keys(now).length, 'mods match their contents');
+    // identification: text in every single EPROM, sums as the control checks them, nothing else changed
+    for (const V of Object.keys(M.VERSIONS)) for (const sel of [...all.map((id) => [id]), ['live', 'vers'], ['baud', 'vers'], ['live', 'baud', 'vers'], all.filter((id) => id !== 'vers'), all]) {
+      const S = M.SETS[V], b = M.build(chips, sel, V, tap), again = M.build(chips, sel, V, tap);
+      assert.deepStrictEqual(b.groups, again.groups);
+      const wide = (ids) => { const n = ids.length, out = new Uint8Array(n * b.chips[ids[0]].length); ids.forEach((id, k) => b.chips[id].forEach((x, i) => { out[n * i + (n === 4 ? M.BY_ID[id].lane : 1 - k)] = x; })); return out; };
+      const sum = (u, lo, hi) => { let s = 0; for (let i = lo; i < hi; i++) s += u[i]; return s & 0xffff; };
+      assert.deepStrictEqual(b.groups.flatMap((g) => g.ids).sort(), Object.keys(b.chips).sort());
+      for (const g of b.groups) {
+        for (const id of g.ids) for (const size of [b.chips[id].length, 0x80000]) {
+          const text = M.identify(size > b.chips[id].length ? M.expandImage(b.chips[id], '27C040').data : b.chips[id]);
+          assert.strictEqual(text, `${V} ${g.card} ${M.BY_ID[id].chip} ${g.id} ${g.mods.map((m) => m.name + ' ' + m.version).join(', ')}`);
+          assert.strictEqual(M.identify(chips[id]), null);
+        }
+        const u = wide(g.ids);
+        if (g.card === 'NPP') { const o = Object.assign({}, b.chips); Object.assign(b.chips, Object.fromEntries(g.ids.map((id) => [id, chips[id]]))); assert.strictEqual(sum(u, 0, u.length), sum(wide(g.ids), 0, u.length)); Object.assign(b.chips, o); }
+        else assert.strictEqual(sum(u, 0x20, g.card === 'NSI' ? 0x20000 : 0x1d000), (u[0x14] << 8) | u[0x15]);
+        const at = S.extra.stamp[Object.keys(S.extra.stamp).find((k) => S[k][0] === g.ids[0])];
+        if (at && at.record) assert.strictEqual(((u[at.record] << 8) | u[at.record + 1]).toString(16).toUpperCase().padStart(4, '0'), g.id);
+        if (g.ids[0] === S.baudNpp[0]) {                      // fixed values of the version page
+          const c = Buffer.from(M.b64(S.extra.code.nge_vers.bin));
+          assert(c.includes(Buffer.from('303c' + g.id, 'hex')), `BAUDID ${V}: ${g.id}`);
+          assert(c.includes(Buffer.from([0x78, +M.VERSIONS[V].baud.split('.')[1]])), 'BAUDVER');
+        }
+      }
+    }
+    console.log('identification in the EPROMs: single mods and mixtures');
   }
   // additional mods: every selection, alone and on top of the others
   for (const V of ['7.07', '4.274B']) {

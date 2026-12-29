@@ -321,6 +321,8 @@
       if (!inZip) note(() => t('loaded.other', short(name), M.OTHER[h]));
       return false;
     }
+    const mark = M.identify(data);
+    if (mark) { note(() => t('loaded.modded', short(name), mark)); return false; }
     if (!inZip) {
       let isParams = false;
       try { M.parseParams(data); isParams = true; } catch (e) { /* not a parameter file */ }
@@ -346,11 +348,10 @@
   // ------------------------------------------------------------ step 3: target EPROM (optional)
   // One choice per image size: NPP chips 128 KiB (27C010), NSI chips 64 KiB (27C512).
   function epromGroups() {
-    const g = [];
-    if (state.selected.has('params') || state.selected.has('probe') || state.selected.has('baud')) g.push({ size: 0x20000, name: 'NPP' });
-    const small = [];
-    if (state.selected.has('live') || state.selected.has('baud')) small.push('NSI');
-    if (state.selected.has('probe')) small.push('NGE');
+    const g = [], cards = new Set();
+    for (const id of state.selected) for (const ids of Object.values(modById(id).chips)) for (const x of ids) cards.add(x.slice(0, 3));
+    if (cards.has('NPP')) g.push({ size: 0x20000, name: 'NPP' });
+    const small = ['NSI', 'NGE'].filter((c) => cards.has(c));
     if (small.length) g.push({ size: 0x10000, name: small.join('/') });
     return g;
   }
@@ -391,20 +392,37 @@
   }
 
   // ------------------------------------------------------------ step 3: build
+  // One label per EPROM for a label printer: 12 or 9 mm tape (about 1 mm of each
+  // edge is not printed), 38 mm long, one page each. 9 mm: without socket, sum
+  // and date, short names when there are many mods. The same as a table for P-touch Editor.
+  const today = () => new Date().toLocaleDateString(I.lang === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  function labelSheet(labels, mm) {
+    const wide = mm === 12;
+    return `<!DOCTYPE html><html lang="${I.lang}"><meta charset="utf-8"><title>${t('labels.title')}</title><style>
+@page{size:38mm ${mm}mm;margin:0}body{margin:0;font:1.7mm/1.65mm Arial,sans-serif;color:#000}p{font:4mm/1.4 Arial,sans-serif;margin:5mm;max-width:150mm}
+div{box-sizing:border-box;width:38mm;height:${mm}mm;padding:1.1mm 1mm 0;overflow:hidden;break-after:page}div:last-child{break-after:auto}
+b{font-size:3.2mm;line-height:3.1mm}b.r{float:right}span{display:block}span{letter-spacing:-.02mm}i{font:2mm/3.1mm Arial;margin-left:2mm}
+@media print{p{display:none}}@media screen{div{border:.2mm solid #999;margin:0 5mm 2mm;display:inline-block}}</style><p>${t('labels.hint', mm)}</p>
+${labels.map((l) => `<div><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b class="r">${l.id}</b>${wide ? `<span>${[l.version, l.socket, '\u03a3 ' + l.sum, today()].filter(Boolean).join(' · ')}</span>` : ''}<span>${(wide || l.mods.length < 80 ? l.mods : l.short).replace(/ (?=\d)/g, '\u00a0')}</span></div>`).join('\n')}
+</html>\n`;
+  }
+  const labelTable = (labels) => '\ufeff' + [t('labels.columns').split(',')].concat(labels.map((l) => [l.chip, l.id, l.version, l.socket, l.sum, today(), l.mods, l.short]))
+    .map((r) => r.map((x) => `"${x}"`).join(',')).join('\r\n') + '\r\n';
   function log(s) { const l = $('log'); l.hidden = false; l.textContent += s + '\n'; }
   $('start').addEventListener('click', async () => {
     $('log').textContent = ''; $('download').hidden = true; state.dl = null; $('start').disabled = true;
     const chosen = choice();
     try {
-      const out = {}, files = [], lines = [], version = targetVersion();
+      const files = [], lines = [], version = targetVersion();
+      const name = (id) => modById(id).title + ' ' + M.VERSIONS[version][id];
       lines.push(t('readme.head'), t('readme.created', new Date().toLocaleString(I.lang === 'de' ? 'de-DE' : 'en-GB')), '',
         t('readme.warn'), '');
-      if (state.selected.has('params')) {
-        const v = version, m = modById('params');
-        log(t('log.params', m.title, v));
-        const r = M.modKdepr(state.chips, state.params.values, v, state.params.lists), k = r.report;
-        Object.assign(out, r.chips);
-        lines.push(t('readme.params', m.title, v),
+      const sel = M.MODS.map((m) => m.id).filter((id) => state.selected.has(id));
+      for (const id of sel) log(id === 'params' ? t('log.params', name(id), version) : t('log.probe', name(id)));
+      const built = M.build(state.chips, sel, version, state.params), out = built.chips, r = built.reports;
+      if (r.params) {
+        const k = r.params;
+        lines.push(t('readme.params', name('params'), version),
           t('readme.source', state.paramsName, state.params.format + (state.params.ident ? ', ' + state.params.ident : '')),
           t('readme.counts', k.changed, k.same),
           t('readme.grown', k.grown.map((x) => 'M' + String(x).padStart(5, '0')).join(', ') || '–'),
@@ -414,53 +432,45 @@
           version === '4.274B' ? t('readme.v4274') : t('readme.v707'), '');
         log(t('log.paramsDone', k.changed));
       }
-      if (state.selected.has('probe')) {
-        const m = modById('probe');
-        log(t('log.probe', m.title));
-        const r = M.modProbe(Object.assign({}, state.chips, out), version);
-        Object.assign(out, r.chips);
-        lines.push(t('readme.probe', m.title), t('readme.probeUse'), '');
-        log(t('log.probeDone', r.report.codeBytes, r.report.ngeCodeBytes));
-      }
-      if (state.selected.has('live')) {
-        const m = modById('live');
-        log(t('log.probe', m.title));
-        const r = M.modLive(state.chips, version);
-        Object.assign(out, r.chips);
-        lines.push(t('readme.probe', m.title), t('readme.nsiInfo', r.report.payloadBytes, r.report.checksum, P.liveSource),
-          t('readme.liveUse'), '');
-        log(t('log.nsiDone', r.report.checksum));
-      }
-      if (state.selected.has('baud')) {
-        const m = modById('baud');
-        log(t('log.probe', m.title));
-        const r = M.modBaud(Object.assign({}, state.chips, out), state.selected.has('live'), version);
-        Object.assign(out, r.chips);
-        lines.push(t('readme.probe', m.title), t('readme.nsiInfo', r.report.payloadBytes, r.report.checksum, P.baudSource), t('readme.baudUse'));
-        if (state.selected.has('live')) lines.push(t('readme.baudLive'));
+      if (r.probe) lines.push(t('readme.probe', name('probe')), t('readme.probeUse'), '');
+      if (r.live) lines.push(t('readme.probe', name('live')), t('readme.nsiInfo', r.live.payloadBytes, P.liveSource), t('readme.liveUse'), '');
+      if (r.baud) {
+        lines.push(t('readme.probe', name('baud')), t('readme.nsiInfo', r.baud.payloadBytes, P.baudSource), t('readme.baudUse'));
+        if (r.live) lines.push(t('readme.baudLive'));
         lines.push('');
-        log(t('log.nsiDone', r.report.checksum));
       }
-      const more = M.EXTRA.filter((id) => state.selected.has(id));
-      if (more.length) {
-        for (const id of more) { const m = modById(id); log(t('log.probe', m.title)); lines.push(t('readme.extra', m.title), '  ' + m.text); }
-        const r = M.modExtra(Object.assign({}, state.chips, out), more, version);
-        Object.assign(out, r.chips);
+      if (r.extra) {
+        for (const id of M.EXTRA) if (sel.includes(id)) lines.push(t('readme.extra', name(id)), '  ' + modById(id).text);
         lines.push(t('readme.extraUse'), '');
-        log(t('log.extraDone', r.report.modules, r.report.bytes));
       }
+      // identification: what to write on the EPROMs
+      const mark = {}, labels = [];
+      lines.push(t('readme.labels'));
+      log(t('log.labels'));
+      for (const g of built.groups) {
+        const chips = g.ids.map((id) => M.BY_ID[id].chip), mods = g.mods.map((m) => m.name + ' ' + m.version).join(', ');
+        for (const id of g.ids) mark[id] = g;
+        lines.push(`  ${(g.card + ' ' + chips.join(' ')).padEnd(13)}${g.id}   ${mods}`);
+        log(`  ${(g.card + ' ' + chips.join(' ')).padEnd(13)}${g.id}   ${mods}`);
+      }
+      lines.push(t('readme.labelsHint'), '');
       lines.push(t('readme.swap'));
       for (const id of Object.keys(out).sort().reverse()) {
         const k = M.BY_ID[id], img = out[id], choice = state.eprom[img.length];
         const x = choice ? M.expandImage(img, choice) : null;
-        const fn = `${k.board.replace(/ /g, '_')}_Chip_${k.chip}${k.ic !== k.chip ? '_' + k.ic : ''}${x ? '_' + x.eprom.id : ''}.BIN`;
+        const fn = `${k.board.replace(/ /g, '_')}_Chip_${k.chip}${k.ic !== k.chip ? '_' + k.ic : ''}_${mark[id].id}${x ? '_' + x.eprom.id : ''}.BIN`;
         files.unshift({ name: fn, data: x ? x.data : img });
         lines.push(t('readme.chip', fn, k.board, k.chip, k.ic !== k.chip ? t('readme.chipSocket', k.ic) : ''),
           t('readme.shaNew', await M.sha256(img)), t('readme.shaOrig', k.sha256));
+        const data = x ? x.data : img, sum = (data.reduce((a, b) => a + b, 0) & 0xffff).toString(16).toUpperCase().padStart(4, '0');
+        lines.push(t('readme.burn', mark[id].id, sum));
+        labels.unshift({ chip: `${mark[id].card} ${k.chip}`, socket: k.ic !== k.chip ? k.ic : '', version, id: mark[id].id, sum, mods: mark[id].mods.map((m) => m.name + ' ' + m.version).join(', '), short: mark[id].mods.map((m) => m.short + ' ' + m.version).join(', ') });
         if (x) lines.push(t('readme.eprom', x.eprom.label, x.copies), t('readme.shaFile', await M.sha256(x.data)));
         log(`  ${fn}`);
       }
       files.push({ name: t('readme.file'), data: new TextEncoder().encode(lines.join('\r\n') + '\r\n') });
+      for (const mm of [12, 9]) files.push({ name: t('labels.file', mm), data: new TextEncoder().encode(labelSheet(labels, mm)) });
+      files.push({ name: t('labels.table'), data: new TextEncoder().encode(labelTable(labels)) });
       const zip = M.zipStore(files), a = $('download');
       a.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
       a.download = `Dialog11_Mod_${new Date().toISOString().slice(0, 10)}.zip`;

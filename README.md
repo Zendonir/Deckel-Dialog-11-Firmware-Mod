@@ -33,16 +33,16 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 
 | Mod | Firmware | Changes | Checked |
 |---|---|---|---|
-| Parameter hardcoding | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
-| Parameter hardcoding | 4.274B | NPP chips A, B, C, D | in the emulator |
-| 3D probe: probing menu with zero, centre and rotation (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
-| 3D probe (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
+| Parameter hardcoding, version 0.2 | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
+| Parameter hardcoding, version 0.2 | 4.274B | NPP chips A, B, C, D | in the emulator |
+| 3D probe: probing menu with zero, centre and rotation, version 0.6 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
+| 3D probe, version 0.6 (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
 | Live link: PC connection with D11 Link, version 0.19 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Live link, version 0.19 (beta) | 4.274B | NSI chips A, B | in the emulator |
 | Baud rate extension: 38400 and 57600 baud, version 0.4 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Baud rate extension, version 0.4 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
-| More mods, version 0.1 (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver NGE only, calculating NPP only | tested in the emulator |
-| More mods, version 0.1 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver NGE only, calculating NPP only | tested in the emulator |
+| More mods, version 0.2 (version display 0.1) (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control, version display | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver NGE only, calculating NPP only | tested in the emulator |
+| More mods, version 0.2 (version display 0.1) (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver NGE only, calculating NPP only | tested in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
@@ -50,6 +50,24 @@ same EPROM, the file holds all selected changes.
 All mods exist for 7.07 and 4.274B. The page recognises the version from your EPROMs.
 Addresses named below are those of 7.07. The control does not report its free
 program memory with 4.274B: D11 Link cannot say beforehand there that a program is too large.
+
+### Versions and labels
+Each mod has its own version number for each firmware version. It is shown on the page, in the README of the
+package and in the EPROMs, and goes up with every change of the contents.
+
+In addition each group of EPROMs on a board gets an **identification** of 4 characters, for example
+`NPP I K L M  B2B4`. It is calculated from the contents: same contents, same identification. So a label
+with chip and identification (`NPP K  B2B4`) is enough for each EPROM.
+
+- All EPROMs of a group must carry the same identification.
+- If a group has the same identification in a newer package, there is no need to burn it again.
+- Other machine parameters give another identification, too.
+
+The package holds the list in its README, `Labels_12mm.html` and `Labels_9mm.html` (per tape width, one label per page; 9 mm without socket, sum and date) and
+`Labels.csv` (database for P-touch Editor) for a label printer, and the sum of each file to compare
+with the programmer. Identification and mods are also readable text in every changed EPROM (search for
+`D11-MOD`), except NPP E, F, G, H of 7.07, which have no free space. An EPROM read back can be uploaded to
+the page: it names chip, identification and mods. Packages from before 2026-12-29 do not have this.
 
 ### Parameter hardcoding (KDEPR)
 - At start-up with an **empty CMOS**, the NPP reads every missing machine parameter
@@ -232,7 +250,7 @@ Analysis and evidence: repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/PC_LIVE_LINK_PROTOCOL.md`.
 
 ### More mods
-Seven small mods, each can be chosen alone and mixed with all others. They work without a PC.
+Eight small mods, each can be chosen alone and mixed with all others. They work without a PC.
 Pages with displays and inputs are in the Info menu: key **Info**, then **softkey 5**
 ("Zusatz-anzeige") goes from page to page. **Softkey 8** is the function of the page. The texts
 on the control are German. None of these mods changes the following error limit, limit switches
@@ -261,6 +279,11 @@ or interlocks.
   softkey 8. The control writes the blocks as if typed; any key stops it. With "M30 am Ende = 0"
   several forms can be written one after the other. Before the first run check it like any new
   program, in test mode and in the air.
+
+- **Version display:** shows for each board the mods with version and identification (see
+  [Versions and labels](#versions-and-labels)). Each board reads this from its own EPROMs, so the page
+  shows what is really plugged in. The NSI only answers with EPROMs from a package that has the live link or the
+  baud rates together with the version display, otherwise the line says "ohne Angabe".
 
 The screen saver needs 2 EPROMs, calculating 4, all others the same 6.
 

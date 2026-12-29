@@ -505,7 +505,7 @@
   // One small base per card looks which modules are there and calls them, so
   // each can be chosen alone or with any other. `ids`: all chosen ones at once.
   // Source: emulator/d11/extra/, tables: emulator/d11/extra_mods.py.
-  const EXTRA = ['saver', 'fault', 'msgs', 'calc', 'prog', 'life', 'form'];
+  const EXTRA = ['saver', 'fault', 'msgs', 'calc', 'prog', 'life', 'form', 'vers'];
   function extraChips(v, ids) {
     const m = ids.map((id) => v.extra.mods[id]);
     return [].concat(m.some((x) => x.npp.length || x.page) ? v.kdepr : [], m.some((x) => x.nge.length) ? v.nge : []);
@@ -685,15 +685,103 @@
     }, PAY.v4274),
   };
 
+  // ---------------------------------------------------------------- versions and identification
+  // One number per mod and firmware version: goes up with every change of what
+  // the mod puts into the EPROMs. tests/test_mods.js keeps a CRC of each and
+  // fails when the contents change but the number does not. 0.x: not yet
+  // proven on a machine.
+  const VERSIONS = {
+    [V707]: { params: '0.2', probe: '0.6', live: '0.19', baud: '0.4', saver: '0.2', fault: '0.2', msgs: '0.2', prog: '0.2', life: '0.2', calc: '0.2', form: '0.2', vers: '0.1' },
+    [V4274]: { params: '0.2', probe: '0.6', live: '0.19', baud: '0.4', saver: '0.2', fault: '0.2', msgs: '0.2', prog: '0.2', life: '0.2', calc: '0.2', form: '0.2', vers: '0.1' },
+  };
+  // order and names as on the version page of the control (extra/nge_vers.s)
+  const NAMES = { params: 'Parameter', probe: '3D-Taster', live: 'Live-Link', baud: 'Baudrate', saver: 'Schoner', fault: 'Fehler', msgs: 'Meldungen',
+    prog: 'Fortschritt', life: 'Standzeit', calc: 'Rechnen', form: 'Programm', vers: 'Versionen' };
+  const SHORT = (name) => ({ '3D-Taster': '3DT', Programm: 'Prg' }[name] || name.slice(0, 3));
+  const MARK = 'D11-MOD ';
+  // EPROMs without a blank place for the text: recognised by their CRC-32
+  const FIXED = { '10d75308': '7.07 NPP E D615 Baudrate 0.4', 'ef5bcb02': '7.07 NPP F D615 Baudrate 0.4', '41e6464': '7.07 NPP G D615 Baudrate 0.4', '34d270ac': '7.07 NPP H D615 Baudrate 0.4' };
+  const id4 = (x) => x.toString(16).toUpperCase().padStart(4, '0');
+  const letters = (ids) => ids.map((id) => BY_ID[id].chip);
+  // Every group of EPROMs read together gets an identification of 4 characters
+  // from its contents: same contents, same characters. Chips of one group with
+  // different ones do not belong together.
+  // -> [{ card, ids, id, mods: [{ id, name, version }] }]; writes it into `out`
+  function stamp(out, sel, version) {
+    const v = SETS[version], groups = [];
+    for (const [key, card] of [['nsi', 'NSI'], ['kdepr', 'NPP'], ['baudNpp', 'NPP'], ['nge', 'NGE']]) {
+      const ids = v[key], at = v.extra.stamp[key];
+      if (!ids.every((id) => out[id])) continue;
+      const all = new Uint8Array(ids.reduce((n, id) => n + out[id].length, 0));
+      ids.reduce((n, id) => { all.set(out[id], n); return n + out[id].length; }, 0);
+      const crc = crc32(all), id = (crc >>> 16) ^ (crc & 0xffff);
+      const mods = Object.keys(NAMES).filter((m) => sel.includes(m) && (key === 'nsi' && m === 'vers' ? true : MODS.find((x) => x.id === m).chips[version].includes(ids[0])))
+        .map((m) => ({ id: m, name: NAMES[m], short: SHORT(NAMES[m]), version: VERSIONS[version][m] }));
+      groups.push({ card, ids, id: id4(id), mods });
+      if (!at) continue;
+      // lane of each chip in the bank the processor reads
+      const wide = ids.length, lane = (x) => (wide === 4 ? BY_ID[x].lane : 1 - ids.indexOf(x)), get = (o) => out[ids.find((x) => lane(x) === o % wide)];
+      const read = (o) => get(o)[Math.floor(o / wide)], put = (o, b) => { if (read(o) !== 0xff) throw new Error(t('err.filler')); get(o)[Math.floor(o / wide)] = b; };
+      const sum = () => { let s = 0; for (const x of ids) for (const b of out[x]) s += b; return s & 0xffff; }, before = sum();
+      if (at.record) {
+        const rec = [id >> 8, id & 0xff].concat(Object.keys(NAMES).map((m) => { const x = mods.find((y) => y.id === m), n = x && x.version.split('.').map(Number); return n ? n[0] * 64 + n[1] : 0; }));
+        rec.forEach((b, i) => put(at.record + i, b));
+      }
+      for (const x of ids) {
+        const text = `${MARK}${version} ${card} ${BY_ID[x].chip} ${id4(id)} ${mods.map((m) => m.name + ' ' + m.version).join(', ')} `;
+        for (let i = 0; i < text.length; i++) put(at.text + wide * i + lane(x), text.charCodeAt(i));
+      }
+      if (at.filler) {                                          // NPP: the ROM sum stays as it was
+        let need = (sum() - before) & 0xffff;
+        for (let o = at.filler[0]; need; o++) { if (o >= at.filler[1]) throw new Error(t('err.compensate')); const k = Math.min(need, 0xff); put(o, 0xff - k); need -= k; }
+        if (sum() !== before) throw new Error(t('err.compensate'));
+      } else if (key === 'nsi') {                               // NSI: the sum in the header is set anew
+        const [a, b] = ids.map((x) => out[x]), o = 10;          // word at 0x80014, range from the header 0x80020..0x9FFFF
+        const s = sum(), head = Array.from({ length: 16 }, (_, i) => a[i] + b[i]).reduce((x, y) => x + y), n = (s - head) & 0xffff;
+        b[o] = n >> 8; a[o] = n & 0xff;
+      }
+    }
+    return groups;
+  }
+  // text of a modded EPROM (a file read back), or null
+  function identify(data) {
+    const f = FIXED[crc32(data.subarray(0, 0x20000)).toString(16)];
+    if (f) return f;
+    const m = Array.from(MARK, (c) => c.charCodeAt(0));
+    for (let i = 0; i + m.length < data.length; i++) {
+      if (data[i] !== m[0] || !m.every((c, k) => data[i + k] === c)) continue;
+      let e = i; while (e < data.length && data[e] >= 0x20 && data[e] < 0x7f) e++;
+      return String.fromCharCode(...data.subarray(i + m.length, e)).trim();
+    }
+    return null;
+  }
+  // The package of all chosen mods. `given`: { values, lists } of the parameter file.
+  function build(chips, sel, version, given) {
+    const out = {}, src = () => Object.assign({}, chips, out), reports = {}, has = (id) => sel.includes(id);
+    const take = (id, r) => { Object.assign(out, r.chips); reports[id] = r.report; };
+    if (has('params')) take('params', modKdepr(src(), given.values, version, given.lists));
+    if (has('probe')) take('probe', modProbe(src(), version));
+    if (has('live')) take('live', modLive(src(), version));
+    if (has('baud')) take('baud', modBaud(src(), has('live'), version));
+    const more = EXTRA.filter(has);
+    if (more.length) take('extra', modExtra(src(), more, version));
+    if (has('vers') && (has('live') || has('baud'))) {           // the NSI tells the version page its mods, too
+      const v = SETS[version];
+      take('nsi', nsiHooks(src(), b64(v.extra.nsi.bin), v.extra.nsi, (stored, sum) => stored === sum(), v.nsi));
+    }
+    return { chips: out, reports, groups: stamp(out, sel, version) };
+  }
+
   // ---------------------------------------------------------------- mod catalogue
-  const SHOTS = { saver: ['saver'], fault: ['fault'], msgs: ['msgs'], calc: ['calc'], prog: ['prog_line', 'prog_page'], life: ['life_page', 'life_warn'], form: ['form_page', 'form_editor'] };
+  const SHOTS = { saver: ['saver'], fault: ['fault'], msgs: ['msgs'], calc: ['calc'], prog: ['prog_line', 'prog_page'], life: ['life_page', 'life_warn'], form: ['form_page', 'form_editor'], vers: ['vers_page'] };
   const chipsOf = (f) => Object.fromEntries(Object.entries(SETS).map(([v, x]) => [v, f(x)]));
+  const status = (id) => t('mod.version', VERSIONS[V707][id] === VERSIONS[V4274][id] ? VERSIONS[V707][id] : Object.entries(VERSIONS).map(([v, x]) => x[id] + ' (' + v + ')').join(', ')) + ' · ' + t('mod.' + id + '.status');
   const MODS = [
     {
       id: 'params',
       get title() { return t('mod.params.title'); },
       get text() { return t('mod.params.text'); },
-      get status() { return t('mod.params.status'); },
+      get status() { return status('params'); },
       chips: chipsOf((v) => v.kdepr),
       needsParams: true,
     },
@@ -701,7 +789,7 @@
       id: 'probe',
       get title() { return t('mod.probe.title'); },
       get text() { return t('mod.probe.text'); },
-      get status() { return t('mod.probe.status'); },
+      get status() { return status('probe'); },
       chips: chipsOf((v) => v.kdepr.concat(v.nge)),
       // emulator screenshots (owner machine data, after the reference travel)
       shots: ['01_main', '02_menu', '03_null', '04_mitte_p2', '05_mitte', '06_kreis_p3',
@@ -712,7 +800,7 @@
       id: 'live',
       get title() { return t('mod.live.title'); },
       get text() { return t('mod.live.text'); },
-      get status() { return t('mod.live.status'); },
+      get status() { return status('live'); },
       chips: chipsOf((v) => v.nsi),
       download: {
         hint: 'live.downloadHint', messages: true,
@@ -732,7 +820,7 @@
       id: 'baud',
       get title() { return t('mod.baud.title'); },
       get text() { return t('mod.baud.text'); },
-      get status() { return t('mod.baud.status'); },
+      get status() { return status('baud'); },
       chips: chipsOf((v) => v.baudNpp.concat(v.nsi)),
       shots: [{ src: 'img/baud/01_konfig_io.png', key: 'shot.baud.menu' },
         { get src() { return 'img/live/' + (I18N && I18N.lang === 'en' ? 'en/' : '') + '10_speed.png'; }, key: 'shot.live.speed' }],
@@ -741,7 +829,7 @@
     id, extra: true,
     get title() { return t('mod.' + id + '.title'); },
     get text() { return t('mod.' + id + '.text'); },
-    get status() { return t('mod.' + id + '.status'); },
+    get status() { return status(id); },
     chips: Object.fromEntries(Object.entries(SETS).filter(([, v]) => v.extra).map(([k, v]) => [k, extraChips(v, [id])])),
     shots: SHOTS[id].map((n) => ({ src: 'img/extra/' + n + '.png', key: 'shot.extra.' + n })),
   })));
@@ -887,6 +975,6 @@
     return { data: out, copies: e.size / data.length, eprom: e };
   }
 
-  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, modExtra, EXTRA, SETS, textChips, messageTable, zipStore, unzip, encode, hex };
+  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, modExtra, EXTRA, SETS, VERSIONS, NAMES, stamp, identify, build, textChips, messageTable, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

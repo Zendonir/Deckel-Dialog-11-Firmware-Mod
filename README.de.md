@@ -35,16 +35,16 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 
 | Mod | Firmware-Stand | Ändert | Prüfstand |
 |---|---|---|---|
-| Parameter-Hardcoding | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
-| Parameter-Hardcoding | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
-| 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
-| 3D-Taster (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
+| Parameter-Hardcoding, Version 0.2 | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
+| Parameter-Hardcoding, Version 0.2 | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
+| 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation, Version 0.6 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
+| 3D-Taster, Version 0.6 (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
 | Live-Link: PC-Verbindung mit D11 Link, Version 0.19 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Live-Link, Version 0.19 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.4 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Baudratenerweiterung, Version 0.4 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
-| Weitere Mods, Version 0.1 (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
-| Weitere Mods, Version 0.1 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Weitere Mods, Version 0.2 (Versionsanzeige 0.1) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Weitere Mods, Version 0.2 (Versionsanzeige 0.1) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
@@ -52,6 +52,25 @@ dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
 Alle Mods gibt es für 7.07 und 4.274B. Die Seite erkennt den Stand an deinen EPROMs.
 Die unten genannten Adressen gelten für 7.07. Mit 4.274B meldet die Steuerung ihren freien
 Programmspeicher nicht: D11 Link kann dort nicht vorab sagen, dass ein Programm zu groß ist.
+
+### Versionen und Beschriftung
+Jeder Mod hat je Firmware-Stand eine eigene Versionsnummer. Sie steht auf der Seite, in der
+LIESMICH und in den EPROMs und steigt mit jeder Änderung am Inhalt.
+
+Dazu bekommt jede EPROM-Gruppe einer Karte einen **Stand** aus 4 Zeichen, zum Beispiel
+`NPP I K L M  B2B4`. Er wird aus dem Inhalt berechnet: gleicher Inhalt, gleicher Stand. So passt die Beschriftung
+mit Chip und Stand (`NPP K  B2B4`) auf jedes EPROM.
+
+- Alle EPROMs einer Gruppe müssen denselben Stand tragen.
+- Hat eine Gruppe im neuen Paket denselben Stand wie vorher, muss sie nicht neu gebrannt werden.
+- Auch andere Maschinenparameter ergeben einen anderen Stand.
+
+Das Paket enthält die Liste in der LIESMICH, `Etiketten_12mm.html` und `Etiketten_9mm.html` (je Bandbreite, ein Etikett je Seite; auf 9 mm ohne Sockel, Summe und Datum) und
+`Etiketten.csv` (Datenbank für den P-touch Editor) für einen Etikettendrucker und die Summe jeder
+Datei zum Vergleich mit dem Brenner. Der Stand und die Mods stehen auch als lesbarer Text in jedem
+geänderten EPROM (Suche nach `D11-MOD`); ausgenommen sind NPP E, F, G, H von 7.07, dort ist kein Platz frei.
+Ein ausgelesenes EPROM lässt sich auf der Seite hochladen: Sie nennt Chip, Stand und Mods.
+Pakete von vor dem 29.12.2026 haben diese Angaben nicht.
 
 ### Parameter-Hardcoding (KDEPR)
 - Die NPP liest beim Start mit **leerem CMOS** jeden fehlenden Maschinenparameter aus
@@ -238,7 +257,7 @@ Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/PC_LIVE_LINK_PROTOCOL.md`.
 
 ### Weitere Mods
-Sieben kleine Mods, jeder einzeln wählbar und mit allen anderen mischbar. Sie laufen ohne PC.
+Acht kleine Mods, jeder einzeln wählbar und mit allen anderen mischbar. Sie laufen ohne PC.
 Seiten mit Anzeigen und Eingaben stehen im Info-Menü: Taste **Info**, dann blättert
 **Softkey 5** („Zusatz-anzeige“) von Seite zu Seite. **Softkey 8** ist die Funktion der Seite.
 Regeltoleranz, Endschalter und Verriegelungen werden von keinem dieser Mods geändert.
@@ -268,6 +287,11 @@ Regeltoleranz, Endschalter und Verriegelungen werden von keinem dieser Mods geä
   Softkey 8. Die Steuerung schreibt die Sätze wie getippt; jede Taste hält das an. Mit „M30 am
   Ende = 0“ lassen sich mehrere Formen hintereinander schreiben. Vor dem ersten Lauf wie
   jedes neue Programm im Test und in der Luft prüfen.
+
+- **Versionsanzeige:** zeigt je Karte die Mods mit Version und Stand (siehe
+  [Versionen und Beschriftung](#versionen-und-beschriftung)). Jede Karte liest das aus ihren
+  eigenen EPROMs. Es steht dort also, was wirklich steckt. Die NSI meldet sich nur, wenn ihre EPROMs aus einem
+  Paket mit Live-Link oder Baudrate und Versionsanzeige sind, sonst steht dort „ohne Angabe“.
 
 Der Bildschirmschoner braucht 2 EPROMs, das Rechnen 4, alle anderen dieselben 6.
 
