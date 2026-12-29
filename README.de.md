@@ -41,8 +41,8 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | 3D-Taster, Version 0.6 (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
 | Live-Link: PC-Verbindung mit D11 Link, Version 0.21 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Live-Link, Version 0.21 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
-| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.8 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Baudratenerweiterung, Version 0.8 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
+| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.9 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Baudratenerweiterung, Version 0.9 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
 | Weitere Mods, Version 0.3 (Rechnen 0.2) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
 | Weitere Mods, Version 0.3 (Rechnen 0.2) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
 
@@ -215,6 +215,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
 
 | Version | Neu |
 |---|---|
+| 0.19.14 | Werkzeugtabelle mit allen Feldern der Steuerung (R, L, FE, FEU, FZ, FZU, S, X, Y, Z, RV, mm/Zoll, Name); ein Wort, das die Steuerung nicht kennt, wird vor dem Senden abgelehnt, sonst leert sie das Werkzeug ohne Meldung. Namen über 72 Zeichen und Wörter über 16 Zeichen werden ebenfalls abgelehnt. Weniger Last: Pause zwischen zwei Abfragen (1 s, einstellbar), Achsmonitor abschaltbar (Emulator) |
 | 0.19.13 | Mit Live-Link 0.21: Störungen der Leitung zum Bedienpult stehen im Protokoll („Leitung zum Bedienpult: …“) (Emulator) |
 | 0.19.12 | Laufzeit nach einem Nachladen, das begann, bevor sich der PC bei der frisch eingeschalteten Steuerung gemeldet hatte (dann ohne Live-Daten): zählt ab dem ersten nachgeladenen Block und steht dort als „mehr als …“, vorher viel zu kurz (Emulator) |
 | 0.19.11 | Steuerung auf Zoll gestellt: Programme aus dem Baukasten beginnen mit `G71` (mm), Werkzeuge mit `I/M:I` behalten 5 Nachkommastellen und übernehmen die Länge in Zoll, der Kreisdurchmesser im Messprotokoll bleibt in mm. Klarere Texte, wenn eine Übertragung nach einer Leitungsstörung endet, und am Satzende (Emulator) |
@@ -250,10 +251,11 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
   genügen die beiden NSI-EPROMs.
 - Behebt nebenbei einen Fehler der Original-Firmware: Beim Senden ohne LSV2 (KD7,
   Auslesen) ging selten ein falsches Zeichen hinaus, bei schneller Leitung öfter.
-- **Neu in 0.8 (nur NSI A, B; nur im Emulator geprüft):** Mit dem Live-Link hört die Steuerung immer auf die PC-Leitung.
-  Bei 57600 Baud reichten Störzeichen auf dem Kabel (10 ms, zehnmal je Sekunde), damit Meldung 4119 „Kommunikation mit
-  Bedienpult gestört“ kam. Das Bedienpult hat jetzt Vorrang. Ob das die Meldung an der Maschine erklärt, ist noch nicht
-  geprüft. Mit älteren Ständen hilft im Emulator eine Rate bis 19200 Baud, auch in D11 Link.
+- **Neu in 0.9 (nur NSI A, B; nur im Emulator geprüft):** Solange die NSI das Bedienpult bedient, werden Zeichen vom PC nur
+  noch zwischengespeichert. Mit älteren Ständen und Live-Link war bei 57600 Baud die Zeit dafür knapp: Bei etwas
+  langsamerer NSI gab es im Emulator auch ohne Störung Wiederholungen am Bedienpult, bei deutlich langsamerer Meldung 4119
+  „Kommunikation mit Bedienpult gestört“. Ob das die Meldung an der Maschine erklärt, ist noch nicht geprüft. Mit älteren
+  Ständen hilft im Emulator eine Rate bis 19200 Baud, auch in D11 Link. Seit 0.8 halten auch Störzeichen auf dem Kabel das Bedienpult nicht mehr auf.
 - Neu in 0.7 (nur NSI A, B): Während die NSI das Bedienpult bedient, sendet sie nicht zum PC. Im Emulator kam beim
   Auslesen mit 57600 Baud ein Zeichen zum Bedienpult zu spät, der Austausch musste wiederholt werden; auf einer langsamer
   laufenden Karte brach die Übertragung ab. Ob das Meldung 4119 an der Maschine erklärt, ist noch nicht geprüft.

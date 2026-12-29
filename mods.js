@@ -606,14 +606,14 @@
   const BAUD_TELE = { addr: 0x085a56, original: 0x3d51b7f8 };
   const BAUD = { code: 0x9e200, hooks: [
     [0x085a56, 6, 0xdad922a1, 0x9e200, '4ef9', ''],            // telegram check, passed on to the live link
-    [0x085908, 6, 0xe0cfbff5, 0x9e3be, '4eb9', ''],            // idle listener
+    [0x085908, 6, 0xe0cfbff5, 0x9e4a0, '4eb9', ''],            // idle listener
     [0x094f08, 6, 0x3495232a, 0x9e36c, '4eb9', ''],            // start
-    [0x094ad4, 10, 0x7150e0e4, 0x9e408, '4ef9', '4e714e71'],   // port setup
-    [0x09441a, 10, 0x56d9150b, 0x9e526, '4ef9', '4e714e71'],   // 100 ms tick
-    [0x094e20, 8, 0x54e96cfb, 0x9e5c4, '4ef9', '4e71'],        // put into a send queue: store, then count
-    [0x095298, 6, 0x9da3f6fd, 0x9e542, '4ef9', ''],            // task switch
-    [0x090364, 6, 0x130012fc, 0x9e384, '4eb9', ''],            // operator panel served: the PC line waits
-    [0x0925ba, 8, 0x1319e333, 0x9e650, '4ef9', '4e71'],        // interrupt: short way for plain characters and noise
+    [0x094ad4, 10, 0x7150e0e4, 0x9e4ea, '4ef9', '4e714e71'],   // port setup
+    [0x09441a, 10, 0x56d9150b, 0x9e608, '4ef9', '4e714e71'],   // 100 ms tick
+    [0x094e20, 8, 0x54e96cfb, 0x9e6a6, '4ef9', '4e71'],        // put into a send queue: store, then count
+    [0x095298, 6, 0x9da3f6fd, 0x9e624, '4ef9', ''],            // task switch
+    [0x090364, 6, 0x130012fc, 0x9e38a, '4eb9', ''],            // operator panel served: the PC line waits
+    [0x0925ba, 8, 0x1319e333, 0x9e768, '4ef9', '4e71'],        // interrupt: short way for plain characters and noise
   ] };
   const BAUD_NPP = ['NPP_E', 'NPP_F', 'NPP_G', 'NPP_H'];
   const BAUD_MENU = {                                          // offsets in bank 0x080000
@@ -692,10 +692,10 @@
   // fails when the contents change but the number does not. 0.x: not yet
   // proven on a machine.
   const VERSIONS = {
-    [V707]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.8', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
-    [V4274]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.8', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
+    [V707]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
+    [V4274]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
   };
-  // The menu part of the baud rate extension (NPP) has its own number: 0.7 and 0.8 changed the NSI only.
+  // The menu part of the baud rate extension (NPP) has its own number: 0.7 to 0.9 changed the NSI only.
   const BAUD_MENU_VERSION = '0.6';
   // order and names as on the version page of the control (extra/nge_vers.s)
   const NAMES = { params: 'Parameter', probe: '3D-Taster', live: 'Live-Link', baud: 'Baudrate', saver: 'Schoner', fault: 'Fehler', msgs: 'Meldungen',
@@ -808,10 +808,10 @@
       download: {
         hint: 'live.downloadHint', messages: true,
         files: [
-          { href: 'download/D11-Link_0.19.13_Setup.exe', key: 'live.setup',
-            sha256: '3deda7e9f7f00424a7b080b334d622a8915816baa6e4c153726cd8a34c8ea1e2' },
-          { href: 'download/D11-Link_0.19.13_Windows.zip', key: 'live.download',
-            sha256: '06281223e46cdf761caf127aaf0f9dd97226fcaa7f0a928755b31fe236b0ea94' },
+          { href: 'download/D11-Link_0.19.14_Setup.exe', key: 'live.setup',
+            sha256: '50ed5b40146bd6ba19cecd7760af12639ab4bd2c8d0729335993015c188e0be0' },
+          { href: 'download/D11-Link_0.19.14_Windows.zip', key: 'live.download',
+            sha256: '39c8aa08514f941fcdfc01cbefd886f7dc74cc3e7f7cb22532793e77f9c00993' },
         ],
       },
       // PC program D11 Link in its demo mode

@@ -39,8 +39,8 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | 3D probe, version 0.6 (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
 | Live link: PC connection with D11 Link, version 0.21 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Live link, version 0.21 (beta) | 4.274B | NSI chips A, B | in the emulator |
-| Baud rate extension: 38400 and 57600 baud, version 0.8 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
-| Baud rate extension, version 0.8 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
+| Baud rate extension: 38400 and 57600 baud, version 0.9 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Baud rate extension, version 0.9 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
 | More mods, version 0.3 (calculating 0.2) (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control, version display | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver NGE only, calculating NPP only | tested in the emulator |
 | More mods, version 0.3 (calculating 0.2) (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver NGE only, calculating NPP only | tested in the emulator |
 
@@ -208,6 +208,7 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
 
 | Version | New |
 |---|---|
+| 0.19.14 | Tool table with all fields of the control (R, L, FE, FEU, FZ, FZU, S, X, Y, Z, RV, mm/inch, name); a word the control does not know is refused before sending, it would empty the tool without a message. Names over 72 characters and words over 16 characters are refused as well. Less load: pause between two rounds of questions (1 s, can be set), axis monitor can be switched off (emulator) |
 | 0.19.13 | With live link 0.21: faults of the line to the operator panel are in the log ("Line to the operator panel: …") (emulator) |
 | 0.19.12 | Running time after a reload that began before the PC had identified itself to the control just switched on (no live data then): counted from the first reloaded block and shown as "more than …", before it was far too short (emulator) |
 | 0.19.11 | Control set to inch: programs from the builder start with `G71` (mm), tools marked `I/M:I` keep 5 decimals and take over the length in inch, the circle diameter of the measuring record stays in mm. Clearer texts when a transfer ends after a line fault and at the end of a block (emulator) |
@@ -244,10 +245,11 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
   NSI EPROMs are enough for that.
 - Also fixes an error of the original firmware: when sending without LSV2 (KD7,
   output), a wrong character went out now and then, more often on a fast line.
-- **New in 0.8 (NSI A, B only; tested in the emulator only):** with the live link the control always listens to the PC
-  line. At 57600 baud noise on the cable (10 ms, ten times a second) was enough for message 4119 "Kommunikation mit
-  Bedienpult gestört". The operator panel now comes first. Whether this explains the message on the machine is not yet
-  tested. With older versions a rate up to 19200 baud helps in the emulator, in D11 Link as well.
+- **New in 0.9 (NSI A, B only; tested in the emulator only):** while the NSI serves the operator panel, characters from the
+  PC are only kept for later. With older versions and the live link the time was short at 57600 baud: with a slightly
+  slower NSI the panel had to repeat in the emulator even without any disturbance, with a much slower one message 4119
+  "Kommunikation mit Bedienpult gestört" came. Whether this explains the message on the machine is not yet tested. With older versions a rate up to 19200 baud helps in the
+  emulator, in D11 Link as well. Since 0.8 noise on the cable does not hold up the operator panel either.
 - New in 0.7 (NSI A, B only): the NSI does not send to the PC while it serves the operator panel. In the emulator a
   character to the panel came too late during output at 57600 baud and the exchange had to be repeated; on a board
   running slower the transfer broke off. Whether this explains message 4119 on the machine is not yet tested.
