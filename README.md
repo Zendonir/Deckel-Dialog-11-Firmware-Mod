@@ -181,8 +181,8 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
 
 | Version | New |
 |---|---|
-| 0.19.11 | Control set to inch: programs from the builder start with `G71` (mm), tools marked `I/M:I` keep 5 decimals and take over the length in inch, the circle diameter of the measuring record stays in mm. Clearer texts when a transfer ends after a line fault and at the end of a block (emulator) |
 | 0.19.12 | Running time after a reload that began before the PC had identified itself to the control just switched on (no live data then): counted from the first reloaded block and shown as "more than …", before it was far too short (emulator) |
+| 0.19.11 | Control set to inch: programs from the builder start with `G71` (mm), tools marked `I/M:I` keep 5 decimals and take over the length in inch, the circle diameter of the measuring record stays in mm. Clearer texts when a transfer ends after a line fault and at the end of a block (emulator) |
 | 0.19.10 | With live link 0.18: the log tells after reading in at the panel (DNC lokal) when the control did not take the program over (message 8202) or the checksum is wrong (8102). Delete messages at the control: 7.07 shows an old one again after each input, the log then names both possibilities. Clearer text when deleting is refused (emulator, 7.07 and 4.274B) |
 | 0.19.9 | Reading in with DNC lokal: note that message 8102 on the control means a damaged program (delete it there, transfer again) |
 | 0.19.8 | A lost end-of-transmission character is sent again: the control waited for it, and reading or sending broke off (emulator, 7.07 and 4.274B) |
