@@ -612,8 +612,8 @@
     [0x09441a, 10, 0x56d9150b, 0x9e526, '4ef9', '4e714e71'],   // 100 ms tick
     [0x094e20, 8, 0x54e96cfb, 0x9e5c4, '4ef9', '4e71'],        // put into a send queue: store, then count
     [0x095298, 6, 0x9da3f6fd, 0x9e542, '4ef9', ''],            // task switch
-    [0x090364, 6, 0x130012fc, 0x9e384, '4eb9', ''],            // operator panel served: no sending meanwhile
-    [0x0925ba, 8, 0x1319e333, 0x9e616, '4ef9', '4e71'],        // interrupt: short way for plain characters
+    [0x090364, 6, 0x130012fc, 0x9e384, '4eb9', ''],            // operator panel served: the PC line waits
+    [0x0925ba, 8, 0x1319e333, 0x9e650, '4ef9', '4e71'],        // interrupt: short way for plain characters and noise
   ] };
   const BAUD_NPP = ['NPP_E', 'NPP_F', 'NPP_G', 'NPP_H'];
   const BAUD_MENU = {                                          // offsets in bank 0x080000
@@ -692,10 +692,10 @@
   // fails when the contents change but the number does not. 0.x: not yet
   // proven on a machine.
   const VERSIONS = {
-    [V707]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.7', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
-    [V4274]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.7', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
+    [V707]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.8', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
+    [V4274]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.8', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
   };
-  // The menu part of the baud rate extension (NPP) has its own number: 0.7 changed the NSI only.
+  // The menu part of the baud rate extension (NPP) has its own number: 0.7 and 0.8 changed the NSI only.
   const BAUD_MENU_VERSION = '0.6';
   // order and names as on the version page of the control (extra/nge_vers.s)
   const NAMES = { params: 'Parameter', probe: '3D-Taster', live: 'Live-Link', baud: 'Baudrate', saver: 'Schoner', fault: 'Fehler', msgs: 'Meldungen',
