@@ -188,6 +188,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
 | Version | Neu |
 |---|---|
 | 0.19.11 | Steuerung auf Zoll gestellt: Programme aus dem Baukasten beginnen mit `G71` (mm), Werkzeuge mit `I/M:I` behalten 5 Nachkommastellen und übernehmen die Länge in Zoll, der Kreisdurchmesser im Messprotokoll bleibt in mm. Klarere Texte, wenn eine Übertragung nach einer Leitungsstörung endet, und am Satzende (Emulator) |
+| 0.19.12 | Laufzeit nach einem Nachladen, das begann, bevor sich der PC bei der frisch eingeschalteten Steuerung gemeldet hatte (dann ohne Live-Daten): zählt ab dem ersten nachgeladenen Block und steht dort als „mehr als …“, vorher viel zu kurz (Emulator) |
 | 0.19.10 | Mit Live-Link 0.18: Nach dem Einlesen am Pult (DNC lokal) steht im Protokoll, wenn die Steuerung das Programm nicht übernommen hat (Meldung 8202) oder die Prüfsumme falsch ist (8102). Meldungen am Pult löschen: 7.07 zeigt eine alte nach jedem Einlesen erneut, dann nennt das Protokoll beide Möglichkeiten. Klarerer Text, wenn Löschen abgelehnt wird (Emulator, 7.07 und 4.274B) |
 | 0.19.9 | Einlesen über DNC lokal: Hinweis, dass Meldung 8102 an der Steuerung ein fehlerhaftes Programm bedeutet (dort löschen, neu übertragen) |
 | 0.19.8 | Ein verlorenes Übertragungsende (EOT) wird noch einmal gesendet: Die Steuerung wartete darauf, Lesen oder Senden brach ab (Emulator, 7.07 und 4.274B) |
