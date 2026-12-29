@@ -63,7 +63,7 @@ with chip and identification (`NPP K  B2B4`) is enough for each EPROM.
 - If a group has the same identification in a newer package, there is no need to burn it again.
 - Other machine parameters give another identification, too.
 
-The package holds the list in its README, `P-touch_12mm.lbx` and `P-touch_9mm.lbx` for P-touch Editor (made for the PT-P750W, one sheet per EPROM, 38 mm long), `Labels_12mm.html` and `Labels_9mm.html` (per tape width, one label per page; 9 mm without socket, sum and date) and
+The package holds the list in its README, `P-touch_12mm.lbx` and `P-touch_9mm.lbx` for P-touch Editor (made for the PT-P750W, one sheet per EPROM, 27C512 35 mm long, 27C010 and larger 39 mm), `Labels_12mm.html` and `Labels_9mm.html` (per tape width, one label per page; 9 mm without socket, sum and date) and
 `Labels.csv` (database for P-touch Editor) for a label printer, and the sum of each file to compare
 with the programmer. Identification and mods are also readable text in every changed EPROM (search for
 `D11-MOD`), except NPP E, F, G, H of 7.07, which have no free space. An EPROM read back can be uploaded to

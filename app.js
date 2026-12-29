@@ -398,26 +398,27 @@
 
   // ------------------------------------------------------------ step 3: build
   // One label per EPROM for a label printer: 12 or 9 mm tape (about 1 mm of each
-  // edge is not printed), 38 mm long, one page each. 9 mm: without socket, sum
+  // edge is not printed), one page each, as long as the EPROM allows. 9 mm: without socket, sum
   // and date, short names when there are many mods. The same as a table for P-touch Editor.
+  const LABEL_MM = { 28: 35, 32: 39 };      // longest label by pins of the EPROM (DIP28, DIP32)
   const today = () => new Date().toLocaleDateString(I.lang === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
   function labelSheet(labels, mm) {
     const wide = mm === 12;
     return `<!DOCTYPE html><html lang="${I.lang}"><meta charset="utf-8"><title>${t('labels.title')}</title><style>
-@page{size:38mm ${mm}mm;margin:0}body{margin:0;font:1.7mm/1.65mm Arial,sans-serif;color:#000}p{font:4mm/1.4 Arial,sans-serif;margin:5mm;max-width:150mm}
-div{box-sizing:border-box;width:38mm;height:${mm}mm;padding:1.1mm 1mm 0;overflow:hidden;break-after:page}div:last-child{break-after:auto}
+${Object.values(LABEL_MM).map((x) => `@page l${x}{size:${x}mm ${mm}mm;margin:0}.l${x}{page:l${x};width:${x}mm}`).join('')}body{margin:0;font:1.7mm/1.65mm Arial,sans-serif;color:#000}p{font:4mm/1.4 Arial,sans-serif;margin:5mm;max-width:150mm}
+div{box-sizing:border-box;height:${mm}mm;padding:1.1mm 1mm 0;overflow:hidden;break-after:page}div:last-child{break-after:auto}
 b{font-size:3.2mm;line-height:3.1mm}b.r{float:right}span{display:block}span{letter-spacing:-.02mm}i{font:2mm/3.1mm Arial;margin-left:2mm}
 @media print{p{display:none}}@media screen{div{border:.2mm solid #999;margin:0 5mm 2mm;display:inline-block}}</style><p>${t('labels.hint', mm)}</p>
-${labels.map((l) => `<div><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b class="r">${l.id}</b>${wide ? `<span>${[l.version, l.socket, '\u03a3 ' + l.sum, today()].filter(Boolean).join(' · ')}</span>` : ''}<span>${(wide || l.mods.length < 80 ? l.mods : l.short).replace(/ (?=\d)/g, '\u00a0')}</span></div>`).join('\n')}
+${labels.map((l) => `<div class="l${l.long}"><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b class="r">${l.id}</b>${wide ? `<span>${[l.version, l.socket, '\u03a3 ' + l.sum, today()].filter(Boolean).join(' · ')}</span>` : ''}<span>${(wide || l.mods.length < 80 ? l.mods : l.short).replace(/ (?=\d)/g, '\u00a0')}</span></div>`).join('\n')}
 </html>\n`;
   }
   // The same labels as a file for P-touch Editor (LBX = ZIP with label.xml and
-  // prop.xml), one sheet per EPROM, 38 mm long. The mods are printed as large as
+  // prop.xml), one sheet per EPROM. The mods are printed as large as
   // the room allows, with short names when there are many.
   const TAPE = { 9: { width: 25.6, format: 258 }, 12: { width: 33.6, format: 259 } };
   async function labelLbx(labels, mm) {
     const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const tape = TAPE[mm], long = 107.7, pt = (x) => x.toFixed(1).replace('.0', '') + 'pt';
+    const tape = TAPE[mm], pt = (x) => x.toFixed(1).replace('.0', '') + 'pt';
     const font = (size, bold) => `<text:ptFontInfo><text:logFont name="Arial" width="${pt(size * 0.44)}" italic="false" weight="${bold ? 700 : 400}" charSet="0" pitchAndFamily="34"></text:logFont>`
       + `<text:fontExt effect="NOEFFECT" underline="0" strikeout="0" size="${pt(size)}" orgSize="28.8pt" textColor="#000000" textPrintColorNumber="1"></text:fontExt></text:ptFontInfo>`;
     const text = (n, x, y, w, h, align, size, bold, lines) => `<text:text><pt:objectStyle x="${pt(x)}" y="${pt(y)}" width="${pt(w)}" height="${pt(h)}" backColor="#FFFFFF" backPrintColorNumber="0" ropMode="COPYPEN" angle="0" anchor="TOPLEFT" flip="NONE">`
@@ -445,11 +446,11 @@ ${labels.map((l) => `<div><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b
     };
     let n = 0;
     const sheets = labels.map((l) => {
-      const print = tape.width - 5.6;
+      const print = tape.width - 5.6, long = Math.floor(l.long / 25.4 * 720) / 10;
       const w = long - 11.2, h = print - 9, room = w - 3;
       const mods = fit(l.mods.split(', '), room, h, 4.6) || fit(l.short.split(', '), room, h, 4) || { size: 4, rows: wrap(l.short.split(', '), 4, room) };
       const body = text(++n, 5.6, 2.8, 62, 9, 'LEFT', 7.5, true, [`${l.chip} ${l.socket}`.trim() + ` ${l.version}`])
-        + text(++n, 69, 2.8, 33, 9, 'RIGHT', 7.5, true, [l.id])
+        + text(++n, w - 18.4, 2.8, 24, 9, 'RIGHT', 7.5, true, [l.id])
         + text(++n, 5.6, 11.8, w, h, 'LEFT', mods.size, false, mods.rows);
       return `<style:sheet name="${esc(l.chip)}"><style:paper media="0" width="${pt(tape.width)}" height="${pt(long)}" marginLeft="2.8pt" marginTop="5.6pt" marginRight="2.8pt" marginBottom="5.6pt" orientation="landscape" autoLength="false" monochromeDisplay="true" printColorDisplay="false" printColorsID="0" paperColor="#FFFFFF" paperInk="#000000" split="1" format="${tape.format}" backgroundTheme="0" printerID="26672" printerName="Brother PT-P750W"></style:paper>`
         + `<style:cutLine regularCut="0pt" freeCut=""></style:cutLine><style:backGround x="5.6pt" y="2.8pt" width="${pt(long - 11.2)}" height="${pt(print)}" brushStyle="NULL" brushId="0" userPattern="NONE" userPatternId="0" color="#000000" printColorNumber="1" backColor="#FFFFFF" backPrintColorNumber="0"></style:backGround><pt:objects>${body}</pt:objects></style:sheet>`;
@@ -464,7 +465,7 @@ ${labels.map((l) => `<div><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b
     }
     return M.zipStore(parts);
   }
-  const labelTable = (labels) => '\ufeff' + [t('labels.columns').split(',')].concat(labels.map((l) => [l.chip, l.id, l.version, l.socket, l.sum, today(), l.mods, l.short]))
+  const labelTable = (labels) => '\ufeff' + [t('labels.columns').split(',')].concat(labels.map((l) => [l.chip, l.id, l.version, l.socket, l.sum, today(), l.mods, l.short, l.long]))
     .map((r) => r.map((x) => `"${x}"`).join(',')).join('\r\n') + '\r\n';
   function log(s) { const l = $('log'); l.hidden = false; l.textContent += s + '\n'; }
   $('start').addEventListener('click', async () => {
@@ -522,7 +523,7 @@ ${labels.map((l) => `<div><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b
           t('readme.shaNew', await M.sha256(img)), t('readme.shaOrig', k.sha256));
         const data = x ? x.data : img, sum = (data.reduce((a, b) => a + b, 0) & 0xffff).toString(16).toUpperCase().padStart(4, '0');
         lines.push(t('readme.burn', mark[id].id, sum));
-        labels.unshift({ chip: `${mark[id].card} ${k.chip}`, socket: k.ic !== k.chip ? k.ic : '', version, id: mark[id].id, sum, mods: modList(mark[id]), short: modList(mark[id], true) });
+        labels.unshift({ chip: `${mark[id].card} ${k.chip}`, socket: k.ic !== k.chip ? k.ic : '', version, id: mark[id].id, sum, mods: modList(mark[id]), short: modList(mark[id], true), long: LABEL_MM[(x ? x.eprom : M.EPROMS.find((e) => e.id === M.ORIGINAL_EPROM[img.length])).pins] });
         if (x) lines.push(t('readme.eprom', x.eprom.label, x.copies), t('readme.shaFile', await M.sha256(x.data)));
         log(`  ${fn}`);
       }
