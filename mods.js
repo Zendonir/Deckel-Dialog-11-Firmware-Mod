@@ -628,11 +628,11 @@
       [0x008d25, 0x94d16506, '0000000000'],
       [0x008d35, 0xc0175631, '353736303000'],
       [0x008d41, 0xb7179505, '3338343030000000'],
-      [0x008730, 0x489d3cd4, '4e71'],
-      [0x0087c0, 0x51860d95, '4e71'],
+      [0x00871a, 0xf2dbb1d5, '143b200460120001020104050606080c090b0a0d0e0f0000'],
+      [0x0087aa, 0x748aded5, '143b20046012000104030405060808090b0d0c0a0e0f0000'],
       [0x009d89, 0xdbb4a3a6, '0d'],
     ],
-    dead: [0x8d25, 0x8d26, 0x8d27, 0x8d28, 0x8d29, 0x8d47, 0x8d48],    // unused bytes: raise the sum
+    dead: [0x8730, 0x8731, 0x87c0, 0x87c1, 0x8d25, 0x8d26, 0x8d27, 0x8d28, 0x8d29, 0x8d47, 0x8d48],    // unused bytes: raise the sum
     padding: [0x8cde, 0x8cdf, 0x8d61, 0x8d62, 0x8d63],                 // 0xFF between functions: lower it
   };
   function modBaudMenu(chips, version) {
@@ -691,15 +691,16 @@
   // fails when the contents change but the number does not. 0.x: not yet
   // proven on a machine.
   const VERSIONS = {
-    [V707]: { params: '0.2', probe: '0.6', live: '0.20', baud: '0.5', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.2' },
-    [V4274]: { params: '0.2', probe: '0.6', live: '0.20', baud: '0.5', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.2' },
+    [V707]: { params: '0.2', probe: '0.6', live: '0.20', baud: '0.6', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
+    [V4274]: { params: '0.2', probe: '0.6', live: '0.20', baud: '0.6', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
   };
   // order and names as on the version page of the control (extra/nge_vers.s)
   const NAMES = { params: 'Parameter', probe: '3D-Taster', live: 'Live-Link', baud: 'Baudrate', saver: 'Schoner', fault: 'Fehler', msgs: 'Meldungen',
     prog: 'Fortschritt', life: 'Standzeit', calc: 'Rechnen', form: 'Programm', vers: 'Versionen' };
   const MARK = 'D11-MOD ';
-  // EPROMs without a blank place for the text: recognised by their CRC-32 (the same with 0.4)
-  const FIXED = { '10d75308': '7.07 NPP E D615 Baudrate 0.5', 'ef5bcb02': '7.07 NPP F D615 Baudrate 0.5', '41e6464': '7.07 NPP G D615 Baudrate 0.5', '34d270ac': '7.07 NPP H D615 Baudrate 0.5' };
+  // EPROMs without a blank place for the text: recognised by their CRC-32 (0.4 is the same as 0.5)
+  const FIXED = { 'd72072d2': '7.07 NPP E 74E5 Baudrate 0.6', 'dcacaaff': '7.07 NPP F 74E5 Baudrate 0.6', '434b742c': '7.07 NPP G 74E5 Baudrate 0.6', 'cae48b4': '7.07 NPP H 74E5 Baudrate 0.6',
+    '10d75308': '7.07 NPP E D615 Baudrate 0.5', 'ef5bcb02': '7.07 NPP F D615 Baudrate 0.5', '41e6464': '7.07 NPP G D615 Baudrate 0.5', '34d270ac': '7.07 NPP H D615 Baudrate 0.5' };
   const id4 = (x) => x.toString(16).toUpperCase().padStart(4, '0');
   const letters = (ids) => ids.map((id) => BY_ID[id].chip);
   // Every group of EPROMs read together gets an identification of 4 characters

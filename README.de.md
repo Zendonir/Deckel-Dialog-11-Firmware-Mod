@@ -41,10 +41,10 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | 3D-Taster, Version 0.6 (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
 | Live-Link: PC-Verbindung mit D11 Link, Version 0.20 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Live-Link, Version 0.20 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
-| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.5 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Baudratenerweiterung, Version 0.5 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
-| Weitere Mods, Version 0.3 (Rechnen und Versionsanzeige 0.2) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
-| Weitere Mods, Version 0.3 (Rechnen und Versionsanzeige 0.2) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.6 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Baudratenerweiterung, Version 0.6 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
+| Weitere Mods, Version 0.3 (Rechnen 0.2) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Weitere Mods, Version 0.3 (Rechnen 0.2) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
@@ -237,7 +237,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
 
 ### Baudratenerweiterung
 - 38400 und 57600 Baud stehen auf der Seite KONFIG I/O zur Wahl, je Gerät, auf
-  Kanal 1 und 2. Reihenfolge dort: … 4800, 38400, 9600, 19200, 57600. Die bisherigen
+  Kanal 1 und 2. Reihenfolge dort: … 4800, 9600, 19200, 38400, 57600 (bis 0.5 stand 38400 vor 9600). Die bisherigen
   Raten bleiben. Kein Umbau an der Hardware, kein bestimmtes PC-Programm nötig.
 - Zusammen mit dem Live-Link kann D11 Link die Rate selbst anheben (`R BR <Rate>`).
   Etwa 5 Sekunden ohne gültiges Telegramm: zurück zur Rate aus KONFIG I/O. Dafür

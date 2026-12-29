@@ -39,10 +39,10 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | 3D probe, version 0.6 (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
 | Live link: PC connection with D11 Link, version 0.20 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Live link, version 0.20 (beta) | 4.274B | NSI chips A, B | in the emulator |
-| Baud rate extension: 38400 and 57600 baud, version 0.5 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
-| Baud rate extension, version 0.5 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
-| More mods, version 0.3 (calculating and version display 0.2) (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control, version display | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver NGE only, calculating NPP only | tested in the emulator |
-| More mods, version 0.3 (calculating and version display 0.2) (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver NGE only, calculating NPP only | tested in the emulator |
+| Baud rate extension: 38400 and 57600 baud, version 0.6 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Baud rate extension, version 0.6 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
+| More mods, version 0.3 (calculating 0.2) (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control, version display | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver NGE only, calculating NPP only | tested in the emulator |
+| More mods, version 0.3 (calculating 0.2) (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver NGE only, calculating NPP only | tested in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
@@ -230,7 +230,8 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
 
 ### Baud rate extension
 - 38400 and 57600 baud can be chosen on the page KONFIG I/O, per device, on channel
-  1 and 2. Order there: … 4800, 38400, 9600, 19200, 57600. The previous rates stay.
+  1 and 2. Order there: … 4800, 9600, 19200, 38400, 57600
+  (up to 0.5, 38400 came before 9600). The previous rates stay.
   No change to the hardware, no particular PC program needed.
 - Together with the live link, D11 Link can raise the rate itself (`R BR <rate>`).
   About 5 seconds without a valid telegram: back to the rate of KONFIG I/O. The two
