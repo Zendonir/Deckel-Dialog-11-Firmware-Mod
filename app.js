@@ -406,6 +406,59 @@ b{font-size:3.2mm;line-height:3.1mm}b.r{float:right}span{display:block}span{lett
 ${labels.map((l) => `<div><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b class="r">${l.id}</b>${wide ? `<span>${[l.version, l.socket, '\u03a3 ' + l.sum, today()].filter(Boolean).join(' · ')}</span>` : ''}<span>${(wide || l.mods.length < 80 ? l.mods : l.short).replace(/ (?=\d)/g, '\u00a0')}</span></div>`).join('\n')}
 </html>\n`;
   }
+  // The same labels as a file for P-touch Editor (LBX = ZIP with label.xml and
+  // prop.xml), one sheet per EPROM, 38 mm long. The mods are printed as large as
+  // the room allows, with short names when there are many.
+  const TAPE = { 9: { width: 25.6, format: 258 }, 12: { width: 33.6, format: 259 } };
+  async function labelLbx(labels, mm) {
+    const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const tape = TAPE[mm], long = 107.7, pt = (x) => x.toFixed(1).replace('.0', '') + 'pt';
+    const font = (size, bold) => `<text:ptFontInfo><text:logFont name="Arial" width="${pt(size * 0.44)}" italic="false" weight="${bold ? 700 : 400}" charSet="0" pitchAndFamily="34"></text:logFont>`
+      + `<text:fontExt effect="NOEFFECT" underline="0" strikeout="0" size="${pt(size)}" orgSize="28.8pt" textColor="#000000" textPrintColorNumber="1"></text:fontExt></text:ptFontInfo>`;
+    const text = (n, x, y, w, h, align, size, bold, lines) => `<text:text><pt:objectStyle x="${pt(x)}" y="${pt(y)}" width="${pt(w)}" height="${pt(h)}" backColor="#FFFFFF" backPrintColorNumber="0" ropMode="COPYPEN" angle="0" anchor="TOPLEFT" flip="NONE">`
+      + '<pt:pen style="NULL" widthX="0.5pt" widthY="0.5pt" color="#000000" printColorNumber="1"></pt:pen><pt:brush style="NULL" color="#000000" printColorNumber="1" id="0"></pt:brush>'
+      + `<pt:expanded objectName="Text${n}" objectID="${(0x10000 + n * 0x111).toString(16)}" ID="0" lock="0" templateMergeTarget="LABELLIST" templateMergeType="NONE" templateMergeID="0" allowOutOfBoundsTransfer="false" linkStatus="NONE" linkID="0"></pt:expanded></pt:objectStyle>`
+      + font(size, bold) + '<text:textControl control="FREE" clipFrame="false" aspectNormal="false" shrink="false" autoLF="false" avoidImage="false"></text:textControl>'
+      + `<text:textAlign horizontalAlignment="${align}" verticalAlignment="CENTER" inLineAlignment="BASELINE"></text:textAlign>`
+      + `<text:textStyle vertical="false" nullBlock="false" charSpace="0" lineSpace="0" orgPoint="${pt(size)}" combinedChars="false"></text:textStyle><text:transferSettings editOnPrintFormat="" editOnPrintOrder="0"></text:transferSettings>`
+      + `<pt:data>${esc(lines.join('\n'))}</pt:data><text:stringItem charLen="${lines.join('\n').length}">${font(size, bold)}</text:stringItem></text:text>`;
+    const pen = document.createElement('canvas').getContext('2d');
+    pen.font = '100px Arial, "Liberation Sans", sans-serif';
+    const wide = (x, size) => pen.measureText(x).width / 100 * size;
+    // rows within the width, a mod is not divided from its version
+    const wrap = (parts, size, w) => parts.reduce((r, x) => {
+      const last = r[r.length - 1];
+      if (last !== undefined && wide(last + '  ' + x, size) <= w) r[r.length - 1] = last + '  ' + x; else r.push(x);
+      return r;
+    }, []);
+    const fit = (parts, w, h, min) => {
+      for (let size = 7; size >= min; size -= 0.2) {
+        const rows = wrap(parts, size, w);
+        if (rows.length * size * 1.16 <= h && rows.every((x) => wide(x, size) <= w)) return { size, rows };
+      }
+      return null;
+    };
+    let n = 0;
+    const sheets = labels.map((l) => {
+      const print = tape.width - 5.6;
+      const w = long - 11.2, h = print - 9, room = w - 3;
+      const mods = fit(l.mods.split(', '), room, h, 4.6) || fit(l.short.split(', '), room, h, 4) || { size: 4, rows: wrap(l.short.split(', '), 4, room) };
+      const body = text(++n, 5.6, 2.8, 62, 9, 'LEFT', 7.5, true, [`${l.chip} ${l.socket}`.trim() + ` ${l.version}`])
+        + text(++n, 69, 2.8, 33, 9, 'RIGHT', 7.5, true, [l.id])
+        + text(++n, 5.6, 11.8, w, h, 'LEFT', mods.size, false, mods.rows);
+      return `<style:sheet name="${esc(l.chip)}"><style:paper media="0" width="${pt(tape.width)}" height="${pt(long)}" marginLeft="2.8pt" marginTop="5.6pt" marginRight="2.8pt" marginBottom="5.6pt" orientation="landscape" autoLength="false" monochromeDisplay="true" printColorDisplay="false" printColorsID="0" paperColor="#FFFFFF" paperInk="#000000" split="1" format="${tape.format}" backgroundTheme="0" printerID="26672" printerName="Brother PT-P750W"></style:paper>`
+        + `<style:cutLine regularCut="0pt" freeCut=""></style:cutLine><style:backGround x="5.6pt" y="2.8pt" width="${pt(long - 11.2)}" height="${pt(print)}" brushStyle="NULL" brushId="0" userPattern="NONE" userPatternId="0" color="#000000" printColorNumber="1" backColor="#FFFFFF" backPrintColorNumber="0"></style:backGround><pt:objects>${body}</pt:objects></style:sheet>`;
+    });
+    const ns = 'http://schemas.brother.info/ptouch/2007/lbx/', head = '<?xml version="1.0" encoding="UTF-8"?>\n', now = new Date().toISOString().slice(0, 19) + 'Z';
+    const label = `${head}<pt:document xmlns:pt="${ns}main" ${['style', 'text', 'draw', 'image', 'barcode', 'database', 'table', 'cable'].map((x) => `xmlns:${x}="${ns}${x}"`).join(' ')} version="1.11" generator="P-touch Editor 6.13.0.0 Windows"><pt:body currentSheet="${esc(labels[0].chip)}" direction="LTR">${sheets.join('')}</pt:body></pt:document>\n`;
+    const prop = `${head}<meta:properties xmlns:meta="${ns}meta" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/"><meta:appName>P-touch Editor 6.13.0.0 Windows</meta:appName><dc:title></dc:title><dc:subject></dc:subject><dc:creator></dc:creator><meta:keyword></meta:keyword><dc:description></dc:description><meta:template></meta:template><dcterms:created>${now}</dcterms:created><dcterms:modified>${now}</dcterms:modified><meta:lastPrinted>${now}</meta:lastPrinted><meta:modifiedBy></meta:modifiedBy><meta:revision>1</meta:revision><meta:editTime>0</meta:editTime><meta:numPages>1</meta:numPages><meta:numWords>0</meta:numWords><meta:numChars>0</meta:numChars><meta:security>0</meta:security><meta:transferScript></meta:transferScript></meta:properties>\n`;
+    const parts = [];
+    for (const [name, xml] of [['label.xml', label], ['prop.xml', prop]]) {
+      const data = new TextEncoder().encode(xml), zip = new Blob([data]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      parts.push({ name, data, packed: new Uint8Array(await new Response(zip).arrayBuffer()) });
+    }
+    return M.zipStore(parts);
+  }
   const labelTable = (labels) => '\ufeff' + [t('labels.columns').split(',')].concat(labels.map((l) => [l.chip, l.id, l.version, l.socket, l.sum, today(), l.mods, l.short]))
     .map((r) => r.map((x) => `"${x}"`).join(',')).join('\r\n') + '\r\n';
   function log(s) { const l = $('log'); l.hidden = false; l.textContent += s + '\n'; }
@@ -470,6 +523,7 @@ ${labels.map((l) => `<div><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b
       }
       files.push({ name: t('readme.file'), data: new TextEncoder().encode(lines.join('\r\n') + '\r\n') });
       for (const mm of [12, 9]) files.push({ name: t('labels.file', mm), data: new TextEncoder().encode(labelSheet(labels, mm)) });
+      for (const mm of [12, 9]) files.push({ name: t('labels.lbx', mm), data: await labelLbx(labels, mm) });
       files.push({ name: t('labels.table'), data: new TextEncoder().encode(labelTable(labels)) });
       const zip = M.zipStore(files), a = $('download');
       a.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
