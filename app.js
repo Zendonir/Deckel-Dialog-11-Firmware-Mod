@@ -302,6 +302,8 @@
       ul.appendChild(li);
     }
   }
+  const modName = (id, brief) => t('name.' + id).split('|')[brief ? 1 : 0];   // on labels and lists
+  const modList = (g, brief) => g.mods.map((m) => modName(m.id, brief) + ' ' + m.version).join(', ');
   async function take(name, data, inZip) {
     if (data.length > 3 && data[0] === 0x50 && data[1] === 0x4b && data[2] === 3 && data[3] === 4) {
       let n = 0;
@@ -322,7 +324,10 @@
       return false;
     }
     const mark = M.identify(data);
-    if (mark) { note(() => t('loaded.modded', short(name), mark)); return false; }
+    if (mark) {                             // the EPROM holds the German names
+      const local = () => Object.keys(M.NAMES).reduce((x, id) => x.replace(M.NAMES[id] + ' ', modName(id) + ' '), mark);
+      note(() => t('loaded.modded', short(name), local())); return false;
+    }
     if (!inZip) {
       let isParams = false;
       try { M.parseParams(data); isParams = true; } catch (e) { /* not a parameter file */ }
@@ -501,7 +506,7 @@ ${labels.map((l) => `<div><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b
       lines.push(t('readme.labels'));
       log(t('log.labels'));
       for (const g of built.groups) {
-        const chips = g.ids.map((id) => M.BY_ID[id].chip), mods = g.mods.map((m) => m.name + ' ' + m.version).join(', ');
+        const chips = g.ids.map((id) => M.BY_ID[id].chip), mods = modList(g);
         for (const id of g.ids) mark[id] = g;
         lines.push(`  ${(g.card + ' ' + chips.join(' ')).padEnd(13)}${g.id}   ${mods}`);
         log(`  ${(g.card + ' ' + chips.join(' ')).padEnd(13)}${g.id}   ${mods}`);
@@ -517,7 +522,7 @@ ${labels.map((l) => `<div><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b
           t('readme.shaNew', await M.sha256(img)), t('readme.shaOrig', k.sha256));
         const data = x ? x.data : img, sum = (data.reduce((a, b) => a + b, 0) & 0xffff).toString(16).toUpperCase().padStart(4, '0');
         lines.push(t('readme.burn', mark[id].id, sum));
-        labels.unshift({ chip: `${mark[id].card} ${k.chip}`, socket: k.ic !== k.chip ? k.ic : '', version, id: mark[id].id, sum, mods: mark[id].mods.map((m) => m.name + ' ' + m.version).join(', '), short: mark[id].mods.map((m) => m.short + ' ' + m.version).join(', ') });
+        labels.unshift({ chip: `${mark[id].card} ${k.chip}`, socket: k.ic !== k.chip ? k.ic : '', version, id: mark[id].id, sum, mods: modList(mark[id]), short: modList(mark[id], true) });
         if (x) lines.push(t('readme.eprom', x.eprom.label, x.copies), t('readme.shaFile', await M.sha256(x.data)));
         log(`  ${fn}`);
       }

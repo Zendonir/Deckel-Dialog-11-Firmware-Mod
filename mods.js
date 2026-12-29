@@ -697,7 +697,6 @@
   // order and names as on the version page of the control (extra/nge_vers.s)
   const NAMES = { params: 'Parameter', probe: '3D-Taster', live: 'Live-Link', baud: 'Baudrate', saver: 'Schoner', fault: 'Fehler', msgs: 'Meldungen',
     prog: 'Fortschritt', life: 'Standzeit', calc: 'Rechnen', form: 'Programm', vers: 'Versionen' };
-  const SHORT = (name) => ({ '3D-Taster': '3DT', Programm: 'Prg' }[name] || name.slice(0, 3));
   const MARK = 'D11-MOD ';
   // EPROMs without a blank place for the text: recognised by their CRC-32
   const FIXED = { '10d75308': '7.07 NPP E D615 Baudrate 0.4', 'ef5bcb02': '7.07 NPP F D615 Baudrate 0.4', '41e6464': '7.07 NPP G D615 Baudrate 0.4', '34d270ac': '7.07 NPP H D615 Baudrate 0.4' };
@@ -716,7 +715,7 @@
       ids.reduce((n, id) => { all.set(out[id], n); return n + out[id].length; }, 0);
       const crc = crc32(all), id = (crc >>> 16) ^ (crc & 0xffff);
       const mods = Object.keys(NAMES).filter((m) => sel.includes(m) && (key === 'nsi' && m === 'vers' ? true : MODS.find((x) => x.id === m).chips[version].includes(ids[0])))
-        .map((m) => ({ id: m, name: NAMES[m], short: SHORT(NAMES[m]), version: VERSIONS[version][m] }));
+        .map((m) => ({ id: m, name: NAMES[m], version: VERSIONS[version][m] }));
       groups.push({ card, ids, id: id4(id), mods });
       if (!at) continue;
       // lane of each chip in the bank the processor reads
