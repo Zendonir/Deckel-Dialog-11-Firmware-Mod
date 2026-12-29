@@ -553,24 +553,24 @@
   // at the hooks are checked by CRC-32: no firmware bytes in this file.
   const LIVE = { code: 0x9f000, hooks: [               // [address, length, CRC-32, entry, opcode, rest]
     [0x085a56, 6, 0x3d51b7f8, 0x9f000, '4ef9', ''],            // telegram check
-    [0x080d32, 6, 0x04da207e, 0x9f612, '4ef9', ''],            // dispatcher idle
-    [0x086f70, 6, 0x3d919ea1, 0x9f6f4, '4eb9', ''],            // name check of a received file
-    [0x08f392, 10, 0x461106d2, 0x9f73a, '4eb9', '60000012'],   // T NB
-    [0x080d0e, 10, 0x8632d826, 0x9f6be, '4ef9', '4e714e71'],   // job pending: device back
-    [0x083552, 6, 0xb9c0995a, 0x9f78c, '4eb9', ''],            // T WA
-    [0x080cb0, 6, 0x894d61ef, 0x9f8ee, '4eb9', ''],            // queue emptied for a job: receiver too
-    [0x080cd8, 6, 0x28bd4665, 0x9f91c, '4eb9', ''],            // the same, other port
-    [0x094b36, 6, 0x894d61ef, 0x9f8ee, '4eb9', ''],            // the same, port setup
-    [0x094b5e, 6, 0x28bd4665, 0x9f91c, '4eb9', ''],            // the same, other port
-    [0x08eba2, 6, 0xe0cfbff5, 0x9f94a, '4eb9', ''],            // start of the request lost: again
-    [0x08ec98, 6, 0xe0cfbff5, 0x9f94a, '4eb9', ''],            // the same for answers
-    [0x09279e, 8, 0x6b146cd8, 0x9f982, '4eb9', '4e71'],        // transmitter off while a telegram comes in
-    [0x0935ea, 8, 0x6c79a8c1, 0x9f9a8, '4eb9', '4e71'],        // the same, other port
-    [0x08e4d4, 6, 0x18e8b9c7, 0x9f9ce, '4eb9', ''],            // answer to TDPP: skip a crossing question
-    [0x08ee58, 6, 0x18e8b9c7, 0x9f9ce, '4eb9', ''],            // the same, Nachladen
-    [0x08f8e6, 6, 0x18e8b9c7, 0x9f9ce, '4eb9', ''],            // the same, RDPP
-    [0x085914, 6, 0x8706f465, 0x9f324, '4eb9', ''],            // waiting for a character: following error (R AX)
-    [0x08e7e8, 6, 0x8706f465, 0x9f324, '4eb9', ''],            // the same within a transmission
+    [0x080d32, 6, 0x04da207e, 0x9f6ec, '4ef9', ''],            // dispatcher idle
+    [0x086f70, 6, 0x3d919ea1, 0x9f7ce, '4eb9', ''],            // name check of a received file
+    [0x08f392, 10, 0x461106d2, 0x9f814, '4eb9', '60000012'],   // T NB
+    [0x080d0e, 10, 0x8632d826, 0x9f798, '4ef9', '4e714e71'],   // job pending: device back
+    [0x083552, 6, 0xb9c0995a, 0x9f866, '4eb9', ''],            // T WA
+    [0x080cb0, 6, 0x894d61ef, 0x9f9ce, '4eb9', ''],            // queue emptied for a job: receiver too
+    [0x080cd8, 6, 0x28bd4665, 0x9f9fc, '4eb9', ''],            // the same, other port
+    [0x094b36, 6, 0x894d61ef, 0x9f9ce, '4eb9', ''],            // the same, port setup
+    [0x094b5e, 6, 0x28bd4665, 0x9f9fc, '4eb9', ''],            // the same, other port
+    [0x08eba2, 6, 0xe0cfbff5, 0x9fa2a, '4eb9', ''],            // start of the request lost: again
+    [0x08ec98, 6, 0xe0cfbff5, 0x9fa2a, '4eb9', ''],            // the same for answers
+    [0x09279e, 8, 0x6b146cd8, 0x9fa72, '4eb9', '4e71'],        // transmitter off while a telegram comes in
+    [0x0935ea, 8, 0x6c79a8c1, 0x9fa98, '4eb9', '4e71'],        // the same, other port
+    [0x08e4d4, 6, 0x18e8b9c7, 0x9fabe, '4eb9', ''],            // answer to TDPP: skip a crossing question
+    [0x08ee58, 6, 0x18e8b9c7, 0x9fabe, '4eb9', ''],            // the same, Nachladen
+    [0x08f8e6, 6, 0x18e8b9c7, 0x9fabe, '4eb9', ''],            // the same, RDPP
+    [0x085914, 6, 0x8706f465, 0x9f38c, '4eb9', ''],            // waiting for a character: following error (R AX)
+    [0x08e7e8, 6, 0x8706f465, 0x9f38c, '4eb9', ''],            // the same within a transmission
   ] };
   function nsiHooks(chips, payload, mod, sumOk, [A, B]) {
     const a = chips[A], b = chips[B], bank = new Uint8Array(0x20000);
@@ -604,15 +604,16 @@
   // free places come from texts that exist twice, the ROM sum stays the same.
   // Source: emulator/d11/nsi_baud.s, nsi_baud.py, npp_baud_patch.py.
   const BAUD_TELE = { addr: 0x085a56, original: 0x3d51b7f8 };
-  const BAUD = { code: 0x9fa00, hooks: [
-    [0x085a56, 6, 0xdad922a1, 0x9fa00, '4ef9', ''],            // telegram check, passed on to the live link
-    [0x085908, 6, 0xe0cfbff5, 0x9fb7e, '4eb9', ''],            // idle listener
-    [0x094f08, 6, 0x3495232a, 0x9fb6c, '4eb9', ''],            // start
-    [0x094ad4, 10, 0x7150e0e4, 0x9fbc8, '4ef9', '4e714e71'],   // port setup
-    [0x09441a, 10, 0x56d9150b, 0x9fce6, '4ef9', '4e714e71'],   // 100 ms tick
-    [0x094e20, 8, 0x54e96cfb, 0x9fd84, '4ef9', '4e71'],        // put into a send queue: store, then count
-    [0x095298, 6, 0x9da3f6fd, 0x9fd02, '4ef9', ''],            // task switch
-    [0x0925ba, 8, 0x1319e333, 0x9fdb6, '4ef9', '4e71'],        // interrupt: short way for plain characters
+  const BAUD = { code: 0x9e200, hooks: [
+    [0x085a56, 6, 0xdad922a1, 0x9e200, '4ef9', ''],            // telegram check, passed on to the live link
+    [0x085908, 6, 0xe0cfbff5, 0x9e3be, '4eb9', ''],            // idle listener
+    [0x094f08, 6, 0x3495232a, 0x9e36c, '4eb9', ''],            // start
+    [0x094ad4, 10, 0x7150e0e4, 0x9e408, '4ef9', '4e714e71'],   // port setup
+    [0x09441a, 10, 0x56d9150b, 0x9e526, '4ef9', '4e714e71'],   // 100 ms tick
+    [0x094e20, 8, 0x54e96cfb, 0x9e5c4, '4ef9', '4e71'],        // put into a send queue: store, then count
+    [0x095298, 6, 0x9da3f6fd, 0x9e542, '4ef9', ''],            // task switch
+    [0x090364, 6, 0x130012fc, 0x9e384, '4eb9', ''],            // operator panel served: no sending meanwhile
+    [0x0925ba, 8, 0x1319e333, 0x9e616, '4ef9', '4e71'],        // interrupt: short way for plain characters
   ] };
   const BAUD_NPP = ['NPP_E', 'NPP_F', 'NPP_G', 'NPP_H'];
   const BAUD_MENU = {                                          // offsets in bank 0x080000
@@ -691,9 +692,11 @@
   // fails when the contents change but the number does not. 0.x: not yet
   // proven on a machine.
   const VERSIONS = {
-    [V707]: { params: '0.2', probe: '0.6', live: '0.20', baud: '0.6', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
-    [V4274]: { params: '0.2', probe: '0.6', live: '0.20', baud: '0.6', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
+    [V707]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.7', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
+    [V4274]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.7', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
   };
+  // The menu part of the baud rate extension (NPP) has its own number: 0.7 changed the NSI only.
+  const BAUD_MENU_VERSION = '0.6';
   // order and names as on the version page of the control (extra/nge_vers.s)
   const NAMES = { params: 'Parameter', probe: '3D-Taster', live: 'Live-Link', baud: 'Baudrate', saver: 'Schoner', fault: 'Fehler', msgs: 'Meldungen',
     prog: 'Fortschritt', life: 'Standzeit', calc: 'Rechnen', form: 'Programm', vers: 'Versionen' };
@@ -716,7 +719,7 @@
       ids.reduce((n, id) => { all.set(out[id], n); return n + out[id].length; }, 0);
       const crc = crc32(all), id = (crc >>> 16) ^ (crc & 0xffff);
       const mods = Object.keys(NAMES).filter((m) => sel.includes(m) && (key === 'nsi' && m === 'vers' ? true : MODS.find((x) => x.id === m).chips[version].includes(ids[0])))
-        .map((m) => ({ id: m, name: NAMES[m], version: VERSIONS[version][m] }));
+        .map((m) => ({ id: m, name: NAMES[m], version: key === 'baudNpp' && m === 'baud' ? BAUD_MENU_VERSION : VERSIONS[version][m] }));
       groups.push({ card, ids, id: id4(id), mods });
       if (!at) continue;
       // lane of each chip in the bank the processor reads
@@ -805,10 +808,10 @@
       download: {
         hint: 'live.downloadHint', messages: true,
         files: [
-          { href: 'download/D11-Link_0.19.12_Setup.exe', key: 'live.setup',
-            sha256: '6427e7aad99c68316f58a473593cc7b93948b95099a7ca504635b278fad0a245' },
-          { href: 'download/D11-Link_0.19.12_Windows.zip', key: 'live.download',
-            sha256: '499943a3af51bb37335676be95d969ab23dd3d4b23e6fc25ac9b719cb3d18b07' },
+          { href: 'download/D11-Link_0.19.13_Setup.exe', key: 'live.setup',
+            sha256: '3deda7e9f7f00424a7b080b334d622a8915816baa6e4c153726cd8a34c8ea1e2' },
+          { href: 'download/D11-Link_0.19.13_Windows.zip', key: 'live.download',
+            sha256: '06281223e46cdf761caf127aaf0f9dd97226fcaa7f0a928755b31fe236b0ea94' },
         ],
       },
       // PC program D11 Link in its demo mode
@@ -975,6 +978,6 @@
     return { data: out, copies: e.size / data.length, eprom: e };
   }
 
-  root.D11Mods = { blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, modExtra, EXTRA, SETS, VERSIONS, NAMES, stamp, identify, build, textChips, messageTable, zipStore, unzip, encode, hex };
+  root.D11Mods = { BAUD_MENU_VERSION, blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, modExtra, EXTRA, SETS, VERSIONS, NAMES, stamp, identify, build, textChips, messageTable, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

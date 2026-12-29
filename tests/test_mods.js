@@ -9,17 +9,17 @@ const M = require('../mods.js');
 const P = require('../payloads.js');
 
 const EXPECT = {
-  // live link V0.20, same as emulator/d11/nsi_livelink.py (emulator-verified)
-  nsi_live: { NSI_A: '06387f4cb0ad4e817569205e8b1e15db8b67a49caedf01ed6da3cbf81583a9ec', NSI_B: '66927494479cdbf0cba47d71aef597360bc85639db0ae217be61b5364edf3a3a' },
-  // baud rate extension V0.6, same as emulator/d11/nsi_baud.py: alone and on top of the live link
+  // live link V0.21, same as emulator/d11/nsi_livelink.py (emulator-verified)
+  nsi_live: { NSI_A: '977785f04a802be3fbeadd2202356fd4c93a3467643be007be3b474a469948f2', NSI_B: 'ee8b342bc463320c4a4ef97170b23451324abd7358988ab6b5f700c29ec8b44a' },
+  // baud rate extension V0.7, same as emulator/d11/nsi_baud.py: alone and on top of the live link
   baud_menu: {
     NPP_E: '4107b772c7915d9657afb2ff312491bdcf3296b9c8cc2ada3455fcc8e9d5ccc5',
     NPP_F: '60ecc7271a2407ebf3a79b141d2e8eddd401174dabb820170b13107fd28b0418',
     NPP_G: '00bd6864d5b3dbe50b71ed774569be70f2a6e435ace14cb3898a0eb81baf2f3f',
     NPP_H: 'd953d0949c28530ff25c730a9d6623ced46e5a3911342df4029361497974f813',
   },
-  baud_alone: { NSI_A: '13ad4db9fefd41b73a69b83de18579fb77f3ff1c3aeb674059e071c402f4d22e', NSI_B: 'dfd2c9351cd49a472dbcaa299fcff20368956224f136d4dedecc59f6858d138e' },
-  baud_live: { NSI_A: '334693a0d5e160c64bae3051f169038cfd536be6e2773bd20e184558c412761d', NSI_B: '46d12f42accbe4c8768de77109eb86660ecb875feefd7744cc16d847ffc7fd74' },
+  baud_alone: { NSI_A: '2ef72caac68d8b8986de10176fda901e77c7152c354abf919b43ffbcbfa0990c', NSI_B: 'cc719ae9e463ea26d7c6ead4e04bd8bb6461edb80e577026480140467a929d95' },
+  baud_live: { NSI_A: 'e63184f7e95f10ec99b85337402e2107e8c73673cf6282686b10281447daaa00', NSI_B: 'aa347814215d148774b6f046e995fcd47efc4892be0c4135c6dcde837769350f' },
   // emulator-verified build from FP2A00B1_7.06_4B092.TAP
   kdepr_4b092: {
     NPP_L: '5935eeb181abe144828dc00e4323f9e69d98e781c8584331efee824114a9ab75',
@@ -167,7 +167,7 @@ const EXPECT = {
         if (g.ids[0] === S.baudNpp[0]) {                      // fixed values of the version page
           const c = Buffer.from(M.b64(S.extra.code.nge_vers.bin));
           assert(c.includes(Buffer.from('303c' + g.id, 'hex')), `BAUDID ${V}: ${g.id}`);
-          assert(c.includes(Buffer.from([0x78, +M.VERSIONS[V].baud.split('.')[1]])), 'BAUDVER');
+          assert(c.includes(Buffer.from([0x78, +M.BAUD_MENU_VERSION.split('.')[1]])), 'BAUDVER');
         }
       }
     }

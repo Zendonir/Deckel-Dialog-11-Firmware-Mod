@@ -13,10 +13,10 @@ emulator/d11/extra_mods.py in the same way. No original firmware bytes are embed
 import argparse, base64, hashlib, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
-HASH = {'nsi_live': '3303712b0e96e657b73ff1b7e7f5d4cc2333c6718b1ac23027598d4d6a034549',
-        'nsi_baud': '13eb1bed268507ad5afac310c1cb19359fff77c71ffaa944bcb30276abf00e7e'}
-LIVE_PINNED = '82f5c81'          # live link mod V0.20
-BAUD_PINNED = '82f5c81'          # baud rate extension V0.5
+HASH = {'nsi_live': 'b9b1c2e7e51d1ba83ee5bf2172c87a4af527532a5149130880ee98e472655f89',
+        'nsi_baud': '0634eb628cc139e91e08e6d5eceab9c8467d1490d66358c3c9aea123bbb0f390'}
+LIVE_PINNED = 'e97be8a'          # live link mod V0.21
+BAUD_PINNED = 'e97be8a'          # baud rate extension V0.7
 
 def main():
     p = argparse.ArgumentParser()

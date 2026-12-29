@@ -39,10 +39,10 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding, Version 0.2 | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation, Version 0.6 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
 | 3D-Taster, Version 0.6 (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
-| Live-Link: PC-Verbindung mit D11 Link, Version 0.20 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Live-Link, Version 0.20 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
-| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.6 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Baudratenerweiterung, Version 0.6 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
+| Live-Link: PC-Verbindung mit D11 Link, Version 0.21 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Live-Link, Version 0.21 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
+| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.7 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Baudratenerweiterung, Version 0.7 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
 | Weitere Mods, Version 0.3 (Rechnen 0.2) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
 | Weitere Mods, Version 0.3 (Rechnen 0.2) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
 
@@ -172,6 +172,11 @@ Pakete von vor dem 29.12.2026 haben diese Angaben nicht.
   NSI“ stehen bleiben (sehr selten, im Emulator mit 0.15 gesehen; ältere Versionen haben
   dieselbe Schwachstelle). Danach bekam der PC keine Antwort mehr. 0.15 und älter
   bitte ersetzen.
+- **Neu in 0.21 (nur im Emulator geprüft):** Nach Meldung 4119 „Kommunikation mit Bedienpult gestört“ richtet die
+  Steuerung ihre Schnittstellen neu ein; danach antwortete sie dem PC teils bis zum Ausschalten nicht mehr. Jetzt
+  ist die PC-Leitung ohne Neustart wieder da, mit der Rate aus KONFIG I/O. Die Antriebe bleiben nach 4119 aus, bis
+  der Bediener sie wieder einschaltet. Neue Abfrage nur zum Lesen: Wiederholungen und Abbrüche auf der Leitung zum
+  Bedienpult; D11 Link 0.19.13 schreibt sie ins Protokoll.
 - **Behoben in Live-Link 0.20, Baudrate 0.5 und den weiteren Mods 0.3 (Versionsanzeige 0.2) – ältere Stände bitte ersetzen:**
   Die Mods auf NGE und NSI hatten ihre Daten in einem Bereich, den die Karten nicht als RAM haben oder den die Firmware
   nie prüft. An einer Maschine blieb mit den NGE-EPROMs das Bild dunkel, mit den NSI-EPROMs kam Meldung 4114
@@ -204,12 +209,13 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
   Administratorrechte. Unter Wine geprüft, an einem echten Windows-PC noch nicht.
 - **ZIP:** entpacken und `d11-live.exe` starten.
 - Nicht signiert: Windows kann beim ersten Start warnen; dann zuerst die Prüfsumme vergleichen.
-- Passt zu den Mods 0.14 bis 0.20; mit 0.13 ohne Maschinenparameter (KD7 bleibt dort stehen).
+- Passt zu den Mods 0.14 bis 0.21; mit 0.13 ohne Maschinenparameter (KD7 bleibt dort stehen).
   Achsmonitor und Einzelheiten zum 3D-Taster brauchen Mod 0.17 oder neuer. Maschinenparameter gehen auch mit
   Original-EPROMs.
 
 | Version | Neu |
 |---|---|
+| 0.19.13 | Mit Live-Link 0.21: Störungen der Leitung zum Bedienpult stehen im Protokoll („Leitung zum Bedienpult: …“) (Emulator) |
 | 0.19.12 | Laufzeit nach einem Nachladen, das begann, bevor sich der PC bei der frisch eingeschalteten Steuerung gemeldet hatte (dann ohne Live-Daten): zählt ab dem ersten nachgeladenen Block und steht dort als „mehr als …“, vorher viel zu kurz (Emulator) |
 | 0.19.11 | Steuerung auf Zoll gestellt: Programme aus dem Baukasten beginnen mit `G71` (mm), Werkzeuge mit `I/M:I` behalten 5 Nachkommastellen und übernehmen die Länge in Zoll, der Kreisdurchmesser im Messprotokoll bleibt in mm. Klarere Texte, wenn eine Übertragung nach einer Leitungsstörung endet, und am Satzende (Emulator) |
 | 0.19.10 | Mit Live-Link 0.18: Nach dem Einlesen am Pult (DNC lokal) steht im Protokoll, wenn die Steuerung das Programm nicht übernommen hat (Meldung 8202) oder die Prüfsumme falsch ist (8102). Meldungen am Pult löschen: 7.07 zeigt eine alte nach jedem Einlesen erneut, dann nennt das Protokoll beide Möglichkeiten. Klarerer Text, wenn Löschen abgelehnt wird (Emulator, 7.07 und 4.274B) |
@@ -244,6 +250,9 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
   genügen die beiden NSI-EPROMs.
 - Behebt nebenbei einen Fehler der Original-Firmware: Beim Senden ohne LSV2 (KD7,
   Auslesen) ging selten ein falsches Zeichen hinaus, bei schneller Leitung öfter.
+- Neu in 0.7 (nur NSI A, B): Während die NSI das Bedienpult bedient, sendet sie nicht zum PC. Im Emulator kam beim
+  Auslesen mit 57600 Baud ein Zeichen zum Bedienpult zu spät, der Austausch musste wiederholt werden; auf einer langsamer
+  laufenden Karte brach die Übertragung ab. Ob das Meldung 4119 an der Maschine erklärt, ist noch nicht geprüft.
 - Neu in 0.4: Riss bei erhöhter Rate die Leitung mitten in einer Übertragung ab, antwortete
   die Steuerung danach auf jede Anfrage mit der Antwort auf die vorige. Bitte 0.2 und 0.3
   ersetzen.
@@ -252,7 +261,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
   Schnittstelle ließ dem Bedienpult zu wenig Zeit; gewöhnliche Zeichen nehmen jetzt
   einen kurzen Weg. Version 0.2 bitte ersetzen.
 - Vor dem Rückbau auf Original-EPROMs in KONFIG I/O wieder höchstens 19200 wählen.
-- NSI: Code ab 0x9FA00, Einsprünge 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298, 0x925BA
+- NSI: Code ab 0x9E200, Einsprünge 0x90364, 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298, 0x925BA
   (mit Live-Link auch 0x85A56), neue Prüfsumme im ROM-Kopf. NPP: nur die Tabellen und
   Texte der Seite KONFIG I/O, die ROM-Summe bleibt gleich.
 - Noch nicht an der Maschine geprüft. 115200 Baud gehen nicht (Zeichenverlust im Emulator).

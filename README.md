@@ -37,10 +37,10 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Parameter hardcoding, version 0.2 | 4.274B | NPP chips A, B, C, D | in the emulator |
 | 3D probe: probing menu with zero, centre and rotation, version 0.6 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
 | 3D probe, version 0.6 (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
-| Live link: PC connection with D11 Link, version 0.20 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
-| Live link, version 0.20 (beta) | 4.274B | NSI chips A, B | in the emulator |
-| Baud rate extension: 38400 and 57600 baud, version 0.6 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
-| Baud rate extension, version 0.6 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
+| Live link: PC connection with D11 Link, version 0.21 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Live link, version 0.21 (beta) | 4.274B | NSI chips A, B | in the emulator |
+| Baud rate extension: 38400 and 57600 baud, version 0.7 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Baud rate extension, version 0.7 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
 | More mods, version 0.3 (calculating 0.2) (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control, version display | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver NGE only, calculating NPP only | tested in the emulator |
 | More mods, version 0.3 (calculating 0.2) (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver NGE only, calculating NPP only | tested in the emulator |
 
@@ -165,6 +165,11 @@ the page: it names chip, identification and mods. Packages from before 2026-12-2
   PC was coming in, the NSI board could halt with message 4114 “Hardware-Fehler auf
   NSI” (very rare, seen in the emulator with 0.15; the versions before have the same
   weak spot). After that the PC got no answer any more. Please replace 0.15 and older.
+- **New in 0.21 (tested in the emulator only):** after message 4119 "Kommunikation mit Bedienpult gestört" the control
+  sets up its serial ports anew; after that it sometimes no longer answered the PC until it was switched off. Now the PC
+  line comes back without a restart, at the rate of KONFIG I/O. The drives stay off after 4119 until the operator
+  switches them on again. New read-only query: repeats and break-offs on the line to the operator panel; D11 Link
+  0.19.13 writes them into its log.
 - **Fixed in live link 0.20, baud rate 0.5 and the further mods 0.3 (version display 0.2) – please replace older ones:**
   the mods on NGE and NSI kept their data in a range that the boards do not have as RAM or that the firmware never
   tests. On a machine the screen stayed dark with the NGE EPROMs, and the NSI EPROMs led to message 4114
@@ -197,12 +202,13 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
   administrator rights. Tested under Wine, not yet on a real Windows PC.
 - **ZIP:** unpack and start `d11-live.exe`.
 - Not signed: Windows may warn at the first start; compare the checksum first.
-- Goes with the mods 0.14 to 0.20; with 0.13 without machine parameters (KD7 stops there). The axis
+- Goes with the mods 0.14 to 0.21; with 0.13 without machine parameters (KD7 stops there). The axis
   monitor and the 3D probe details need mod 0.17 or later. Machine parameters also work with the original
   EPROMs.
 
 | Version | New |
 |---|---|
+| 0.19.13 | With live link 0.21: faults of the line to the operator panel are in the log ("Line to the operator panel: …") (emulator) |
 | 0.19.12 | Running time after a reload that began before the PC had identified itself to the control just switched on (no live data then): counted from the first reloaded block and shown as "more than …", before it was far too short (emulator) |
 | 0.19.11 | Control set to inch: programs from the builder start with `G71` (mm), tools marked `I/M:I` keep 5 decimals and take over the length in inch, the circle diameter of the measuring record stays in mm. Clearer texts when a transfer ends after a line fault and at the end of a block (emulator) |
 | 0.19.10 | With live link 0.18: the log tells after reading in at the panel (DNC lokal) when the control did not take the program over (message 8202) or the checksum is wrong (8102). Delete messages at the control: 7.07 shows an old one again after each input, the log then names both possibilities. Clearer text when deleting is refused (emulator, 7.07 and 4.274B) |
@@ -238,6 +244,9 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
   NSI EPROMs are enough for that.
 - Also fixes an error of the original firmware: when sending without LSV2 (KD7,
   output), a wrong character went out now and then, more often on a fast line.
+- New in 0.7 (NSI A, B only): the NSI does not send to the PC while it serves the operator panel. In the emulator a
+  character to the panel came too late during output at 57600 baud and the exchange had to be repeated; on a board
+  running slower the transfer broke off. Whether this explains message 4119 on the machine is not yet tested.
 - New in 0.4: when the line broke in the middle of a transfer at a raised rate,
   the control then answered every request with the answer to the one before.
   Please replace 0.2 and 0.3.
@@ -246,7 +255,7 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
   serial port left too little time for the operator panel; plain characters now take a
   short way. Please replace version 0.2.
 - Before going back to original EPROMs, choose 19200 or less in KONFIG I/O again.
-- NSI: code at 0x9FA00, hooks at 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298, 0x925BA
+- NSI: code at 0x9E200, hooks at 0x90364, 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298, 0x925BA
   (with the live link also 0x85A56), new checksum in the ROM header. NPP: only the tables and
   texts of the page KONFIG I/O, the ROM sum stays the same.
 - Not yet tested on the machine. 115200 baud is not possible (characters lost in the emulator).
