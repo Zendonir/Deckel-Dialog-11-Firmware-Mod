@@ -691,15 +691,15 @@
   // fails when the contents change but the number does not. 0.x: not yet
   // proven on a machine.
   const VERSIONS = {
-    [V707]: { params: '0.2', probe: '0.6', live: '0.19', baud: '0.4', saver: '0.2', fault: '0.2', msgs: '0.2', prog: '0.2', life: '0.2', calc: '0.2', form: '0.2', vers: '0.1' },
-    [V4274]: { params: '0.2', probe: '0.6', live: '0.19', baud: '0.4', saver: '0.2', fault: '0.2', msgs: '0.2', prog: '0.2', life: '0.2', calc: '0.2', form: '0.2', vers: '0.1' },
+    [V707]: { params: '0.2', probe: '0.6', live: '0.20', baud: '0.5', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.2' },
+    [V4274]: { params: '0.2', probe: '0.6', live: '0.20', baud: '0.5', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.2' },
   };
   // order and names as on the version page of the control (extra/nge_vers.s)
   const NAMES = { params: 'Parameter', probe: '3D-Taster', live: 'Live-Link', baud: 'Baudrate', saver: 'Schoner', fault: 'Fehler', msgs: 'Meldungen',
     prog: 'Fortschritt', life: 'Standzeit', calc: 'Rechnen', form: 'Programm', vers: 'Versionen' };
   const MARK = 'D11-MOD ';
-  // EPROMs without a blank place for the text: recognised by their CRC-32
-  const FIXED = { '10d75308': '7.07 NPP E D615 Baudrate 0.4', 'ef5bcb02': '7.07 NPP F D615 Baudrate 0.4', '41e6464': '7.07 NPP G D615 Baudrate 0.4', '34d270ac': '7.07 NPP H D615 Baudrate 0.4' };
+  // EPROMs without a blank place for the text: recognised by their CRC-32 (the same with 0.4)
+  const FIXED = { '10d75308': '7.07 NPP E D615 Baudrate 0.5', 'ef5bcb02': '7.07 NPP F D615 Baudrate 0.5', '41e6464': '7.07 NPP G D615 Baudrate 0.5', '34d270ac': '7.07 NPP H D615 Baudrate 0.5' };
   const id4 = (x) => x.toString(16).toUpperCase().padStart(4, '0');
   const letters = (ids) => ids.map((id) => BY_ID[id].chip);
   // Every group of EPROMs read together gets an identification of 4 characters

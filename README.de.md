@@ -39,12 +39,12 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Parameter-Hardcoding, Version 0.2 | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
 | 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation, Version 0.6 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
 | 3D-Taster, Version 0.6 (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
-| Live-Link: PC-Verbindung mit D11 Link, Version 0.19 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Live-Link, Version 0.19 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
-| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.4 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
-| Baudratenerweiterung, Version 0.4 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
-| Weitere Mods, Version 0.2 (Versionsanzeige 0.1) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
-| Weitere Mods, Version 0.2 (Versionsanzeige 0.1) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Live-Link: PC-Verbindung mit D11 Link, Version 0.20 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Live-Link, Version 0.20 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
+| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.5 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Baudratenerweiterung, Version 0.5 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
+| Weitere Mods, Version 0.3 (Rechnen und Versionsanzeige 0.2) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Weitere Mods, Version 0.3 (Rechnen und Versionsanzeige 0.2) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
@@ -172,6 +172,10 @@ Pakete von vor dem 29.12.2026 haben diese Angaben nicht.
   NSI“ stehen bleiben (sehr selten, im Emulator mit 0.15 gesehen; ältere Versionen haben
   dieselbe Schwachstelle). Danach bekam der PC keine Antwort mehr. 0.15 und älter
   bitte ersetzen.
+- **Behoben in Live-Link 0.20, Baudrate 0.5 und den weiteren Mods 0.3 (Versionsanzeige 0.2) – ältere Stände bitte ersetzen:**
+  Die Mods auf NGE und NSI hatten ihre Daten in einem Bereich, den die Karten nicht als RAM haben oder den die Firmware
+  nie prüft. An einer Maschine blieb mit den NGE-EPROMs das Bild dunkel, mit den NSI-EPROMs kam Meldung 4114
+  „Hardware-Fehler auf NSI“. Der Emulator hatte zu viel RAM und zeigte es nicht. Betroffen sind nur die EPROMs von NGE und NSI.
 - Behoben in 0.19: Je nach zufälligem RAM-Inhalt beim Einschalten konnte die Verbindung ausbleiben, bis
   an der Steuerung einmal ein Auftrag lief (z. B. „DNC extern“).
 - Neu in 0.18: Ein bei `M0` angehaltenes Programm lässt sich vom PC weder löschen noch überschreiben
@@ -200,7 +204,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
   Administratorrechte. Unter Wine geprüft, an einem echten Windows-PC noch nicht.
 - **ZIP:** entpacken und `d11-live.exe` starten.
 - Nicht signiert: Windows kann beim ersten Start warnen; dann zuerst die Prüfsumme vergleichen.
-- Passt zu den Mods 0.14 bis 0.19; mit 0.13 ohne Maschinenparameter (KD7 bleibt dort stehen).
+- Passt zu den Mods 0.14 bis 0.20; mit 0.13 ohne Maschinenparameter (KD7 bleibt dort stehen).
   Achsmonitor und Einzelheiten zum 3D-Taster brauchen Mod 0.17 oder neuer. Maschinenparameter gehen auch mit
   Original-EPROMs.
 

@@ -9,17 +9,17 @@ const M = require('../mods.js');
 const P = require('../payloads.js');
 
 const EXPECT = {
-  // live link V0.19, same as emulator/d11/nsi_livelink.py (emulator-verified)
-  nsi_live: { NSI_A: '9fe504e42450a570e74066aaba8487de5de14167cce602b6f62af9fd60772ac1', NSI_B: 'e963c3ffbaa67cb3e1231ec3bbd6d6c87391dc71d45f799f3b527455d13757ca' },
-  // baud rate extension V0.4, same as emulator/d11/nsi_baud.py: alone and on top of the live link
+  // live link V0.20, same as emulator/d11/nsi_livelink.py (emulator-verified)
+  nsi_live: { NSI_A: '06387f4cb0ad4e817569205e8b1e15db8b67a49caedf01ed6da3cbf81583a9ec', NSI_B: '66927494479cdbf0cba47d71aef597360bc85639db0ae217be61b5364edf3a3a' },
+  // baud rate extension V0.5, same as emulator/d11/nsi_baud.py: alone and on top of the live link
   baud_menu: {
     NPP_E: 'b112e6e0bb3055ce06ece136421104905a7462d172bd278ee04fb60bc64a81ea',
     NPP_F: '276a6ac11cd5a4529024a9c70d28403ec3be17c906a9c4ff4c92a9259c8dac83',
     NPP_G: 'ef5e7a744769e3f6a833c998f647789cda7f160d20c3b1b68a8c37886b9ebe41',
     NPP_H: 'ec4b4661e35e34156a2fa482601a4725d15e57808395cbcc1a1f510fd3059f5d',
   },
-  baud_alone: { NSI_A: 'd7287bb2f46d9d10635a00b2d3ff63de7afc4278f19384537c35421c6862f6c1', NSI_B: '96b644a00682c84fcdf632613e711c77a233c1636aca72a60b41601e928b9942' },
-  baud_live: { NSI_A: '7321f3022ccafc73132e069907378d7510c98d4dbd9d8cad8aa6e61ddcd375d4', NSI_B: '9d05ab1c8b8237a1682e8f702b27f7ef775ac625d5375faa20f8c12519377674' },
+  baud_alone: { NSI_A: '13ad4db9fefd41b73a69b83de18579fb77f3ff1c3aeb674059e071c402f4d22e', NSI_B: 'dfd2c9351cd49a472dbcaa299fcff20368956224f136d4dedecc59f6858d138e' },
+  baud_live: { NSI_A: '334693a0d5e160c64bae3051f169038cfd536be6e2773bd20e184558c412761d', NSI_B: '46d12f42accbe4c8768de77109eb86660ecb875feefd7744cc16d847ffc7fd74' },
   // emulator-verified build from FP2A00B1_7.06_4B092.TAP
   kdepr_4b092: {
     NPP_L: '5935eeb181abe144828dc00e4323f9e69d98e781c8584331efee824114a9ab75',
