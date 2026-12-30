@@ -88,7 +88,7 @@ const EXPECT = {
   // versions: complete, same number of mods as on the version page, live link says the same itself
   for (const [V, x] of Object.entries(M.VERSIONS)) {
     assert.deepStrictEqual(Object.keys(x).sort(), M.MODS.map((m) => m.id).sort());
-    assert.deepStrictEqual(Object.keys(x).sort(), Object.keys(M.NAMES).sort());
+    assert.deepStrictEqual(Object.keys(x).sort(), Object.keys(M.NAMES).filter((m) => m !== 'form').sort()); // `form`: only its place
     for (const v of Object.values(x)) { const [a, b] = v.split('.').map(Number); assert(a < 4 && b < 64 && `${a}.${b}` === v, v); }
     const live = Buffer.from(M.b64(M.SETS[V].live.bin)).toString('latin1'), page = Buffer.from(M.b64(M.SETS[V].extra.code.nge_vers.bin)).toString('latin1');
     assert(live.includes(`MOD=${x.live} `) || live.includes(`MOD=${x.live}\0`), 'live link: version text');

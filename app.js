@@ -41,11 +41,6 @@
     box.innerHTML = '';
     for (const m of M.MODS) {
       const on = state.selected.has(m.id);
-      if (m.extra && !box.querySelector('h3')) {
-        const h = document.createElement('h3'), p = document.createElement('p');
-        h.textContent = t('mods.more'); p.className = 'hint'; p.textContent = t('mods.moreHint') + (m.chips['4.274B'] ? '' : ' ' + t('mods.moreVersion'));
-        box.append(h, p);
-      }
       const card = document.createElement('div');
       card.className = 'mod' + (on ? ' on' : '');
       card.innerHTML = '<label class="head"><input type="checkbox"><div><div class="title"></div><div class="text"></div><div class="status"></div></div></label><div class="extra"></div>';

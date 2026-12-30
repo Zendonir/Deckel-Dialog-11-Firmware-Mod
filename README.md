@@ -33,16 +33,30 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 
 | Mod | Firmware | Changes | Checked |
 |---|---|---|---|
-| Parameter hardcoding, version 0.2 | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
+| Parameter hardcoding, version 0.2 | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | tested on a machine (7.07) |
 | Parameter hardcoding, version 0.2 | 4.274B | NPP chips A, B, C, D | in the emulator |
-| 3D probe: probing menu with zero, centre and rotation, version 0.6 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | in the emulator |
+| 3D probe: probing menu with zero, centre and rotation, version 0.6 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | runs on a machine (7.07), function tested in the emulator only |
 | 3D probe, version 0.6 (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
-| Live link: PC connection with D11 Link, version 0.21 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Live link: PC connection with D11 Link, version 0.21 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | tested on a machine (7.07) |
 | Live link, version 0.21 (beta) | 4.274B | NSI chips A, B | in the emulator |
-| Baud rate extension: 38400 and 57600 baud, version 0.9 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
+| Baud rate extension: 38400 and 57600 baud, version 0.9 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | tested on a machine (7.07) |
 | Baud rate extension, version 0.9 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
-| More mods, version 0.3 (calculating 0.2, version display 0.4, next blocks 0.2) (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control, version display, program run with next blocks | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver and next blocks NGE only, calculating NPP only | tested in the emulator |
-| More mods, version 0.3 (calculating 0.2, version display 0.4, next blocks 0.2) (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver and next blocks NGE only, calculating NPP only | tested in the emulator |
+| Screen saver, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | started on a machine (7.07), function tested in the emulator only |
+| Screen saver, version 0.3 (beta) | 4.274B | NGE chips G, H | in the emulator |
+| Fault recorder, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
+| Fault recorder, version 0.3 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
+| Message log, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
+| Message log, version 0.3 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
+| Calculate in the input field, version 0.2 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
+| Calculate in the input field, version 0.2 (beta) | 4.274B | NPP chips A, B, C, D | in the emulator |
+| Progress display, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
+| Progress display, version 0.3 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
+| Tool life, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
+| Tool life, version 0.3 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
+| Version display, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
+| Version display, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
+| Program run with next blocks, version 0.2 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | in the emulator |
+| Program run with next blocks, version 0.2 (beta) | 4.274B | NGE chips G, H | in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
@@ -130,7 +144,7 @@ the page: it names chip, identification and mods. Packages from before 2026-12-2
   0x16F000. NGE: the new softkey texts come from a hook on the text lookup of
   the softkey bar (0x10530C → 0x118000), checksum filler at 0x11C000.
   No overlap with parameter hardcoding; both can be selected together.
-- Not yet tested on the machine. First try Preset `W30` by hand and a short
+- Runs on a machine, the probing itself is not tested there yet. First try Preset `W30` by hand and a short
   program in the air.
 
 ### Live link: PC connection with D11 Link (beta)
@@ -165,12 +179,12 @@ the page: it names chip, identification and mods. Packages from before 2026-12-2
   PC was coming in, the NSI board could halt with message 4114 “Hardware-Fehler auf
   NSI” (very rare, seen in the emulator with 0.15; the versions before have the same
   weak spot). After that the PC got no answer any more. Please replace 0.15 and older.
-- **New in 0.21 (tested in the emulator only):** after message 4119 "Kommunikation mit Bedienpult gestört" the control
+- **New in 0.21:** after message 4119 "Kommunikation mit Bedienpult gestört" the control
   sets up its serial ports anew; after that it sometimes no longer answered the PC until it was switched off. Now the PC
   line comes back without a restart, at the rate of KONFIG I/O. The drives stay off after 4119 until the operator
   switches them on again. New read-only query: repeats and break-offs on the line to the operator panel; D11 Link
   0.19.13 writes them into its log.
-- **Fixed in live link 0.20, baud rate 0.5 and the further mods 0.3 (version display 0.2) – please replace older ones:**
+- **Fixed in live link 0.20, baud rate 0.5 and screen saver to tool life 0.3 (version display 0.2) – please replace older ones:**
   the mods on NGE and NSI kept their data in a range that the boards do not have as RAM or that the firmware never
   tests. On a machine the screen stayed dark with the NGE EPROMs, and the NSI EPROMs led to message 4114
   "Hardware-Fehler auf NSI". The emulator had too much RAM and did not show it. Only the EPROMs of NGE and NSI are concerned.
@@ -191,7 +205,8 @@ the page: it names chip, identification and mods. Packages from before 2026-12-2
   since 0.15 also 0x80CB0, 0x80CD8, 0x94B36, 0x94B5E, 0x8EBA2, 0x8E4D4, 0x8EE58,
   0x8F8E6, since 0.16 also 0x8EC98, 0x9279E, 0x935EA, since 0.17 also 0x85914, 0x8E7E8, new checksum in the ROM header. The two EPROM images are identical to the verified
   build of `emulator/d11/nsi_livelink.py`.
-- Not yet tested on the machine. Read first, then send a small test program,
+- Tested on a machine (7.07): 70 min at 57600 baud, 57 min of them program run, almost 100,000 requests, all
+  answered. Drip feed and full backup are not tested there yet. Read first, then send a small test program,
   drip feed last.
 
 ### D11 Link (PC program)
@@ -247,7 +262,7 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
   NSI EPROMs are enough for that.
 - Also fixes an error of the original firmware: when sending without LSV2 (KD7,
   output), a wrong character went out now and then, more often on a fast line.
-- **New in 0.9 (NSI A, B only; tested in the emulator only):** while the NSI serves the operator panel, characters from the
+- **New in 0.9 (NSI A, B only):** while the NSI serves the operator panel, characters from the
   PC are only kept for later. With older versions and the live link the time was short at 57600 baud: with a slightly
   slower NSI the panel had to repeat in the emulator even without any disturbance, with a much slower one message 4119
   "Kommunikation mit Bedienpult gestört" came. Whether this explains the message on the machine is not yet tested. With older versions a rate up to 19200 baud helps in the
@@ -266,56 +281,61 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
 - NSI: code at 0x9E200, hooks at 0x90364, 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298, 0x925BA
   (with the live link also 0x85A56), new checksum in the ROM header. NPP: only the tables and
   texts of the page KONFIG I/O, the ROM sum stays the same.
-- Not yet tested on the machine. 115200 baud is not possible (characters lost in the emulator).
+- Tested on a machine (7.07): 57600 baud in KONFIG I/O, 70 min without an error. 115200 baud is not possible (characters lost in the emulator).
 
 Analysis and evidence: repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/PC_LIVE_LINK_PROTOCOL.md`.
 
-### More mods
-Nine small mods, each can be chosen alone and mixed with all others. They work without a PC.
-Pages with displays and inputs are in the Info menu: key **Info**, then **softkey 5**
-("Zusatz-anzeige") goes from page to page. **Softkey 8** is the function of the page. The texts
-on the control are German. None of these mods changes the following error limit, limit switches
-or interlocks.
+### Pages in the Info menu
+Key **Info**, then **softkey 5** ("Zusatz-anzeige") goes from page to page. **Softkey 8** is the function of
+the page. This holds for fault recorder, message log, progress display, tool life and version display. The texts on
+the control are German. No mod changes the following error limit, limit switches or interlocks.
 
-- **Screen saver:** after 10 minutes without a key, movement, message or running program the
-  tube goes dark. A small part of the picture wanders every 15 s. A key, machine key, movement
-  or message brings the picture back. The key also does what it always does; a softkey is the best
-  one to wake it. On 7.07, keys that do nothing in the chosen picture do not wake it.
-- **Fault recorder:** records position and following error every 20 ms. With messages 7101 to
-  7106, 7205 and 7206 the 3 s before and 1 s after stay stored, with program and block. The page
-  shows a table and a curve. Softkey 8 changes between the fault and the running values with peak.
-- **Message log:** the last 20 messages with the time since power-on, program and block. A repeated
-  message is listed once, with the count.
-- **Calculate in the input field:** type the sum, then `=`. `X12.5+3/2=` becomes `X14`.
-  With `+ - * /` and brackets, result with 3 decimals. With Q parameters and invalid sums the
-  `=` stays an ordinary character.
-- **Progress display:** one line while a program runs, with share and running time. In the first run
-  the share follows the place in the program text, from the second on the remembered running time,
-  then also with the time left.
-- **Tool life:** counts the time at feed (program run only: without rapid, "Test komplett" and manual input) for each tool. On the page, cursor up/down
-  chooses the tool, a number and Enter set the limit in minutes, softkey 8 sets the time to 0
-  after a change.
-- **Create a program at the control:** first open a program in the editor until "N10" is in the
-  input line. Then Info, softkey 5, choose the form with cursor left/right, enter the dimensions,
-  softkey 8. The control writes the blocks as if typed; any key stops it. With "M30 am Ende = 0"
-  several forms can be written one after the other. Before the first run check it like any new
-  program, in test mode and in the air.
+### Screen saver
+After 10 minutes without a key, movement, message or running program the
+tube goes dark. A small part of the picture wanders every 15 s. A key, machine key, movement
+or message brings the picture back. The key also does what it always does; a softkey is the best
+one to wake it. On 7.07, keys that do nothing in the chosen picture do not wake it.
 
-- **Version display:** shows for each board the mods with version and identification (see
-  [Versions and labels](#versions-and-labels)). Each board reads this from its own EPROMs, so the page
-  shows what is really plugged in. The NSI only answers with EPROMs from a package that has the live link or the
-  baud rates together with the version display, otherwise the line says "ohne Angabe".
-- **Program run with next blocks:** another picture for the program run. Actual value and distance to go
-  stand compact at the top, below them the last block, the running block in colour (up to 3 lines) and as
-  many next blocks as fit (3 axes: 6). The set value is left out, it stands in the block. In a subprogram the
-  blocks of the subprogram are shown. With drip feed only the blocks already in the memory can be shown. The
-  mod only changes the picture and reads the program memory. Hand mode, selection and graphics look as before.
+### Fault recorder
+Records position and following error every 20 ms. With messages 7101 to
+7106, 7205 and 7206 the 3 s before and 1 s after stay stored, with program and block. The page
+shows a table and a curve. Softkey 8 changes between the fault and the running values with peak.
 
-The screen saver and the next blocks need 2 EPROMs, calculating 4, all others the same 6.
+### Message log
+The last 20 messages with the time since power-on, program and block. A repeated
+message is listed once, with the count.
+
+### Calculate in the input field
+Type the sum, then `=`. `X12.5+3/2=` becomes `X14`.
+With `+ - * /` and brackets, result with 3 decimals. With Q parameters and invalid sums the
+`=` stays an ordinary character.
+
+### Progress display
+One line while a program runs, with share and running time. In the first run
+the share follows the place in the program text, from the second on the remembered running time,
+then also with the time left.
+
+### Tool life
+Counts the time at feed (program run only: without rapid, "Test komplett" and manual input) for each tool. On the page, cursor up/down
+chooses the tool, a number and Enter set the limit in minutes, softkey 8 sets the time to 0
+after a change.
+
+### Version display
+Shows for each board the mods with version and identification (see
+[Versions and labels](#versions-and-labels)). Each board reads this from its own EPROMs, so the page
+shows what is really plugged in. The NSI only answers with EPROMs from a package that has the live link or the
+baud rates together with the version display, otherwise the line says "ohne Angabe".
+
+### Program run with next blocks
+Another picture for the program run. Actual value and distance to go
+stand compact at the top, below them the last block, the running block in colour (up to 3 lines) and as
+many next blocks as fit (3 axes: 6). The set value is left out, it stands in the block. In a subprogram the
+blocks of the subprogram are shown. With drip feed only the blocks already in the memory can be shown. The
+mod only changes the picture and reads the program memory. Hand mode, selection and graphics look as before.
 
 ## Safety
-Experimental, not tested on a machine. Keep the original EPROMs and back up the
+Experimental. Tested on a machine is only what is marked so above. Keep the original EPROMs and back up the
 parameters. Try it only with a qualified person and a secured machine (no motion,
 no spindle). No bypassing of safety devices.
 

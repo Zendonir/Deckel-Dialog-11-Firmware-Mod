@@ -35,16 +35,30 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 
 | Mod | Firmware-Stand | Ändert | Prüfstand |
 |---|---|---|---|
-| Parameter-Hardcoding, Version 0.2 | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
+| Parameter-Hardcoding, Version 0.2 | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine geprüft (7.07) |
 | Parameter-Hardcoding, Version 0.2 | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
-| 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation, Version 0.6 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
+| 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation, Version 0.6 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | läuft an einer Maschine (7.07), Funktion nur im Emulator geprüft |
 | 3D-Taster, Version 0.6 (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
-| Live-Link: PC-Verbindung mit D11 Link, Version 0.21 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Live-Link: PC-Verbindung mit D11 Link, Version 0.21 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | an einer Maschine geprüft (7.07) |
 | Live-Link, Version 0.21 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
-| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.9 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
+| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.9 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | an einer Maschine geprüft (7.07) |
 | Baudratenerweiterung, Version 0.9 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
-| Weitere Mods, Version 0.3 (Rechnen 0.2, Versionsanzeige 0.4, Folgesätze 0.2) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige, Programmlauf mit Folgesätzen | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner und Folgesätze nur NGE, Rechnen nur NPP | im Emulator geprüft |
-| Weitere Mods, Version 0.3 (Rechnen 0.2, Versionsanzeige 0.4, Folgesätze 0.2) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner und Folgesätze nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Bildschirmschoner, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Bildschirmschoner, Version 0.3 (Beta) | 4.274B | NGE Chips G, H | im Emulator geprüft |
+| Fehlerschreiber, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Fehlerschreiber, Version 0.3 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
+| Meldungsspeicher, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Meldungsspeicher, Version 0.3 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
+| Rechnen im Eingabefeld, Version 0.2 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Rechnen im Eingabefeld, Version 0.2 (Beta) | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
+| Fortschrittsanzeige, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Fortschrittsanzeige, Version 0.3 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
+| Werkzeug-Standzeit, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Werkzeug-Standzeit, Version 0.3 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
+| Versionsanzeige, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
+| Versionsanzeige, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
+| Programmlauf mit Folgesätzen, Version 0.2 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
+| Programmlauf mit Folgesätzen, Version 0.2 (Beta) | 4.274B | NGE Chips G, H | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
@@ -135,7 +149,7 @@ Pakete von vor dem 29.12.2026 haben diese Angaben nicht.
   0x16F000. NGE: die neuen Softkey-Texte kommen über einen Hook auf die
   Textsuche der Softkey-Leiste (0x10530C → 0x118000), Füller ab 0x11C000.
   Keine Überschneidung mit dem Parameter-Hardcoding; beides gleichzeitig wählbar.
-- Noch nicht an der Maschine getestet. Zuerst Preset `W30` von Hand und ein
+- Läuft an einer Maschine, das Antasten ist dort noch nicht geprüft. Zuerst Preset `W30` von Hand und ein
   kurzes Programm in der Luft probieren.
 
 ### Live-Link: PC-Verbindung mit D11 Link (Beta)
@@ -172,12 +186,12 @@ Pakete von vor dem 29.12.2026 haben diese Angaben nicht.
   NSI“ stehen bleiben (sehr selten, im Emulator mit 0.15 gesehen; ältere Versionen haben
   dieselbe Schwachstelle). Danach bekam der PC keine Antwort mehr. 0.15 und älter
   bitte ersetzen.
-- **Neu in 0.21 (nur im Emulator geprüft):** Nach Meldung 4119 „Kommunikation mit Bedienpult gestört“ richtet die
+- **Neu in 0.21:** Nach Meldung 4119 „Kommunikation mit Bedienpult gestört“ richtet die
   Steuerung ihre Schnittstellen neu ein; danach antwortete sie dem PC teils bis zum Ausschalten nicht mehr. Jetzt
   ist die PC-Leitung ohne Neustart wieder da, mit der Rate aus KONFIG I/O. Die Antriebe bleiben nach 4119 aus, bis
   der Bediener sie wieder einschaltet. Neue Abfrage nur zum Lesen: Wiederholungen und Abbrüche auf der Leitung zum
   Bedienpult; D11 Link 0.19.13 schreibt sie ins Protokoll.
-- **Behoben in Live-Link 0.20, Baudrate 0.5 und den weiteren Mods 0.3 (Versionsanzeige 0.2) – ältere Stände bitte ersetzen:**
+- **Behoben in Live-Link 0.20, Baudrate 0.5 und Bildschirmschoner bis Werkzeug-Standzeit 0.3 (Versionsanzeige 0.2) – ältere Stände bitte ersetzen:**
   Die Mods auf NGE und NSI hatten ihre Daten in einem Bereich, den die Karten nicht als RAM haben oder den die Firmware
   nie prüft. An einer Maschine blieb mit den NGE-EPROMs das Bild dunkel, mit den NSI-EPROMs kam Meldung 4114
   „Hardware-Fehler auf NSI“. Der Emulator hatte zu viel RAM und zeigte es nicht. Betroffen sind nur die EPROMs von NGE und NSI.
@@ -198,7 +212,8 @@ Pakete von vor dem 29.12.2026 haben diese Angaben nicht.
   seit 0.15 auch 0x80CB0, 0x80CD8, 0x94B36, 0x94B5E, 0x8EBA2, 0x8E4D4, 0x8EE58,
   0x8F8E6, seit 0.16 auch 0x8EC98, 0x9279E, 0x935EA, seit 0.17 auch 0x85914, 0x8E7E8, neue Prüfsumme im ROM-Kopf. Die beiden EPROM-Abbilder sind identisch mit dem geprüften
   Stand aus `emulator/d11/nsi_livelink.py`.
-- Noch nicht an der Maschine geprüft. Zuerst nur lesen, dann ein kleines
+- An einer Maschine geprüft (7.07): 70 min bei 57600 Baud, davon 57 min Programmlauf, fast 100.000 Abfragen, alle
+  beantwortet. Nachladen und Komplettsicherung sind dort noch nicht geprüft. Zuerst nur lesen, dann ein kleines
   Testprogramm senden, Nachladen zuletzt.
 
 ### D11 Link (PC-Programm)
@@ -253,7 +268,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
   genügen die beiden NSI-EPROMs.
 - Behebt nebenbei einen Fehler der Original-Firmware: Beim Senden ohne LSV2 (KD7,
   Auslesen) ging selten ein falsches Zeichen hinaus, bei schneller Leitung öfter.
-- **Neu in 0.9 (nur NSI A, B; nur im Emulator geprüft):** Solange die NSI das Bedienpult bedient, werden Zeichen vom PC nur
+- **Neu in 0.9 (nur NSI A, B):** Solange die NSI das Bedienpult bedient, werden Zeichen vom PC nur
   noch zwischengespeichert. Mit älteren Ständen und Live-Link war bei 57600 Baud die Zeit dafür knapp: Bei etwas
   langsamerer NSI gab es im Emulator auch ohne Störung Wiederholungen am Bedienpult, bei deutlich langsamerer Meldung 4119
   „Kommunikation mit Bedienpult gestört“. Ob das die Meldung an der Maschine erklärt, ist noch nicht geprüft. Mit älteren
@@ -272,57 +287,63 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
 - NSI: Code ab 0x9E200, Einsprünge 0x90364, 0x85908, 0x94F08, 0x94AD4, 0x9441A, 0x94E20, 0x95298, 0x925BA
   (mit Live-Link auch 0x85A56), neue Prüfsumme im ROM-Kopf. NPP: nur die Tabellen und
   Texte der Seite KONFIG I/O, die ROM-Summe bleibt gleich.
-- Noch nicht an der Maschine geprüft. 115200 Baud gehen nicht (Zeichenverlust im Emulator).
+- An einer Maschine geprüft (7.07): 57600 Baud in KONFIG I/O, 70 min ohne Fehler. 115200 Baud gehen nicht (Zeichenverlust im Emulator).
 
 Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/PC_LIVE_LINK_PROTOCOL.md`.
 
-### Weitere Mods
-Neun kleine Mods, jeder einzeln wählbar und mit allen anderen mischbar. Sie laufen ohne PC.
-Seiten mit Anzeigen und Eingaben stehen im Info-Menü: Taste **Info**, dann blättert
-**Softkey 5** („Zusatz-anzeige“) von Seite zu Seite. **Softkey 8** ist die Funktion der Seite.
-Regeltoleranz, Endschalter und Verriegelungen werden von keinem dieser Mods geändert.
+### Seiten im Info-Menü
+Taste **Info**, dann blättert **Softkey 5** („Zusatz-anzeige“) von Seite zu Seite. **Softkey 8** ist die
+Funktion der Seite. Das gilt für Fehlerschreiber, Meldungsspeicher, Fortschrittsanzeige, Werkzeug-Standzeit und
+Versionsanzeige. Regeltoleranz, Endschalter und Verriegelungen werden von keinem Mod geändert.
 
-- **Bildschirmschoner:** nach 10 Minuten ohne Taste, Bewegung, Meldung oder laufendes
-  Programm wird die Röhre dunkel. Ein kleiner Ausschnitt des Bildes wandert alle 15 s.
-  Taste, Maschinentaste, Bewegung oder Meldung holt das Bild zurück. Die Taste wirkt dabei
-  wie sonst auch; zum Wecken am besten einen Softkey nehmen. Auf 7.07 wecken Tasten nicht,
-  die im gewählten Bild ohnehin nichts bewirken.
-- **Fehlerschreiber:** zeichnet alle 20 ms Position und Schleppfehler auf. Bei den Meldungen
-  7101 bis 7106, 7205 und 7206 bleiben die 3 s davor und 1 s danach gespeichert, mit Programm
-  und Satz. Die Seite zeigt Tabelle und Kurve. Softkey 8 wechselt zwischen der Störung und den
-  laufenden Werten mit Spitzenwert.
-- **Meldungsspeicher:** die letzten 20 Meldungen mit Zeit seit dem Einschalten, Programm und Satz.
-  Eine wiederholte Meldung steht einmal da, mit Anzahl.
-- **Rechnen im Eingabefeld:** Rechnung eintippen, dann `=`. `X12.5+3/2=` wird zu `X14`.
-  Mit `+ - * /` und Klammern, Punkt vor Strich, Ergebnis mit 3 Nachkommastellen. Bei
-  Q-Parametern und ungültigen Rechnungen bleibt das `=` ein normales Zeichen.
-- **Fortschrittsanzeige:** eine Zeile im Programmlauf mit Anteil und Laufzeit. Beim ersten
-  Lauf folgt der Anteil der Stelle im Programmtext, ab dem zweiten der gemerkten Laufzeit,
-  dann auch mit Restzeit.
-- **Werkzeug-Standzeit:** zählt die Zeit im Vorschub (nur im Programmlauf: ohne Eilgang, „Test komplett“ und Handeingabe) je Werkzeug. Auf der Seite mit
-  Cursor auf/ab das Werkzeug wählen, Zahl und Enter setzen die Grenze in Minuten, Softkey 8
-  setzt die Zeit nach dem Wechsel auf 0.
-- **Programm am Pult erzeugen:** erst im Editor ein Programm öffnen, bis „N10“ in der
-  Eingabezeile steht. Dann Info, Softkey 5, Form mit Cursor links/rechts wählen, Maße eingeben,
-  Softkey 8. Die Steuerung schreibt die Sätze wie getippt; jede Taste hält das an. Mit „M30 am
-  Ende = 0“ lassen sich mehrere Formen hintereinander schreiben. Vor dem ersten Lauf wie
-  jedes neue Programm im Test und in der Luft prüfen.
+### Bildschirmschoner
+Nach 10 Minuten ohne Taste, Bewegung, Meldung oder laufendes
+Programm wird die Röhre dunkel. Ein kleiner Ausschnitt des Bildes wandert alle 15 s.
+Taste, Maschinentaste, Bewegung oder Meldung holt das Bild zurück. Die Taste wirkt dabei
+wie sonst auch; zum Wecken am besten einen Softkey nehmen. Auf 7.07 wecken Tasten nicht,
+die im gewählten Bild ohnehin nichts bewirken.
 
-- **Versionsanzeige:** zeigt je Karte die Mods mit Version und Stand (siehe
-  [Versionen und Beschriftung](#versionen-und-beschriftung)). Jede Karte liest das aus ihren
-  eigenen EPROMs. Es steht dort also, was wirklich steckt. Die NSI meldet sich nur, wenn ihre EPROMs aus einem
-  Paket mit Live-Link oder Baudrate und Versionsanzeige sind, sonst steht dort „ohne Angabe“.
-- **Programmlauf mit Folgesätzen:** anderes Bild für den Programmlauf. Istwert und Restweg stehen kompakt
-  oben, darunter der letzte Satz, der laufende Satz farbig (bis 3 Zeilen) und so viele Folgesätze, wie
-  passen (3 Achsen: 6). Der Sollwert entfällt, er steht im Satz. Im Unterprogramm stehen dort dessen Sätze.
-  Beim Nachladen sind nur die Sätze zu sehen, die schon im Speicher sind. Der Mod ändert nur das Bild und
-  liest den Programmspeicher nur. Handbetrieb, Anwahl und Grafik sehen aus wie vorher.
+### Fehlerschreiber
+Zeichnet alle 20 ms Position und Schleppfehler auf. Bei den Meldungen
+7101 bis 7106, 7205 und 7206 bleiben die 3 s davor und 1 s danach gespeichert, mit Programm
+und Satz. Die Seite zeigt Tabelle und Kurve. Softkey 8 wechselt zwischen der Störung und den
+laufenden Werten mit Spitzenwert.
 
-Bildschirmschoner und Folgesätze brauchen 2 EPROMs, das Rechnen 4, alle anderen dieselben 6.
+### Meldungsspeicher
+Die letzten 20 Meldungen mit Zeit seit dem Einschalten, Programm und Satz.
+Eine wiederholte Meldung steht einmal da, mit Anzahl.
+
+### Rechnen im Eingabefeld
+Rechnung eintippen, dann `=`. `X12.5+3/2=` wird zu `X14`.
+Mit `+ - * /` und Klammern, Punkt vor Strich, Ergebnis mit 3 Nachkommastellen. Bei
+Q-Parametern und ungültigen Rechnungen bleibt das `=` ein normales Zeichen.
+
+### Fortschrittsanzeige
+Eine Zeile im Programmlauf mit Anteil und Laufzeit. Beim ersten
+Lauf folgt der Anteil der Stelle im Programmtext, ab dem zweiten der gemerkten Laufzeit,
+dann auch mit Restzeit.
+
+### Werkzeug-Standzeit
+Zählt die Zeit im Vorschub (nur im Programmlauf: ohne Eilgang, „Test komplett“ und Handeingabe) je Werkzeug. Auf der Seite mit
+Cursor auf/ab das Werkzeug wählen, Zahl und Enter setzen die Grenze in Minuten, Softkey 8
+setzt die Zeit nach dem Wechsel auf 0.
+
+### Versionsanzeige
+Zeigt je Karte die Mods mit Version und Stand (siehe
+[Versionen und Beschriftung](#versionen-und-beschriftung)). Jede Karte liest das aus ihren
+eigenen EPROMs. Es steht dort also, was wirklich steckt. Die NSI meldet sich nur, wenn ihre EPROMs aus einem
+Paket mit Live-Link oder Baudrate und Versionsanzeige sind, sonst steht dort „ohne Angabe“.
+
+### Programmlauf mit Folgesätzen
+Anderes Bild für den Programmlauf. Istwert und Restweg stehen kompakt
+oben, darunter der letzte Satz, der laufende Satz farbig (bis 3 Zeilen) und so viele Folgesätze, wie
+passen (3 Achsen: 6). Der Sollwert entfällt, er steht im Satz. Im Unterprogramm stehen dort dessen Sätze.
+Beim Nachladen sind nur die Sätze zu sehen, die schon im Speicher sind. Der Mod ändert nur das Bild und
+liest den Programmspeicher nur. Handbetrieb, Anwahl und Grafik sehen aus wie vorher.
 
 ## Sicherheit
-Experimentell, nicht an der Maschine geprüft. Original-EPROMs aufbewahren und
+Experimentell. An einer Maschine geprüft ist nur, was oben so angegeben ist. Original-EPROMs aufbewahren und
 Parameter sichern. Probieren nur mit fachkundiger Person und mit gesicherter Maschine
 (keine Bewegung, keine Spindel). Keine Umgehung von Schutzeinrichtungen.
 
