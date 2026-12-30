@@ -692,8 +692,8 @@
   // fails when the contents change but the number does not. 0.x: not yet
   // proven on a machine.
   const VERSIONS = {
-    [V707]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.4', view: '0.1' },
-    [V4274]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.4', view: '0.1' },
+    [V707]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.4', view: '0.2' },
+    [V4274]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.4', view: '0.2' },
   };
   // The menu part of the baud rate extension (NPP) has its own number: 0.7 to 0.9 changed the NSI only.
   const BAUD_MENU_VERSION = '0.6';

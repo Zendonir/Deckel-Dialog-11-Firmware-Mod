@@ -41,8 +41,8 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Live link, version 0.21 (beta) | 4.274B | NSI chips A, B | in the emulator |
 | Baud rate extension: 38400 and 57600 baud, version 0.9 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Baud rate extension, version 0.9 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
-| More mods, version 0.3 (calculating 0.2, version display 0.4, next blocks 0.1) (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control, version display, program run with next blocks | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver and next blocks NGE only, calculating NPP only | tested in the emulator |
-| More mods, version 0.3 (calculating 0.2, version display 0.4, next blocks 0.1) (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver and next blocks NGE only, calculating NPP only | tested in the emulator |
+| More mods, version 0.3 (calculating 0.2, version display 0.4, next blocks 0.2) (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control, version display, program run with next blocks | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver and next blocks NGE only, calculating NPP only | tested in the emulator |
+| More mods, version 0.3 (calculating 0.2, version display 0.4, next blocks 0.2) (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver and next blocks NGE only, calculating NPP only | tested in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.

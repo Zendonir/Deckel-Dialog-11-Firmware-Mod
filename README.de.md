@@ -43,8 +43,8 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Live-Link, Version 0.21 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.9 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Baudratenerweiterung, Version 0.9 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
-| Weitere Mods, Version 0.3 (Rechnen 0.2, Versionsanzeige 0.4, Folgesätze 0.1) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige, Programmlauf mit Folgesätzen | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner und Folgesätze nur NGE, Rechnen nur NPP | im Emulator geprüft |
-| Weitere Mods, Version 0.3 (Rechnen 0.2, Versionsanzeige 0.4, Folgesätze 0.1) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner und Folgesätze nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Weitere Mods, Version 0.3 (Rechnen 0.2, Versionsanzeige 0.4, Folgesätze 0.2) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige, Programmlauf mit Folgesätzen | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner und Folgesätze nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Weitere Mods, Version 0.3 (Rechnen 0.2, Versionsanzeige 0.4, Folgesätze 0.2) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner und Folgesätze nur NGE, Rechnen nur NPP | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
