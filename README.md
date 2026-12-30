@@ -35,28 +35,29 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 |---|---|---|---|
 | Parameter hardcoding, version 0.2 | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | tested on a machine (7.07) |
 | Parameter hardcoding, version 0.2 | 4.274B | NPP chips A, B, C, D | in the emulator |
-| 3D probe: probing menu with zero, centre and rotation, version 0.6 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | runs on a machine (7.07), function tested in the emulator only |
-| 3D probe, version 0.6 (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
+| 3D probe: probing menu with zero, centre and rotation, version 0.7 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | runs on a machine (7.07), function tested in the emulator only |
+| 3D probe, version 0.7 (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
 | Live link: PC connection with D11 Link, version 0.21 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | tested on a machine (7.07) |
 | Live link, version 0.21 (beta) | 4.274B | NSI chips A, B | in the emulator |
 | Baud rate extension: 38400 and 57600 baud, version 0.9 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | tested on a machine (7.07) |
 | Baud rate extension, version 0.9 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
-| Screen saver, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | started on a machine (7.07), function tested in the emulator only |
-| Screen saver, version 0.3 (beta) | 4.274B | NGE chips G, H | in the emulator |
-| Fault recorder, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
-| Fault recorder, version 0.3 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
-| Message log, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
-| Message log, version 0.3 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
+| Screen saver, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | started on a machine (7.07), function tested in the emulator only |
+| Screen saver, version 0.4 (beta) | 4.274B | NGE chips G, H | in the emulator |
+| Fault recorder, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
+| Fault recorder, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
+| Message log, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
+| Message log, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
 | Calculate in the input field, version 0.2 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
 | Calculate in the input field, version 0.2 (beta) | 4.274B | NPP chips A, B, C, D | in the emulator |
-| Progress display, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
-| Progress display, version 0.3 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
-| Tool life, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
-| Tool life, version 0.3 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
-| Version display, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
-| Version display, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
-| Program run with next blocks, version 0.2 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | in the emulator |
-| Program run with next blocks, version 0.2 (beta) | 4.274B | NGE chips G, H | in the emulator |
+| Progress display, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
+| Progress display, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
+| Tool life, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
+| Tool life, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
+| Version display, version 0.5 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
+| Version display, version 0.5 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
+| Program run with next blocks, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | in the emulator |
+| Program run with next blocks, version 0.3 (beta) | 4.274B | NGE chips G, H | in the emulator |
+| Own guided cycles, version 0.1 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
@@ -288,8 +289,8 @@ Analysis and evidence: repository *Deckel-Dialog-11-Reverse-Engineering*,
 
 ### Pages in the Info menu
 Key **Info**, then **softkey 5** ("Zusatz-anzeige") goes from page to page. **Softkey 8** is the function of
-the page. This holds for fault recorder, message log, progress display, tool life and version display. The texts on
-the control are German. No mod changes the following error limit, limit switches or interlocks.
+the page. This holds for fault recorder, message log, progress display, tool life and version display. The texts of the
+mods follow the language of the control (German or English). No mod changes the following error limit, limit switches or interlocks.
 
 ### Screen saver
 After 10 minutes without a key, movement, message or running program the
@@ -333,6 +334,28 @@ stand compact at the top, below them the last block, the running block in colour
 many next blocks as fit (3 axes: 6). The set value is left out, it stands in the block. In a subprogram the
 blocks of the subprogram are shown. With drip feed only the blocks already in the memory can be shown. The
 mod only changes the picture and reads the program memory. Hand mode, selection and graphics look as before.
+
+### Own guided cycles
+Six more dialogs in guided programming, in the manner of the original ones: programming (31, 32 or 33), key **Dia**,
+second page, softkey **Own cycles**. Yellow values are needed, green ones may stay empty. **Finish** writes the values
+as `P901 = …` and the call `%%901` to `%%906` into the program.
+
+| Cycle | Macro | Position before the call |
+|---|---|---|
+| Face milling | %%901 | corner of the face, the signs of LI and BI give the direction |
+| Rectangular boss | %%902 | centre |
+| Slot | %%903 | centre |
+| Bore milling (helix) | %%904 | centre |
+| Frame of holes | %%905 | centre |
+| Rectangle chamfer | %%906 | centre |
+
+- The dialogs need the six macros `%%901` to `%%906`. When some are missing, softkey 8 "Create macros" on the list
+  types them at the panel; this takes about 6 minutes, any key stops it. A macro of your own with such a number
+  is not overwritten, rename it before. After a stop delete the half macro ("differs") and create it again.
+- "Own cycles" opens only with an empty input line.
+- The macros use P901 to P940, work in the plane G17 in mm and move without radius compensation: D is the diameter of the
+  cutter. The tool, spindle and coolant are programmed before.
+- Try each program in the graphics or above the workpiece first.
 
 ## Safety
 Experimental. Tested on a machine is only what is marked so above. Keep the original EPROMs and back up the

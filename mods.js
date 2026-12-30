@@ -444,16 +444,29 @@
       '000100000001000000000000000000000000' };
   const PROBE_NGE = { head: 0x00100020, sum: [0x20, 0x1d000], sumAt: 0x14, call: 0x530c,
     old: '4eb9001041ce', jump: '4eb900118000', code: 0x18000, filler: [0x1c000, 0x1d000],
-    bin: '302f000c0c40f00165480440f001320057410c4100026218c2fc001441f900fe' +
-      '92c0d0c17200121067060c010013631641fa00267200121067184a40670841f0' +
-      '1001534060ee226f000812d851c9fffc4e754ef9001041ce1020202020582020' +
-      '20202020204e756c6c102020202059202020202020204e756c6c10202020205a' +
-      '202020202020204e756c6c1120204d697474652020322050756e6b7465112020' +
-      '4b726569732020332050756e6b746511526f746174696f6e20322050756e6b74' +
-      '6511526f746174696f6e206c6f65736368656e0e7a752d202020202020727565' +
-      '636b1220416e74617374656e33442d54617374657211202058204e756c6c2020' +
-      '526f742e20585911202059204e756c6c2020526f742e20585911202058204e75' +
-      '6c6c2020526f742e205a581120205a204e756c6c2020526f742e205a5800' };
+    bin: '302f000c0c40f001650000da0440f001320057410c4100026200009ac2fc0014' +
+      '41f900fe92c0d0c172001210670000860c010013627e610000a061000060665a' +
+      '206f00085688720843fa02670c28004bfffe66045588603c43fa02510c10004d' +
+      '670a43fa024d0c10004b6606720561245d885e88720443fa02420c2800500001' +
+      '6710720843fa02390c28007a0001660a6002528810d951c9fffc4e7520790000' +
+      '819491fc001800227200323900180022b1c14e7561e641fa0118670441fa002c' +
+      '72001210671e4a40670841f01001534060ee226f00086004226f000c12d851c9' +
+      'fffc4e754ef9001041ce102020202058202020202020204e756c6c1020202020' +
+      '59202020202020204e756c6c10202020205a202020202020204e756c6c112020' +
+      '4d697474652020322050756e6b74651120204b726569732020332050756e6b74' +
+      '6511526f746174696f6e20322050756e6b746511526f746174696f6e206c6f65' +
+      '736368656e0e7a752d202020202020727565636b1220416e74617374656e3344' +
+      '2d54617374657211202058204e756c6c2020526f742e20585911202059204e75' +
+      '6c6c2020526f742e20585911202058204e756c6c2020526f742e205a58112020' +
+      '5a204e756c6c2020526f742e205a5800102020202058202020202020205a6572' +
+      '6f102020202059202020202020205a65726f10202020205a202020202020205a' +
+      '65726f11202043656e747265203220706f696e7473112020436972636c652033' +
+      '20706f696e747311526f746174696f6e203220706f696e747310526f74617469' +
+      '6f6e202020636c656172046261636b122050726f62696e67202033442070726f' +
+      '626511202058205a65726f2020526f742e20585911202059205a65726f202052' +
+      '6f742e20585911202058205a65726f2020526f742e205a581120205a205a6572' +
+      '6f2020526f742e205a580043656e747265436972636c65204420506f696e7474' +
+      '6f6f20636c6f7365' };
   const unhex = (h) => Uint8Array.from(h.match(/../g), (x) => parseInt(x, 16));
   function lowerFiller(bank, start, need) {
     let q = start;
@@ -505,7 +518,7 @@
   // One small base per card looks which modules are there and calls them, so
   // each can be chosen alone or with any other. `ids`: all chosen ones at once.
   // Source: emulator/d11/extra/, tables: emulator/d11/extra_mods.py.
-  const EXTRA = ['saver', 'fault', 'msgs', 'calc', 'prog', 'life', 'vers', 'view'];
+  const EXTRA = ['saver', 'fault', 'msgs', 'calc', 'prog', 'life', 'vers', 'view', 'dia'];
   function extraChips(v, ids) {
     const m = ids.map((id) => v.extra.mods[id]);
     return [].concat(m.some((x) => x.npp.length || x.page) ? v.kdepr : [], m.some((x) => x.nge.length) ? v.nge : []);
@@ -692,14 +705,14 @@
   // fails when the contents change but the number does not. 0.x: not yet
   // proven on a machine.
   const VERSIONS = {
-    [V707]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', vers: '0.4', view: '0.2' },
-    [V4274]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', vers: '0.4', view: '0.2' },
+    [V707]: { params: '0.2', probe: '0.7', live: '0.21', baud: '0.9', saver: '0.4', fault: '0.4', msgs: '0.4', prog: '0.4', life: '0.4', calc: '0.2', vers: '0.5', view: '0.3', dia: '0.1' },
+    [V4274]: { params: '0.2', probe: '0.7', live: '0.21', baud: '0.9', saver: '0.4', fault: '0.4', msgs: '0.4', prog: '0.4', life: '0.4', calc: '0.2', vers: '0.5', view: '0.3' },
   };
   // The menu part of the baud rate extension (NPP) has its own number: 0.7 to 0.9 changed the NSI only.
   const BAUD_MENU_VERSION = '0.6';
-  // order and names as on the version page of the control (extra/nge_vers.s); `form`: no longer offered, keeps its place
+  // order and names as on the version page of the control (extra/nge_vers.s)
   const NAMES = { params: 'Parameter', probe: '3D-Taster', live: 'Live-Link', baud: 'Baudrate', saver: 'Schoner', fault: 'Fehler', msgs: 'Meldungen',
-    prog: 'Fortschritt', life: 'Standzeit', calc: 'Rechnen', form: 'Programm', vers: 'Versionen', view: 'Satzanzeige' };
+    prog: 'Fortschritt', life: 'Standzeit', calc: 'Rechnen', dia: 'Zyklen', vers: 'Versionen', view: 'Satzanzeige' };
   const MARK = 'D11-MOD ';
   // EPROMs without a blank place for the text: recognised by their CRC-32 (0.4 is the same as 0.5)
   const FIXED = { 'd72072d2': '7.07 NPP E 74E5 Baudrate 0.6', 'dcacaaff': '7.07 NPP F 74E5 Baudrate 0.6', '434b742c': '7.07 NPP G 74E5 Baudrate 0.6', 'cae48b4': '7.07 NPP H 74E5 Baudrate 0.6',
@@ -778,9 +791,9 @@
 
   // ---------------------------------------------------------------- mod catalogue
   const langDir = () => (I18N && I18N.lang === 'en' ? 'en/' : '');   // pictures: German in img/x, English in img/x/en
-  const SHOTS = { saver: ['saver'], fault: ['fault'], msgs: ['msgs'], calc: ['calc'], prog: ['prog_line', 'prog_page'], life: ['life_page', 'life_warn'], vers: ['vers_page'], view: ['view_run', 'view_idle'] };
+  const SHOTS = { saver: ['saver'], fault: ['fault'], msgs: ['msgs'], calc: ['calc'], prog: ['prog_line', 'prog_page'], life: ['life_page', 'life_warn'], vers: ['vers_page'], view: ['view_run', 'view_idle'], dia: ['dia_list', 'dia_boss', 'dia_slot', 'dia_block'] };
   const chipsOf = (f) => Object.fromEntries(Object.entries(SETS).map(([v, x]) => [v, f(x)]));
-  const status = (id) => t('mod.version', VERSIONS[V707][id] === VERSIONS[V4274][id] ? VERSIONS[V707][id] : Object.entries(VERSIONS).map(([v, x]) => x[id] + ' (' + v + ')').join(', ')) + ' · ' + t('mod.' + id + '.status');
+  const status = (id) => t('mod.version', VERSIONS[V707][id] === VERSIONS[V4274][id] ? VERSIONS[V707][id] : Object.entries(VERSIONS).filter(([, x]) => x[id]).map(([v, x]) => x[id] + ' (' + v + ')').join(', ')) + ' · ' + t('mod.' + id + '.status');
   const MODS = [
     {
       id: 'params',
@@ -835,7 +848,7 @@
     get title() { return t('mod.' + id + '.title'); },
     get text() { return t('mod.' + id + '.text'); },
     get status() { return status(id); },
-    chips: Object.fromEntries(Object.entries(SETS).filter(([, v]) => v.extra).map(([k, v]) => [k, extraChips(v, [id])])),
+    chips: Object.fromEntries(Object.entries(SETS).filter(([, v]) => v.extra.mods[id]).map(([k, v]) => [k, extraChips(v, [id])])),
     shots: SHOTS[id].map((n) => ({ get src() { return 'img/extra/' + langDir() + n + '.png'; }, key: 'shot.extra.' + n })),
   })));
 

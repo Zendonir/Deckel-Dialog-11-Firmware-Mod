@@ -40,8 +40,8 @@ const EXPECT = {
     NPP_I: '7d23fd9e8751f24eee398bef95c80de5d2d365ea033ef12c63f177417a935020',
     NPP_K: 'c5e0ad865ed6a113267ca2ed7ae221dbbe2780ae6a4144b8dde29fe1e173283f',
     NPP_M: 'ccf681ffa4d6078d209178fba5ff28c338d01dd5b2ed659638118db44e023637',
-    NGE_G: '2bf8b02629050925c1847bfe808f0901d5982402b50f9c74ab834ac530ae2251',
-    NGE_H: 'c4f455e08a0f4d79c5a443ab093f9e9a6c944093eb923850ef941532c1c51786',
+    NGE_G: 'eda9645fe1c3a1b3562f06626b7be72d51a9a60c41eca174d14f0f2d2cd3ae62',
+    NGE_H: 'bfd0d1d5899112ac94df964caec3d890c3d99b1503db1a960250a21bc60a8426',
   },
 };
 
@@ -87,12 +87,13 @@ const EXPECT = {
   }
   // versions: complete, same number of mods as on the version page, live link says the same itself
   for (const [V, x] of Object.entries(M.VERSIONS)) {
-    assert.deepStrictEqual(Object.keys(x).sort(), M.MODS.map((m) => m.id).sort());
-    assert.deepStrictEqual(Object.keys(x).sort(), Object.keys(M.NAMES).filter((m) => m !== 'form').sort()); // `form`: only its place
+    assert.deepStrictEqual(Object.keys(x).sort(), M.MODS.filter((m) => m.chips[V]).map((m) => m.id).sort());
+    assert.deepStrictEqual(Object.keys(x).sort(), Object.keys(M.NAMES).filter((m) => M.MODS.find((y) => y.id === m).chips[V]).sort());
     for (const v of Object.values(x)) { const [a, b] = v.split('.').map(Number); assert(a < 4 && b < 64 && `${a}.${b}` === v, v); }
     const live = Buffer.from(M.b64(M.SETS[V].live.bin)).toString('latin1'), page = Buffer.from(M.b64(M.SETS[V].extra.code.nge_vers.bin)).toString('latin1');
     assert(live.includes(`MOD=${x.live} `) || live.includes(`MOD=${x.live}\0`), 'live link: version text');
-    assert(page.endsWith(Object.values(M.NAMES).join('\0') + '\0') || page.endsWith(Object.values(M.NAMES).join('\0') + '\0\0'), 'version page: names');
+    const names = Object.values(M.NAMES).join('\0') + '\0', [, en] = page.split(names);
+    assert(en && en.replace(/\0*$/, '').split('\0').length === Object.keys(M.NAMES).length, 'version page: names'); // German, then English
   }
   console.log('firmware-free checks OK');
 
@@ -138,7 +139,7 @@ const EXPECT = {
     const tap = M.parseTap(new Uint8Array(fs.readFileSync(process.env.D11_TAP)));
     const crc = (list) => { let c = 0xffffffff; for (const u of list) for (const b of u) { c ^= b; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; } return ((c ^ 0xffffffff) >>> 0).toString(16); };
     const now = {}, all = M.MODS.map((m) => m.id);
-    for (const V of Object.keys(M.VERSIONS)) for (const id of all) {
+    for (const V of Object.keys(M.VERSIONS)) for (const id of all.filter((k) => M.VERSIONS[V][k])) {
       const r = id === 'params' ? M.modKdepr(chips, tap.values, V, tap.lists) : id === 'probe' ? M.modProbe(chips, V) : id === 'live' ? M.modLive(chips, V) : id === 'baud' ? M.modBaud(chips, false, V) : M.modExtra(chips, [id], V);
       now[`${V} ${id}`] = [M.VERSIONS[V][id], crc(Object.keys(r.chips).sort().map((k) => r.chips[k]).concat(id === 'vers' ? [M.b64(M.SETS[V].extra.nsi.bin)] : []))].join(' ');
     }
@@ -147,7 +148,7 @@ const EXPECT = {
     assert.deepStrictEqual(now, JSON.parse(fs.readFileSync(file)), 'contents and version numbers: new contents need a new number');
     console.log('versions of', Object.keys(now).length, 'mods match their contents');
     // identification: text in every single EPROM, sums as the control checks them, nothing else changed
-    for (const V of Object.keys(M.VERSIONS)) for (const sel of [...all.map((id) => [id]), ['live', 'vers'], ['baud', 'vers'], ['live', 'baud', 'vers'], all.filter((id) => id !== 'vers'), all]) {
+    for (const V of Object.keys(M.VERSIONS)) for (const sel of ((all) => [...all.map((id) => [id]), ['live', 'vers'], ['baud', 'vers'], ['live', 'baud', 'vers'], all.filter((id) => id !== 'vers'), all])(all.filter((k) => M.VERSIONS[V][k]))) {
       const S = M.SETS[V], b = M.build(chips, sel, V, tap), again = M.build(chips, sel, V, tap);
       assert.deepStrictEqual(b.groups, again.groups);
       const wide = (ids) => { const n = ids.length, out = new Uint8Array(n * b.chips[ids[0]].length); ids.forEach((id, k) => b.chips[id].forEach((x, i) => { out[n * i + (n === 4 ? M.BY_ID[id].lane : 1 - k)] = x; })); return out; };
@@ -185,8 +186,9 @@ const EXPECT = {
     const probe = M.modProbe(chips, V).chips;
     for (const [name, base] of [['original', {}], ['3D probe', probe]]) {
       const src = Object.assign({}, chips, base), before = flat(src);
-      for (let mix = 1; mix < 1 << M.EXTRA.length; mix++) {
-        const sel = M.EXTRA.filter((_, i) => mix >> i & 1), r = M.modExtra(src, sel, V), now = flat(Object.assign({}, src, r.chips));
+      const EXTRA = M.EXTRA.filter((id) => M.SETS[V].extra.mods[id]);
+      for (let mix = 1; mix < 1 << EXTRA.length; mix++) {
+        const sel = EXTRA.filter((_, i) => mix >> i & 1), r = M.modExtra(src, sel, V), now = flat(Object.assign({}, src, r.chips));
         const need = new Set(sel.flatMap((id) => M.MODS.find((m) => m.id === id).chips[V]));
         assert.deepStrictEqual(Object.keys(r.chips).sort(), [...need].sort(), sel.join('+'));
         for (const c of ['nge', 'npp']) {
@@ -210,7 +212,7 @@ const EXPECT = {
           }
         }
       }
-      console.log(V, 'additional mods on', name + ':', (1 << M.EXTRA.length) - 1, 'selections');
+      console.log(V, 'additional mods on', name + ':', (1 << EXTRA.length) - 1, 'selections');
     }
     assert.throws(() => M.modExtra({}, ['saver'], V));
   }

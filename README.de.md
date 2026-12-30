@@ -37,28 +37,29 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 |---|---|---|---|
 | Parameter-Hardcoding, Version 0.2 | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine geprüft (7.07) |
 | Parameter-Hardcoding, Version 0.2 | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
-| 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation, Version 0.6 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | läuft an einer Maschine (7.07), Funktion nur im Emulator geprüft |
-| 3D-Taster, Version 0.6 (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
+| 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation, Version 0.7 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | läuft an einer Maschine (7.07), Funktion nur im Emulator geprüft |
+| 3D-Taster, Version 0.7 (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
 | Live-Link: PC-Verbindung mit D11 Link, Version 0.21 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | an einer Maschine geprüft (7.07) |
 | Live-Link, Version 0.21 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.9 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | an einer Maschine geprüft (7.07) |
 | Baudratenerweiterung, Version 0.9 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
-| Bildschirmschoner, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Bildschirmschoner, Version 0.3 (Beta) | 4.274B | NGE Chips G, H | im Emulator geprüft |
-| Fehlerschreiber, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Fehlerschreiber, Version 0.3 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
-| Meldungsspeicher, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Meldungsspeicher, Version 0.3 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
+| Bildschirmschoner, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Bildschirmschoner, Version 0.4 (Beta) | 4.274B | NGE Chips G, H | im Emulator geprüft |
+| Fehlerschreiber, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Fehlerschreiber, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
+| Meldungsspeicher, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Meldungsspeicher, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
 | Rechnen im Eingabefeld, Version 0.2 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
 | Rechnen im Eingabefeld, Version 0.2 (Beta) | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
-| Fortschrittsanzeige, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Fortschrittsanzeige, Version 0.3 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
-| Werkzeug-Standzeit, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Werkzeug-Standzeit, Version 0.3 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
-| Versionsanzeige, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
-| Versionsanzeige, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
-| Programmlauf mit Folgesätzen, Version 0.2 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
-| Programmlauf mit Folgesätzen, Version 0.2 (Beta) | 4.274B | NGE Chips G, H | im Emulator geprüft |
+| Fortschrittsanzeige, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Fortschrittsanzeige, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
+| Werkzeug-Standzeit, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Werkzeug-Standzeit, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
+| Versionsanzeige, Version 0.5 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
+| Versionsanzeige, Version 0.5 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
+| Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
+| Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 4.274B | NGE Chips G, H | im Emulator geprüft |
+| Eigene geführte Zyklen, Version 0.1 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
@@ -295,7 +296,7 @@ Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
 ### Seiten im Info-Menü
 Taste **Info**, dann blättert **Softkey 5** („Zusatz-anzeige“) von Seite zu Seite. **Softkey 8** ist die
 Funktion der Seite. Das gilt für Fehlerschreiber, Meldungsspeicher, Fortschrittsanzeige, Werkzeug-Standzeit und
-Versionsanzeige. Regeltoleranz, Endschalter und Verriegelungen werden von keinem Mod geändert.
+Versionsanzeige. Die Texte der Mods folgen der Sprache der Steuerung (Deutsch oder Englisch). Regeltoleranz, Endschalter und Verriegelungen werden von keinem Mod geändert.
 
 ### Bildschirmschoner
 Nach 10 Minuten ohne Taste, Bewegung, Meldung oder laufendes
@@ -341,6 +342,28 @@ oben, darunter der letzte Satz, der laufende Satz farbig (bis 3 Zeilen) und so v
 passen (3 Achsen: 6). Der Sollwert entfällt, er steht im Satz. Im Unterprogramm stehen dort dessen Sätze.
 Beim Nachladen sind nur die Sätze zu sehen, die schon im Speicher sind. Der Mod ändert nur das Bild und
 liest den Programmspeicher nur. Handbetrieb, Anwahl und Grafik sehen aus wie vorher.
+
+### Eigene geführte Zyklen
+Sechs weitere Dialoge in der geführten Programmierung nach Art der originalen: Programmieren (31, 32 oder 33), Taste
+**Dia**, zweite Seite, Softkey **Eigene Zyklen**. Gelbe Werte sind nötig, grüne dürfen leer bleiben. **Abschluss** schreibt
+die Werte als `P901 = …` und den Aufruf `%%901` bis `%%906` ins Programm.
+
+| Zyklus | Makro | Position vor dem Aufruf |
+|---|---|---|
+| Planfräsen | %%901 | Ecke der Fläche, die Vorzeichen von LI und BI geben die Richtung |
+| Rechteckzapfen | %%902 | Mitte |
+| Langloch | %%903 | Mitte |
+| Bohrung fräsen (Helix) | %%904 | Mitte |
+| Lochrahmen | %%905 | Mitte |
+| Rechteck fasen | %%906 | Mitte |
+
+- Die Dialoge brauchen die sechs Makros `%%901` bis `%%906`. Fehlen welche, tippt Softkey 8 „Makros anlegen“ in der
+  Liste sie am Pult ein; das dauert etwa 6 Minuten, jede Taste bricht ab. Ein eigenes Makro mit so einer Nummer
+  wird nicht überschrieben, vorher umbenennen. Nach einem Abbruch das halbe Makro („anders“) löschen und neu anlegen.
+- „Eigene Zyklen“ öffnet nur bei leerer Eingabezeile.
+- Die Makros benutzen P901 bis P940, arbeiten in der Ebene G17 in mm und fahren ohne Radiuskorrektur: D ist der
+  Durchmesser des Fräsers. Werkzeug, Spindel und Kühlmittel stehen vorher im Programm.
+- Jedes Programm zuerst in der Grafik oder über dem Werkstück probieren.
 
 ## Sicherheit
 Experimentell. An einer Maschine geprüft ist nur, was oben so angegeben ist. Original-EPROMs aufbewahren und

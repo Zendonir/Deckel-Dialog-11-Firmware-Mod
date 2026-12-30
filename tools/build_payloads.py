@@ -37,6 +37,8 @@ def main():
     quoted = lambda s: ''.join(re.findall(r"'([0-9a-f]+)'", s))
     if quoted(re.search(r'^MENU_HOOK = bytes\.fromhex\((.*?)\)$', src, re.S | re.M)[1]) not in quoted((out.parent / 'mods.js').read_text()):
         raise SystemExit('mods.js: PROBE.bin is not the code of npp_probe_patch.py')
+    if quoted(re.search(r'^TEXT_HOOK = bytes\.fromhex\((.*?)\)$', src, re.S | re.M)[1]) not in quoted((out.parent / 'mods.js').read_text()):
+        raise SystemExit('mods.js: PROBE_NGE.bin is not the text code of npp_probe_patch.py')
     with tempfile.TemporaryDirectory() as d:
         subprocess.run([sys.executable, '-m', 'd11.v4274_mods', '--site', d + '/v'], cwd=a.re / 'emulator', check=True)
         v4274 = json.loads(Path(d + '/v').read_text())
