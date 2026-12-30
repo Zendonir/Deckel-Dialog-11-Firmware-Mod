@@ -215,6 +215,7 @@ Windows 64 Bit, Oberfläche deutsch oder englisch. Ohne Maschine ausprobieren: `
 
 | Version | Neu |
 |---|---|
+| 0.19.16 | Programme mit Kommentar: beim Laden oder Bearbeiten eintragen (bis 32 Zeichen), eigene Spalte in der Liste, steht danach auch im Inhaltsverzeichnis der Steuerung (Emulator) |
 | 0.19.15 | Werkzeuge und Nullpunkte: Der Name wird auch erkannt, wenn er an der Steuerung vor den Werten steht. Bis 0.19.14 landeten die Werte dann im Namen und wären beim Senden verloren gegangen |
 | 0.19.14 | Werkzeugtabelle mit allen Feldern der Steuerung (R, L, FE, FEU, FZ, FZU, S, X, Y, Z, RV, mm/Zoll, Name); ein Wort, das die Steuerung nicht kennt, wird vor dem Senden abgelehnt, sonst leert sie das Werkzeug ohne Meldung. Namen über 72 Zeichen und Wörter über 16 Zeichen werden ebenfalls abgelehnt. Weniger Last: Pause zwischen zwei Abfragen (1 s, einstellbar), Achsmonitor abschaltbar (Emulator) |
 | 0.19.13 | Mit Live-Link 0.21: Störungen der Leitung zum Bedienpult stehen im Protokoll („Leitung zum Bedienpult: …“) (Emulator) |
