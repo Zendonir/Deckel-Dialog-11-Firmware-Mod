@@ -777,6 +777,7 @@
   }
 
   // ---------------------------------------------------------------- mod catalogue
+  const langDir = () => (I18N && I18N.lang === 'en' ? 'en/' : '');   // pictures: German in img/x, English in img/x/en
   const SHOTS = { saver: ['saver'], fault: ['fault'], msgs: ['msgs'], calc: ['calc'], prog: ['prog_line', 'prog_page'], life: ['life_page', 'life_warn'], vers: ['vers_page'], view: ['view_run', 'view_idle'] };
   const chipsOf = (f) => Object.fromEntries(Object.entries(SETS).map(([v, x]) => [v, f(x)]));
   const status = (id) => t('mod.version', VERSIONS[V707][id] === VERSIONS[V4274][id] ? VERSIONS[V707][id] : Object.entries(VERSIONS).map(([v, x]) => x[id] + ' (' + v + ')').join(', ')) + ' · ' + t('mod.' + id + '.status');
@@ -798,7 +799,7 @@
       // emulator screenshots (owner machine data, after the reference travel)
       shots: ['01_main', '02_menu', '03_null', '04_mitte_p2', '05_mitte', '06_kreis_p3',
         '07_kreis', '08_rot_xy', '09_rot_zx', '10_zu_kurz', '11_prog_g17', '12_prog_g18']
-        .map((n) => ({ src: 'img/probe/' + n + '.png', key: 'shot.probe.' + n.slice(3) })),
+        .map((n) => ({ get src() { return 'img/probe/' + langDir() + n + '.png'; }, key: 'shot.probe.' + n.slice(3) })),
     },
     {
       id: 'live',
@@ -818,7 +819,7 @@
       // PC program D11 Link in its demo mode
       shotsTitle: 'shots.live.title', shotsHint: 'shots.live.hint', photo: true,
       shots: ['01_live', '02_programs', '03_compare', '04_tools', '05_zeros', '06_backup', '07_preview', '08_history', '09_parameters']
-        .map((n) => ({ get src() { return 'img/live/' + (I18N && I18N.lang === 'en' ? 'en/' : '') + n + '.png'; }, key: 'shot.live.' + n.slice(3) })),
+        .map((n) => ({ get src() { return 'img/live/' + langDir() + n + '.png'; }, key: 'shot.live.' + n.slice(3) })),
     },
     {
       id: 'baud',
@@ -826,8 +827,8 @@
       get text() { return t('mod.baud.text'); },
       get status() { return status('baud'); },
       chips: chipsOf((v) => v.baudNpp.concat(v.nsi)),
-      shots: [{ src: 'img/baud/01_konfig_io.png', key: 'shot.baud.menu' },
-        { get src() { return 'img/live/' + (I18N && I18N.lang === 'en' ? 'en/' : '') + '10_speed.png'; }, key: 'shot.live.speed' }],
+      shots: [{ get src() { return 'img/baud/' + langDir() + '01_konfig_io.png'; }, key: 'shot.baud.menu' },
+        { get src() { return 'img/live/' + langDir() + '10_speed.png'; }, key: 'shot.live.speed' }],
     },
   ].concat(EXTRA.map((id) => ({
     id, extra: true,
@@ -835,7 +836,7 @@
     get text() { return t('mod.' + id + '.text'); },
     get status() { return status(id); },
     chips: Object.fromEntries(Object.entries(SETS).filter(([, v]) => v.extra).map(([k, v]) => [k, extraChips(v, [id])])),
-    shots: SHOTS[id].map((n) => ({ src: 'img/extra/' + n + '.png', key: 'shot.extra.' + n })),
+    shots: SHOTS[id].map((n) => ({ get src() { return 'img/extra/' + langDir() + n + '.png'; }, key: 'shot.extra.' + n })),
   })));
 
   // ---------------------------------------------------------------- message texts for D11 Link
