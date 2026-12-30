@@ -208,6 +208,7 @@ Windows 64 bit, in English or German. Try it without a machine: `d11-live.exe --
 
 | Version | New |
 |---|---|
+| 0.19.15 | Tools and zero points: the name is recognised as well when it stands before the values at the control. Up to 0.19.14 the values ended up in the name and would have been lost when sending |
 | 0.19.14 | Tool table with all fields of the control (R, L, FE, FEU, FZ, FZU, S, X, Y, Z, RV, mm/inch, name); a word the control does not know is refused before sending, it would empty the tool without a message. Names over 72 characters and words over 16 characters are refused as well. Less load: pause between two rounds of questions (1 s, can be set), axis monitor can be switched off (emulator) |
 | 0.19.13 | With live link 0.21: faults of the line to the operator panel are in the log ("Line to the operator panel: …") (emulator) |
 | 0.19.12 | Running time after a reload that began before the PC had identified itself to the control just switched on (no live data then): counted from the first reloaded block and shown as "more than …", before it was far too short (emulator) |
