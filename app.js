@@ -400,16 +400,16 @@
   // One label per EPROM for a label printer: 12 or 9 mm tape (about 1 mm of each
   // edge is not printed), one page each, as long as the EPROM allows. 9 mm: without socket, sum
   // and date, short names when there are many mods. The same as a table for P-touch Editor.
-  const LABEL_MM = { 28: 35, 32: 39 };      // longest label by pins of the EPROM (DIP28, DIP32)
+  const LABEL_MM = { 28: 34, 32: 39 };      // longest label by pins of the EPROM (DIP28, DIP32)
   const today = () => new Date().toLocaleDateString(I.lang === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
   function labelSheet(labels, mm) {
     const wide = mm === 12;
     return `<!DOCTYPE html><html lang="${I.lang}"><meta charset="utf-8"><title>${t('labels.title')}</title><style>
 ${Object.values(LABEL_MM).map((x) => `@page l${x}{size:${x}mm ${mm}mm;margin:0}.l${x}{page:l${x};width:${x}mm}`).join('')}body{margin:0;font:1.7mm/1.65mm Arial,sans-serif;color:#000}p{font:4mm/1.4 Arial,sans-serif;margin:5mm;max-width:150mm}
-div{box-sizing:border-box;height:${mm}mm;padding:1.1mm 1mm 0;overflow:hidden;break-after:page}div:last-child{break-after:auto}
-b{font-size:3.2mm;line-height:3.1mm}b.r{float:right}span{display:block}span{letter-spacing:-.02mm}i{font:2mm/3.1mm Arial;margin-left:2mm}
+div{box-sizing:border-box;height:${mm}mm;padding:1.1mm 1mm 0 3.5mm;position:relative;overflow:hidden;break-after:page}div:last-child{break-after:auto}
+svg{position:absolute;left:.7mm;top:50%;width:2.4mm;height:2.4mm;margin-top:-1.2mm}b{font-size:3.2mm;line-height:3.1mm}.l${LABEL_MM[28]} b{font-size:2.9mm}b.r{float:right}span{display:block}span{letter-spacing:-.02mm}i{font:2mm/3.1mm Arial;margin-left:2mm}
 @media print{p{display:none}}@media screen{div{border:.2mm solid #999;margin:0 5mm 2mm;display:inline-block}}</style><p>${t('labels.hint', mm)}</p>
-${labels.map((l) => `<div class="l${l.long}"><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b class="r">${l.id}</b>${wide ? `<span>${[l.version, l.socket, '\u03a3 ' + l.sum, today()].filter(Boolean).join(' · ')}</span>` : ''}<span>${(wide || l.mods.length < 80 ? l.mods : l.short).replace(/ (?=\d)/g, '\u00a0')}</span></div>`).join('\n')}
+${labels.map((l) => `<div class="l${l.long}"><svg viewBox="0 0 2 2"><circle cx="1" cy="1" r="1"/></svg><b>${l.chip}</b>${wide ? '' : `<i>${l.version}</i>`}<b class="r">${l.id}</b>${wide ? `<span>${[l.version, l.socket, '\u03a3 ' + l.sum, today()].filter(Boolean).join(' · ')}</span>` : ''}<span>${(l.mods.length < (wide ? (l.long === LABEL_MM[28] ? 100 : 999) : 80) ? l.mods : l.short).replace(/ (?=\d)/g, '\u00a0')}</span></div>`).join('\n')}
 </html>\n`;
   }
   // The same labels as a file for P-touch Editor (LBX = ZIP with label.xml and
@@ -428,6 +428,11 @@ ${labels.map((l) => `<div class="l${l.long}"><b>${l.chip}</b>${wide ? '' : `<i>$
       + `<text:textAlign horizontalAlignment="${align}" verticalAlignment="CENTER" inLineAlignment="BASELINE"></text:textAlign>`
       + `<text:textStyle vertical="false" nullBlock="false" charSpace="0" lineSpace="0" orgPoint="${pt(size)}" combinedChars="false"></text:textStyle><text:transferSettings editOnPrintFormat="" editOnPrintOrder="0"></text:transferSettings>`
       + `<pt:data>${esc(lines.join('\n'))}</pt:data><text:stringItem charLen="${lines.join('\n').length}">${font(size, bold)}</text:stringItem></text:text>`;
+    // the dot at the notch of the EPROM: a symbol of P-touch Editor, on the left in the middle
+    const dot = (n) => `<image:clipart><pt:objectStyle x="1.3pt" y="${pt(tape.width / 2 - 4.2)}" width="8.5pt" height="8.5pt" backColor="#FFFFFF" backPrintColorNumber="0" ropMode="COPYPEN" angle="0" anchor="TOPLEFT" flip="NONE">`
+      + '<pt:pen style="NULL" widthX="0.5pt" widthY="0.5pt" color="#000000" printColorNumber="1"></pt:pen><pt:brush style="NULL" color="#000000" printColorNumber="1" id="0"></pt:brush>'
+      + `<pt:expanded objectName="Symbol${n}" objectID="${(0x10000 + n * 0x111).toString(16)}" ID="0" lock="2" templateMergeTarget="LABELLIST" templateMergeType="NONE" templateMergeID="0" allowOutOfBoundsTransfer="false" linkStatus="NONE" linkID="0"></pt:expanded></pt:objectStyle>`
+      + '<image:clipartStyle originalName="FONT,PTC Dingbats3,57435,12" alignInText="NONE"><image:category categoryId="301" categoryName="Formen"></image:category></image:clipartStyle></image:clipart>';
     const pen = document.createElement('canvas').getContext('2d');
     pen.font = '100px Arial, "Liberation Sans", sans-serif';
     const wide = (x, size) => pen.measureText(x).width / 100 * size;
@@ -447,11 +452,13 @@ ${labels.map((l) => `<div class="l${l.long}"><b>${l.chip}</b>${wide ? '' : `<i>$
     let n = 0;
     const sheets = labels.map((l) => {
       const print = tape.width - 5.6, long = Math.floor(l.long / 25.4 * 720) / 10;
-      const w = long - 11.2, h = print - 9, room = w - 3;
+      const x = 9.8, w = long - 5.6 - x, h = print - 9, room = w - 2;
       const mods = fit(l.mods.split(', '), room, h, 4.6) || fit(l.short.split(', '), room, h, 4) || { size: 4, rows: wrap(l.short.split(', '), 4, room) };
-      const body = text(++n, 5.6, 2.8, 62, 9, 'LEFT', 7.5, true, [`${l.chip} ${l.socket}`.trim() + ` ${l.version}`])
-        + text(++n, w - 18.4, 2.8, 24, 9, 'RIGHT', 7.5, true, [l.id])
-        + text(++n, 5.6, 11.8, w, h, 'LEFT', mods.size, false, mods.rows);
+      const used = mods.rows.length * mods.size * 1.13;
+      const body = text(++n, x, 2.8, 62, 9, 'LEFT', 7.5, true, [`${l.chip} ${l.socket}`.trim() + ` ${l.version}`])
+        + text(++n, long - 29.6, 2.8, 24, 9, 'RIGHT', 7.5, true, [l.id])
+        + text(++n, x, Math.max(11.8, tape.width - 4.6 - used), w, used, 'LEFT', mods.size, false, mods.rows)
+        + dot(++n);
       return `<style:sheet name="${esc(l.chip)}"><style:paper media="0" width="${pt(tape.width)}" height="${pt(long)}" marginLeft="2.8pt" marginTop="5.6pt" marginRight="2.8pt" marginBottom="5.6pt" orientation="landscape" autoLength="false" monochromeDisplay="true" printColorDisplay="false" printColorsID="0" paperColor="#FFFFFF" paperInk="#000000" split="1" format="${tape.format}" backgroundTheme="0" printerID="26672" printerName="Brother PT-P750W"></style:paper>`
         + `<style:cutLine regularCut="0pt" freeCut=""></style:cutLine><style:backGround x="5.6pt" y="2.8pt" width="${pt(long - 11.2)}" height="${pt(print)}" brushStyle="NULL" brushId="0" userPattern="NONE" userPatternId="0" color="#000000" printColorNumber="1" backColor="#FFFFFF" backPrintColorNumber="0"></style:backGround><pt:objects>${body}</pt:objects></style:sheet>`;
     });

@@ -65,7 +65,7 @@ mit Chip und Stand (`NPP K  B2B4`) auf jedes EPROM.
 - Hat eine Gruppe im neuen Paket denselben Stand wie vorher, muss sie nicht neu gebrannt werden.
 - Auch andere Maschinenparameter ergeben einen anderen Stand.
 
-Das Paket enthält die Liste in der LIESMICH, `P-touch_12mm.lbx` und `P-touch_9mm.lbx` für den P-touch Editor (angelegt für den PT-P750W, ein Blatt je EPROM, 27C512 35 mm lang, 27C010 und größer 39 mm), `Etiketten_12mm.html` und `Etiketten_9mm.html` (je Bandbreite, ein Etikett je Seite; auf 9 mm ohne Sockel, Summe und Datum) und
+Das Paket enthält die Liste in der LIESMICH, `P-touch_12mm.lbx` und `P-touch_9mm.lbx` für den P-touch Editor (angelegt für den PT-P750W, ein Blatt je EPROM, 27C512 34 mm lang, 27C010 und größer 39 mm; der Punkt links gehört an die Kerbe des EPROMs), `Etiketten_12mm.html` und `Etiketten_9mm.html` (je Bandbreite, ein Etikett je Seite; auf 9 mm ohne Sockel, Summe und Datum) und
 `Etiketten.csv` (Datenbank für den P-touch Editor) für einen Etikettendrucker und die Summe jeder
 Datei zum Vergleich mit dem Brenner. Der Stand und die Mods stehen auch als lesbarer Text in jedem
 geänderten EPROM (Suche nach `D11-MOD`); ausgenommen sind NPP E, F, G, H von 7.07, dort ist kein Platz frei.
