@@ -41,8 +41,8 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Live link, version 0.21 (beta) | 4.274B | NSI chips A, B | in the emulator |
 | Baud rate extension: 38400 and 57600 baud, version 0.9 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | in the emulator |
 | Baud rate extension, version 0.9 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
-| More mods, version 0.3 (calculating 0.2) (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control, version display | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver NGE only, calculating NPP only | tested in the emulator |
-| More mods, version 0.3 (calculating 0.2) (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver NGE only, calculating NPP only | tested in the emulator |
+| More mods, version 0.3 (calculating 0.2, version display 0.4, next blocks 0.1) (beta): screen saver, fault recorder, message log, calculate in the input field, progress display, tool life, create a program at the control, version display, program run with next blocks | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80); screen saver and next blocks NGE only, calculating NPP only | tested in the emulator |
+| More mods, version 0.3 (calculating 0.2, version display 0.4, next blocks 0.1) (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D; screen saver and next blocks NGE only, calculating NPP only | tested in the emulator |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
@@ -272,7 +272,7 @@ Analysis and evidence: repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/PC_LIVE_LINK_PROTOCOL.md`.
 
 ### More mods
-Eight small mods, each can be chosen alone and mixed with all others. They work without a PC.
+Nine small mods, each can be chosen alone and mixed with all others. They work without a PC.
 Pages with displays and inputs are in the Info menu: key **Info**, then **softkey 5**
 ("Zusatz-anzeige") goes from page to page. **Softkey 8** is the function of the page. The texts
 on the control are German. None of these mods changes the following error limit, limit switches
@@ -306,8 +306,13 @@ or interlocks.
   [Versions and labels](#versions-and-labels)). Each board reads this from its own EPROMs, so the page
   shows what is really plugged in. The NSI only answers with EPROMs from a package that has the live link or the
   baud rates together with the version display, otherwise the line says "ohne Angabe".
+- **Program run with next blocks:** another picture for the program run. Actual value and distance to go
+  stand compact at the top, below them the last block, the running block in colour (up to 3 lines) and as
+  many next blocks as fit (3 axes: 6). The set value is left out, it stands in the block. In a subprogram the
+  blocks of the subprogram are shown. With drip feed only the blocks already in the memory can be shown. The
+  mod only changes the picture and reads the program memory. Hand mode, selection and graphics look as before.
 
-The screen saver needs 2 EPROMs, calculating 4, all others the same 6.
+The screen saver and the next blocks need 2 EPROMs, calculating 4, all others the same 6.
 
 ## Safety
 Experimental, not tested on a machine. Keep the original EPROMs and back up the

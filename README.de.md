@@ -43,8 +43,8 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Live-Link, Version 0.21 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
 | Baudratenerweiterung: 38400 und 57600 Baud, Version 0.9 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | im Emulator geprüft |
 | Baudratenerweiterung, Version 0.9 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
-| Weitere Mods, Version 0.3 (Rechnen 0.2) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
-| Weitere Mods, Version 0.3 (Rechnen 0.2) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Weitere Mods, Version 0.3 (Rechnen 0.2, Versionsanzeige 0.4, Folgesätze 0.1) (Beta): Bildschirmschoner, Fehlerschreiber, Meldungsspeicher, Rechnen im Eingabefeld, Fortschrittsanzeige, Werkzeug-Standzeit, Programm am Pult erzeugen, Versionsanzeige, Programmlauf mit Folgesätzen | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80); Bildschirmschoner und Folgesätze nur NGE, Rechnen nur NPP | im Emulator geprüft |
+| Weitere Mods, Version 0.3 (Rechnen 0.2, Versionsanzeige 0.4, Folgesätze 0.1) (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D; Bildschirmschoner und Folgesätze nur NGE, Rechnen nur NPP | im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
@@ -278,7 +278,7 @@ Analyse und Nachweise: Repository *Deckel-Dialog-11-Reverse-Engineering*,
 `docs/PC_LIVE_LINK_PROTOCOL.md`.
 
 ### Weitere Mods
-Acht kleine Mods, jeder einzeln wählbar und mit allen anderen mischbar. Sie laufen ohne PC.
+Neun kleine Mods, jeder einzeln wählbar und mit allen anderen mischbar. Sie laufen ohne PC.
 Seiten mit Anzeigen und Eingaben stehen im Info-Menü: Taste **Info**, dann blättert
 **Softkey 5** („Zusatz-anzeige“) von Seite zu Seite. **Softkey 8** ist die Funktion der Seite.
 Regeltoleranz, Endschalter und Verriegelungen werden von keinem dieser Mods geändert.
@@ -313,8 +313,13 @@ Regeltoleranz, Endschalter und Verriegelungen werden von keinem dieser Mods geä
   [Versionen und Beschriftung](#versionen-und-beschriftung)). Jede Karte liest das aus ihren
   eigenen EPROMs. Es steht dort also, was wirklich steckt. Die NSI meldet sich nur, wenn ihre EPROMs aus einem
   Paket mit Live-Link oder Baudrate und Versionsanzeige sind, sonst steht dort „ohne Angabe“.
+- **Programmlauf mit Folgesätzen:** anderes Bild für den Programmlauf. Istwert und Restweg stehen kompakt
+  oben, darunter der letzte Satz, der laufende Satz farbig (bis 3 Zeilen) und so viele Folgesätze, wie
+  passen (3 Achsen: 6). Der Sollwert entfällt, er steht im Satz. Im Unterprogramm stehen dort dessen Sätze.
+  Beim Nachladen sind nur die Sätze zu sehen, die schon im Speicher sind. Der Mod ändert nur das Bild und
+  liest den Programmspeicher nur. Handbetrieb, Anwahl und Grafik sehen aus wie vorher.
 
-Der Bildschirmschoner braucht 2 EPROMs, das Rechnen 4, alle anderen dieselben 6.
+Bildschirmschoner und Folgesätze brauchen 2 EPROMs, das Rechnen 4, alle anderen dieselben 6.
 
 ## Sicherheit
 Experimentell, nicht an der Maschine geprüft. Original-EPROMs aufbewahren und

@@ -505,7 +505,7 @@
   // One small base per card looks which modules are there and calls them, so
   // each can be chosen alone or with any other. `ids`: all chosen ones at once.
   // Source: emulator/d11/extra/, tables: emulator/d11/extra_mods.py.
-  const EXTRA = ['saver', 'fault', 'msgs', 'calc', 'prog', 'life', 'form', 'vers'];
+  const EXTRA = ['saver', 'fault', 'msgs', 'calc', 'prog', 'life', 'form', 'vers', 'view'];
   function extraChips(v, ids) {
     const m = ids.map((id) => v.extra.mods[id]);
     return [].concat(m.some((x) => x.npp.length || x.page) ? v.kdepr : [], m.some((x) => x.nge.length) ? v.nge : []);
@@ -520,7 +520,7 @@
         blankOrThrow(bank, [[c.at, c.at + code.length]]);
         bank.set(code, c.at); report.modules++; report.bytes += code.length;
       }
-      for (const [at, crc, bytes] of card.hooks) {
+      for (const [at, crc, bytes] of card.hooks.concat(...names.map((n) => x.code[n].hooks || []))) {
         const b = unhex(bytes);
         if (crc32(bank.subarray(at, at + b.length)) !== crc) throw new Error(t('err.extraHook'));
         bank.set(b, at);
@@ -692,14 +692,14 @@
   // fails when the contents change but the number does not. 0.x: not yet
   // proven on a machine.
   const VERSIONS = {
-    [V707]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
-    [V4274]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.3' },
+    [V707]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.4', view: '0.1' },
+    [V4274]: { params: '0.2', probe: '0.6', live: '0.21', baud: '0.9', saver: '0.3', fault: '0.3', msgs: '0.3', prog: '0.3', life: '0.3', calc: '0.2', form: '0.3', vers: '0.4', view: '0.1' },
   };
   // The menu part of the baud rate extension (NPP) has its own number: 0.7 to 0.9 changed the NSI only.
   const BAUD_MENU_VERSION = '0.6';
   // order and names as on the version page of the control (extra/nge_vers.s)
   const NAMES = { params: 'Parameter', probe: '3D-Taster', live: 'Live-Link', baud: 'Baudrate', saver: 'Schoner', fault: 'Fehler', msgs: 'Meldungen',
-    prog: 'Fortschritt', life: 'Standzeit', calc: 'Rechnen', form: 'Programm', vers: 'Versionen' };
+    prog: 'Fortschritt', life: 'Standzeit', calc: 'Rechnen', form: 'Programm', vers: 'Versionen', view: 'Satzanzeige' };
   const MARK = 'D11-MOD ';
   // EPROMs without a blank place for the text: recognised by their CRC-32 (0.4 is the same as 0.5)
   const FIXED = { 'd72072d2': '7.07 NPP E 74E5 Baudrate 0.6', 'dcacaaff': '7.07 NPP F 74E5 Baudrate 0.6', '434b742c': '7.07 NPP G 74E5 Baudrate 0.6', 'cae48b4': '7.07 NPP H 74E5 Baudrate 0.6',
@@ -728,6 +728,7 @@
       const sum = () => { let s = 0; for (const x of ids) for (const b of out[x]) s += b; return s & 0xffff; }, before = sum();
       if (at.record) {
         const rec = [id >> 8, id & 0xff].concat(Object.keys(NAMES).map((m) => { const x = mods.find((y) => y.id === m), n = x && x.version.split('.').map(Number); return n ? n[0] * 64 + n[1] : 0; }));
+        if (!rec[14]) rec.length = 14;                          // `view` (NGE only) came later: blank = not there
         rec.forEach((b, i) => put(at.record + i, b));
       }
       for (const x of ids) {
@@ -776,7 +777,7 @@
   }
 
   // ---------------------------------------------------------------- mod catalogue
-  const SHOTS = { saver: ['saver'], fault: ['fault'], msgs: ['msgs'], calc: ['calc'], prog: ['prog_line', 'prog_page'], life: ['life_page', 'life_warn'], form: ['form_page', 'form_editor'], vers: ['vers_page'] };
+  const SHOTS = { saver: ['saver'], fault: ['fault'], msgs: ['msgs'], calc: ['calc'], prog: ['prog_line', 'prog_page'], life: ['life_page', 'life_warn'], form: ['form_page', 'form_editor'], vers: ['vers_page'], view: ['view_run', 'view_idle'] };
   const chipsOf = (f) => Object.fromEntries(Object.entries(SETS).map(([v, x]) => [v, f(x)]));
   const status = (id) => t('mod.version', VERSIONS[V707][id] === VERSIONS[V4274][id] ? VERSIONS[V707][id] : Object.entries(VERSIONS).map(([v, x]) => x[id] + ' (' + v + ')').join(', ')) + ' · ' + t('mod.' + id + '.status');
   const MODS = [

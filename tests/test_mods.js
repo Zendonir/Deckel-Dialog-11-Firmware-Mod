@@ -193,7 +193,7 @@ const EXPECT = {
           const used = need.has(c === 'nge' ? G : K[0]), names = used ? [c + '_base', ...sel.flatMap((id) => x.mods[id][c])] : [];
           const ok = new Uint8Array(before[c].length);                       // places that may change
           if (used) {
-            for (const [at, , b] of x[c].hooks) ok.fill(1, at, at + b.length / 2);
+            for (const [at, , b] of x[c].hooks.concat(...names.map((n) => x.code[n].hooks || []))) ok.fill(1, at, at + b.length / 2);
             ok.fill(1, ...x[c].filler);
             for (const n of names) { const code = M.b64(x.code[n].bin); ok.fill(1, x.code[n].at, x.code[n].at + code.length);
               assert.ok(Buffer.from(code).equals(Buffer.from(now[c].subarray(x.code[n].at, x.code[n].at + code.length)))); }
