@@ -797,7 +797,7 @@
   // Versions that ran on a machine (EPROMs in the control, it starts and works). Shown green, all others
   // yellow; a new version number turns yellow by itself until it is entered here.
   const RUNS = {
-    [V707]: { params: '0.2', probe: '0.7', live: '0.21', baud: '0.9', saver: '0.4', fault: '0.4', msgs: '0.4', calc: '0.2', prog: '0.4', life: '0.4', vers: '0.5' },
+    [V707]: { params: '0.2', probe: '0.7', live: '0.21', baud: '0.9', saver: '0.4', fault: '0.4', msgs: '0.4', calc: '0.2', prog: '0.4', life: '0.4', vers: '0.5', view: '0.3', dia: '0.1' },
     [V4274]: {},
   };
   const runs = (id, version) => !!VERSIONS[version][id] && RUNS[version][id] === VERSIONS[version][id];

@@ -57,9 +57,9 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Tool life, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | 🟡 in the emulator |
 | Version display, version 0.5 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 started on a machine (7.07), function tested in the emulator only |
 | Version display, version 0.5 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | 🟡 in the emulator |
-| Program run with next blocks, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | 🟡 in the emulator; together with the mod "Own guided cycles" a machine did not start, cause open |
+| Program run with next blocks, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | 🟢 started on a machine (7.07), function tested in the emulator only |
 | Program run with next blocks, version 0.3 (beta) | 4.274B | NGE chips G, H | 🟡 in the emulator |
-| Own guided cycles, version 0.1 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟡 in the emulator; together with the mod "Program run with next blocks" a machine did not start, cause open |
+| Own guided cycles, version 0.1 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 started on a machine (7.07), function tested in the emulator only |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.

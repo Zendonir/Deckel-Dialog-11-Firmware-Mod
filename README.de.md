@@ -59,9 +59,9 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Werkzeug-Standzeit, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | 🟡 im Emulator geprüft |
 | Versionsanzeige, Version 0.5 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
 | Versionsanzeige, Version 0.5 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | 🟡 im Emulator geprüft |
-| Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | 🟡 im Emulator geprüft; zusammen mit dem Mod „Eigene geführte Zyklen“ startete eine Maschine nicht, Ursache offen |
+| Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
 | Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 4.274B | NGE Chips G, H | 🟡 im Emulator geprüft |
-| Eigene geführte Zyklen, Version 0.1 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟡 im Emulator geprüft; zusammen mit dem Mod „Programmlauf mit Folgesätzen“ startete eine Maschine nicht, Ursache offen |
+| Eigene geführte Zyklen, Version 0.1 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
