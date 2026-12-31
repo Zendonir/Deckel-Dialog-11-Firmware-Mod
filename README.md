@@ -59,7 +59,7 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 | Version display, version 0.5 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | 🟡 in the emulator |
 | Program run with next blocks, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | 🟢 started on a machine (7.07), function tested in the emulator only |
 | Program run with next blocks, version 0.3 (beta) | 4.274B | NGE chips G, H | 🟡 in the emulator |
-| Own guided cycles, version 0.1 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 started on a machine (7.07), function tested in the emulator only |
+| Own guided cycles, version 0.2 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟡 version 0.1 started on a machine (7.07), 0.2 tested in the emulator only |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.
@@ -354,7 +354,10 @@ as `P901 = …` and the call `%%901` to `%%906` into the program.
 - The dialogs need the six macros `%%901` to `%%906`. When some are missing, softkey 8 "Create macros" on the list
   types them at the panel; this takes about 6 minutes, any key stops it. A macro of your own with such a number
   is not overwritten, rename it before. After a stop delete the half macro ("differs") and create it again.
-- "Own cycles" opens only with an empty input line.
+- With a new block number in the input line (new program, end of the program) the blocks are appended. In an existing
+  program they are inserted before the marked block, without block numbers; nothing is overwritten. Shift + cursor
+  chooses the block. When something is typed in the line already, nothing opens.
+- New in 0.2: in existing programs the softkey had no effect.
 - The macros use P901 to P940, work in the plane G17 in mm and move without radius compensation: D is the diameter of the
   cutter. The tool, spindle and coolant are programmed before.
 - Try each program in the graphics or above the workpiece first.

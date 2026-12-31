@@ -61,7 +61,7 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 | Versionsanzeige, Version 0.5 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | 🟡 im Emulator geprüft |
 | Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
 | Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 4.274B | NGE Chips G, H | 🟡 im Emulator geprüft |
-| Eigene geführte Zyklen, Version 0.1 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Eigene geführte Zyklen, Version 0.2 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟡 Version 0.1 an einer Maschine gestartet (7.07), 0.2 nur im Emulator geprüft |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.
@@ -362,7 +362,10 @@ die Werte als `P901 = …` und den Aufruf `%%901` bis `%%906` ins Programm.
 - Die Dialoge brauchen die sechs Makros `%%901` bis `%%906`. Fehlen welche, tippt Softkey 8 „Makros anlegen“ in der
   Liste sie am Pult ein; das dauert etwa 6 Minuten, jede Taste bricht ab. Ein eigenes Makro mit so einer Nummer
   wird nicht überschrieben, vorher umbenennen. Nach einem Abbruch das halbe Makro („anders“) löschen und neu anlegen.
-- „Eigene Zyklen“ öffnet nur bei leerer Eingabezeile.
+- Steht in der Eingabezeile eine neue Satznummer (neues Programm, Programmende), werden die Sätze angehängt. In einem
+  vorhandenen Programm werden sie vor dem markierten Satz eingefügt, ohne Satznummer; überschrieben wird nichts.
+  Den Satz wählen Shift + Cursor. Ist in der Zeile schon etwas getippt, öffnet sich nichts.
+- Neu in 0.2: In vorhandenen Programmen blieb der Softkey ohne Wirkung.
 - Die Makros benutzen P901 bis P940, arbeiten in der Ebene G17 in mm und fahren ohne Radiuskorrektur: D ist der
   Durchmesser des Fräsers. Werkzeug, Spindel und Kühlmittel stehen vorher im Programm.
 - Jedes Programm zuerst in der Grafik oder über dem Werkstück probieren.
