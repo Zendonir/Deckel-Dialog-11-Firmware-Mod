@@ -31,33 +31,35 @@ Everything runs locally in the browser. Nothing is uploaded. This repository con
 
 ## Mods
 
+🟢 runs on a machine · 🟡 not confirmed there yet, may cause trouble
+
 | Mod | Firmware | Changes | Checked |
 |---|---|---|---|
-| Parameter hardcoding, version 0.2 | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | tested on a machine (7.07) |
-| Parameter hardcoding, version 0.2 | 4.274B | NPP chips A, B, C, D | in the emulator |
-| 3D probe: probing menu with zero, centre and rotation, version 0.7 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | runs on a machine (7.07), function tested in the emulator only |
-| 3D probe, version 0.7 (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | in the emulator |
-| Live link: PC connection with D11 Link, version 0.21 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | tested on a machine (7.07) |
-| Live link, version 0.21 (beta) | 4.274B | NSI chips A, B | in the emulator |
-| Baud rate extension: 38400 and 57600 baud, version 0.9 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | tested on a machine (7.07) |
-| Baud rate extension, version 0.9 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | in the emulator |
-| Screen saver, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | started on a machine (7.07), function tested in the emulator only |
-| Screen saver, version 0.4 (beta) | 4.274B | NGE chips G, H | in the emulator |
-| Fault recorder, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
-| Fault recorder, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
-| Message log, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
-| Message log, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
-| Calculate in the input field, version 0.2 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
-| Calculate in the input field, version 0.2 (beta) | 4.274B | NPP chips A, B, C, D | in the emulator |
-| Progress display, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
-| Progress display, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
-| Tool life, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | started on a machine (7.07), function tested in the emulator only |
-| Tool life, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
-| Version display, version 0.5 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
-| Version display, version 0.5 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | in the emulator |
-| Program run with next blocks, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | in the emulator |
-| Program run with next blocks, version 0.3 (beta) | 4.274B | NGE chips G, H | in the emulator |
-| Own guided cycles, version 0.1 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | in the emulator |
+| Parameter hardcoding, version 0.2 | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 tested on a machine (7.07) |
+| Parameter hardcoding, version 0.2 | 4.274B | NPP chips A, B, C, D | 🟡 in the emulator |
+| 3D probe: probing menu with zero, centre and rotation, version 0.7 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 chips G, H (IC17, IC18) | 🟢 runs on a machine (7.07), function tested in the emulator only |
+| 3D probe, version 0.7 (beta) | 4.274B | NPP chips A, B, C, D, NGE chips G, H | 🟡 in the emulator |
+| Live link: PC connection with D11 Link, version 0.21 (beta) | NSI 7.07 | NSI-02 chips A, B (IC51, IC52) | 🟢 tested on a machine (7.07) |
+| Live link, version 0.21 (beta) | 4.274B | NSI chips A, B | 🟡 in the emulator |
+| Baud rate extension: 38400 and 57600 baud, version 0.9 (beta) | 7.07 | NPP-04 chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 chips A, B (IC51, IC52) | 🟢 tested on a machine (7.07) |
+| Baud rate extension, version 0.9 (beta) | 4.274B | NPP chips N, O, P, Q, NSI chips A, B | 🟡 in the emulator |
+| Screen saver, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | 🟢 started on a machine (7.07), function tested in the emulator only |
+| Screen saver, version 0.4 (beta) | 4.274B | NGE chips G, H | 🟡 in the emulator |
+| Fault recorder, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 started on a machine (7.07), function tested in the emulator only |
+| Fault recorder, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | 🟡 in the emulator |
+| Message log, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 started on a machine (7.07), function tested in the emulator only |
+| Message log, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | 🟡 in the emulator |
+| Calculate in the input field, version 0.2 (beta) | 7.07 | NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 started on a machine (7.07), function tested in the emulator only |
+| Calculate in the input field, version 0.2 (beta) | 4.274B | NPP chips A, B, C, D | 🟡 in the emulator |
+| Progress display, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 started on a machine (7.07), function tested in the emulator only |
+| Progress display, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | 🟡 in the emulator |
+| Tool life, version 0.4 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 started on a machine (7.07), function tested in the emulator only |
+| Tool life, version 0.4 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | 🟡 in the emulator |
+| Version display, version 0.5 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 started on a machine (7.07), function tested in the emulator only |
+| Version display, version 0.5 (beta) | 4.274B | NGE chips G, H, NPP chips A, B, C, D | 🟡 in the emulator |
+| Program run with next blocks, version 0.3 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18) | 🟡 in the emulator; together with the mod "Own guided cycles" a machine did not start, cause open |
+| Program run with next blocks, version 0.3 (beta) | 4.274B | NGE chips G, H | 🟡 in the emulator |
+| Own guided cycles, version 0.1 (beta) | 7.07 | NGE-01 chips G, H (IC17, IC18), NPP-04 chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟡 in the emulator; together with the mod "Program run with next blocks" a machine did not start, cause open |
 
 Every mod works alone and in any mix with the others. If several mods change the
 same EPROM, the file holds all selected changes.

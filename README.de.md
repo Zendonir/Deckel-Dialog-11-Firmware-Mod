@@ -33,33 +33,35 @@ enthält **keine Firmware**, nur Prüfsummen der Originale und eigene Nutzlasten
 
 ## Mods
 
+🟢 läuft an einer Maschine · 🟡 dort noch nicht bestätigt, kann Probleme machen
+
 | Mod | Firmware-Stand | Ändert | Prüfstand |
 |---|---|---|---|
-| Parameter-Hardcoding, Version 0.2 | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine geprüft (7.07) |
-| Parameter-Hardcoding, Version 0.2 | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
-| 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation, Version 0.7 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | läuft an einer Maschine (7.07), Funktion nur im Emulator geprüft |
-| 3D-Taster, Version 0.7 (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | im Emulator geprüft |
-| Live-Link: PC-Verbindung mit D11 Link, Version 0.21 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | an einer Maschine geprüft (7.07) |
-| Live-Link, Version 0.21 (Beta) | 4.274B | NSI Chips A, B | im Emulator geprüft |
-| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.9 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | an einer Maschine geprüft (7.07) |
-| Baudratenerweiterung, Version 0.9 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | im Emulator geprüft |
-| Bildschirmschoner, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Bildschirmschoner, Version 0.4 (Beta) | 4.274B | NGE Chips G, H | im Emulator geprüft |
-| Fehlerschreiber, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Fehlerschreiber, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
-| Meldungsspeicher, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Meldungsspeicher, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
-| Rechnen im Eingabefeld, Version 0.2 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Rechnen im Eingabefeld, Version 0.2 (Beta) | 4.274B | NPP Chips A, B, C, D | im Emulator geprüft |
-| Fortschrittsanzeige, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Fortschrittsanzeige, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
-| Werkzeug-Standzeit, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
-| Werkzeug-Standzeit, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
-| Versionsanzeige, Version 0.5 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
-| Versionsanzeige, Version 0.5 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | im Emulator geprüft |
-| Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | im Emulator geprüft |
-| Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 4.274B | NGE Chips G, H | im Emulator geprüft |
-| Eigene geführte Zyklen, Version 0.1 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | im Emulator geprüft |
+| Parameter-Hardcoding, Version 0.2 | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 an einer Maschine geprüft (7.07) |
+| Parameter-Hardcoding, Version 0.2 | 4.274B | NPP Chips A, B, C, D | 🟡 im Emulator geprüft |
+| 3D-Taster: Antast-Menü mit Nullpunkt, Mitte und Rotation, Version 0.7 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80), NGE-01 Chips G, H (IC17, IC18) | 🟢 läuft an einer Maschine (7.07), Funktion nur im Emulator geprüft |
+| 3D-Taster, Version 0.7 (Beta) | 4.274B | NPP Chips A, B, C, D, NGE Chips G, H | 🟡 im Emulator geprüft |
+| Live-Link: PC-Verbindung mit D11 Link, Version 0.21 (Beta) | NSI 7.07 | NSI-02 Chips A, B (IC51, IC52) | 🟢 an einer Maschine geprüft (7.07) |
+| Live-Link, Version 0.21 (Beta) | 4.274B | NSI Chips A, B | 🟡 im Emulator geprüft |
+| Baudratenerweiterung: 38400 und 57600 Baud, Version 0.9 (Beta) | 7.07 | NPP-04 Chips E, F, G, H (IC68, IC67, IC65, IC66), NSI-02 Chips A, B (IC51, IC52) | 🟢 an einer Maschine geprüft (7.07) |
+| Baudratenerweiterung, Version 0.9 (Beta) | 4.274B | NPP Chips N, O, P, Q, NSI Chips A, B | 🟡 im Emulator geprüft |
+| Bildschirmschoner, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Bildschirmschoner, Version 0.4 (Beta) | 4.274B | NGE Chips G, H | 🟡 im Emulator geprüft |
+| Fehlerschreiber, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Fehlerschreiber, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | 🟡 im Emulator geprüft |
+| Meldungsspeicher, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Meldungsspeicher, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | 🟡 im Emulator geprüft |
+| Rechnen im Eingabefeld, Version 0.2 (Beta) | 7.07 | NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Rechnen im Eingabefeld, Version 0.2 (Beta) | 4.274B | NPP Chips A, B, C, D | 🟡 im Emulator geprüft |
+| Fortschrittsanzeige, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Fortschrittsanzeige, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | 🟡 im Emulator geprüft |
+| Werkzeug-Standzeit, Version 0.4 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Werkzeug-Standzeit, Version 0.4 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | 🟡 im Emulator geprüft |
+| Versionsanzeige, Version 0.5 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟢 an einer Maschine gestartet (7.07), Funktion nur im Emulator geprüft |
+| Versionsanzeige, Version 0.5 (Beta) | 4.274B | NGE Chips G, H, NPP Chips A, B, C, D | 🟡 im Emulator geprüft |
+| Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18) | 🟡 im Emulator geprüft; zusammen mit dem Mod „Eigene geführte Zyklen“ startete eine Maschine nicht, Ursache offen |
+| Programmlauf mit Folgesätzen, Version 0.3 (Beta) | 4.274B | NGE Chips G, H | 🟡 im Emulator geprüft |
+| Eigene geführte Zyklen, Version 0.1 (Beta) | 7.07 | NGE-01 Chips G, H (IC17, IC18), NPP-04 Chips I, K, L, M (IC78, IC79, IC77, IC80) | 🟡 im Emulator geprüft; zusammen mit dem Mod „Programmlauf mit Folgesätzen“ startete eine Maschine nicht, Ursache offen |
 
 Jeder Mod läuft allein und in jeder Mischung mit den anderen. Ändern mehrere Mods
 dasselbe EPROM, enthält die Datei alle gewählten Änderungen.

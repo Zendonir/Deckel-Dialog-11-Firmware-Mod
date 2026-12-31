@@ -43,8 +43,9 @@
       const on = state.selected.has(m.id);
       const card = document.createElement('div');
       card.className = 'mod' + (on ? ' on' : '');
-      card.innerHTML = '<label class="head"><input type="checkbox"><div><div class="title"></div><div class="text"></div><div class="status"></div></div></label><div class="extra"></div>';
-      card.querySelector('.title').textContent = m.title;
+      card.dataset.mod = m.id;
+      card.innerHTML = '<label class="head"><input type="checkbox"><div><div class="title"><span class="name"></span> <span class="mark"></span></div><div class="text"></div><div class="status"></div></div></label><div class="extra"></div>';
+      card.querySelector('.name').textContent = m.title;
       card.querySelector('.text').textContent = m.text;
       card.querySelector('.status').textContent = m.status + ' · ';
       const more = document.createElement('a');
@@ -63,6 +64,17 @@
       if (m.download) card.appendChild(downloadBox(m.download, on));
       if (m.shots) card.appendChild(shotsBox(m));
       box.appendChild(card);
+    }
+    marks();
+  }
+  // green: this version of the mod ran on a machine with the chosen firmware; yellow: not yet
+  function marks() {
+    const v = targetVersion() || '7.07';
+    for (const card of $('mods').children) {
+      const ok = M.runs(card.dataset.mod, v);
+      card.classList.toggle('runs', ok);
+      card.classList.toggle('open', !ok);
+      card.querySelector('.mark').textContent = t(ok ? 'mark.runs' : 'mark.open', v);
     }
   }
   // screenshots of what the mod shows (emulator), captions per language
@@ -226,6 +238,7 @@
   function dropOld() { if (state.dl && state.dl.choice !== choice()) { state.dl = null; $('download').hidden = true; $('log').hidden = true; } }
   function update() {
     dropOld();
+    marks();
     const ul = $('needs');
     ul.innerHTML = '';
     if (!state.selected.size) { const li = document.createElement('li'); li.className = 'muted'; li.textContent = t('needs.none'); ul.appendChild(li); }

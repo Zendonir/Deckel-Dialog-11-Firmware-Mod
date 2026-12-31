@@ -794,6 +794,13 @@
   const SHOTS = { saver: ['saver'], fault: ['fault'], msgs: ['msgs'], calc: ['calc'], prog: ['prog_line', 'prog_page'], life: ['life_page', 'life_warn'], vers: ['vers_page'], view: ['view_run', 'view_idle'], dia: ['dia_list', 'dia_boss', 'dia_slot', 'dia_block'] };
   const chipsOf = (f) => Object.fromEntries(Object.entries(SETS).map(([v, x]) => [v, f(x)]));
   const status = (id) => t('mod.version', VERSIONS[V707][id] === VERSIONS[V4274][id] ? VERSIONS[V707][id] : Object.entries(VERSIONS).filter(([, x]) => x[id]).map(([v, x]) => x[id] + ' (' + v + ')').join(', ')) + ' · ' + t('mod.' + id + '.status');
+  // Versions that ran on a machine (EPROMs in the control, it starts and works). Shown green, all others
+  // yellow; a new version number turns yellow by itself until it is entered here.
+  const RUNS = {
+    [V707]: { params: '0.2', probe: '0.7', live: '0.21', baud: '0.9', saver: '0.4', fault: '0.4', msgs: '0.4', calc: '0.2', prog: '0.4', life: '0.4', vers: '0.5' },
+    [V4274]: {},
+  };
+  const runs = (id, version) => !!VERSIONS[version][id] && RUNS[version][id] === VERSIONS[version][id];
   const MODS = [
     {
       id: 'params',
@@ -993,6 +1000,6 @@
     return { data: out, copies: e.size / data.length, eprom: e };
   }
 
-  root.D11Mods = { BAUD_MENU_VERSION, blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, modExtra, EXTRA, SETS, VERSIONS, NAMES, stamp, identify, build, textChips, messageTable, zipStore, unzip, encode, hex };
+  root.D11Mods = { BAUD_MENU_VERSION, blockRecords, buildBlock, grownRecord, EPROMS, ORIGINAL_EPROM, epromChoices, expandImage, parseParams, KNOWN, OTHER, KDEPR_BANKS, kdeprVersion, BY_ID, MODS, runs, sha256, b64, parseTap, modKdepr, modProbe, modLive, modBaud, modExtra, EXTRA, SETS, VERSIONS, NAMES, stamp, identify, build, textChips, messageTable, zipStore, unzip, encode, hex };
   if (typeof module !== 'undefined') module.exports = root.D11Mods;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
